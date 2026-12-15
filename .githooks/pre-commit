@@ -1,0 +1,8 @@
+#!/bin/sh
+# Size limits fail here, before a commit, instead of in CI after review: source files stay under
+# 500 lines and TypeScript functions within 150 (scripts/check-size.ts, about a second once this
+# worktree has built xtask). `pnpm install` enables this directory as core.hooksPath for the clone.
+if command -v node >/dev/null 2>&1; then
+  exec node scripts/check-size.ts
+fi
+echo "pre-commit: node not found; size limits are left to the full checks" >&2

@@ -1,0 +1,21 @@
+{
+  "name": "@catch/website",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4871",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4871",
+    "typecheck": "astro check",
+    "test": "node --test tests/*.test.ts",
+    "e2e": "playwright test",
+    "check": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.63.0",
+    "astro": "7.4.14",
+    "typescript": "6.0.3"
+  }
+}

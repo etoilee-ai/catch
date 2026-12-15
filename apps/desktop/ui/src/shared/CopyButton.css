@@ -1,0 +1,14 @@
+.copy-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  max-inline-size: 100%;
+}
+
+.copy-control-error {
+  max-inline-size: var(--tooltip-width);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}

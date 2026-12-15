@@ -1,0 +1,41 @@
+name: Withdraw a release
+
+# Repoint GitHub Latest to a verified predecessor. Installed apps only accept newer versions.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Restore the newest verified predecessor at or below this version"
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+# Shares the group of the workflow that publishes this channel, so the feed never moves twice at once.
+concurrency:
+  group: release-stable
+  cancel-in-progress: false
+
+jobs:
+  withdraw:
+    name: Restore GitHub Latest at or below ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    environment: release
+    timeout-minutes: 10
+    steps:
+      - name: Require main
+        run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Verify signed release assets and restore GitHub Latest
+        env:
+          CATCH_RELEASE_CHANNEL: stable
+          CATCH_WITHDRAW_TO: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          CATCH_UPDATER_PUBLIC_KEY: ${{ vars.CATCH_UPDATER_PUBLIC_KEY }}
+        run: node scripts/release.mjs withdraw

@@ -1,0 +1,29 @@
+.sync {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sync-notice {
+  min-width: 0;
+}
+
+.sync-unread {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sync-unread-dot {
+  flex-shrink: 0;
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-radius: 50%;
+  background: var(--color-status-warning);
+}
+
+.sync-unread-text {
+  min-width: 0;
+  color: var(--color-text-secondary);
+}

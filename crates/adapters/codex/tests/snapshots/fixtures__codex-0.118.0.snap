@@ -1,0 +1,1054 @@
+---
+source: crates/adapters/codex/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "sessions/2026/04/20/rollout-2026-04-20T16-43-30-019dabc6-8fef-7681-a054-b5bb75fcb97d.jsonl",
+    "records": [
+      {
+        "agent_version": "0.118.0",
+        "archived": {
+          "payload": {
+            "base_instructions": {
+              "text": {
+                "$stripped": {
+                  "len": 24,
+                  "xxh3": "fb7185e4995cf0bb"
+                }
+              }
+            },
+            "cli_version": "0.118.0",
+            "cwd": "/Users/user/work/demo",
+            "git": {
+              "branch": "main",
+              "commit_hash": "0000000000000000000000000000000000000000",
+              "repository_url": "git@example.com:example/demo.git"
+            },
+            "id": "019dabc6-8fef-7681-a054-b5bb75fcb97d",
+            "model_provider": {
+              "$stripped": {
+                "len": 6,
+                "xxh3": "e532f13a1bdb200d"
+              }
+            },
+            "originator": {
+              "$stripped": {
+                "len": 9,
+                "xxh3": "515bf459b150c3e0"
+              }
+            },
+            "source": "cli",
+            "timestamp": "2026-04-20T16:43:30.171Z"
+          },
+          "timestamp": "2026-04-20T16:44:37.772Z",
+          "type": "session_meta"
+        },
+        "at": 1776703477772,
+        "cwd": "/Users/user/work/demo",
+        "events": [],
+        "forked_from": null,
+        "git_branch": "main",
+        "repository_url": "git@example.com:example/demo.git",
+        "session": "019dabc6-8fef-7681-a054-b5bb75fcb97d"
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "collaboration_mode_kind": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "6c5b964d9473ac1a"
+              }
+            },
+            "model_context_window": 258400,
+            "turn_id": "019dabc7-97da-7510-908e-81597e638179",
+            "type": "task_started"
+          },
+          "timestamp": "2026-04-20T16:44:37.773Z",
+          "type": "event_msg"
+        },
+        "at": 1776703477773,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 23,
+                    "xxh3": "88275789333f5e31"
+                  }
+                },
+                "type": "input_text"
+              },
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 22,
+                    "xxh3": "6923d7075d4c76f9"
+                  }
+                },
+                "type": "input_text"
+              },
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 23,
+                    "xxh3": "8ca007465bcd1ec2"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "role": "developer",
+            "type": "message"
+          },
+          "timestamp": "2026-04-20T16:44:37.773Z",
+          "type": "response_item"
+        },
+        "at": 1776703477773,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 22,
+                    "xxh3": "454d20fc0463a410"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "role": "user",
+            "type": "message"
+          },
+          "timestamp": "2026-04-20T16:44:37.773Z",
+          "type": "response_item"
+        },
+        "at": 1776703477773,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "approval_policy": {
+              "$stripped": {
+                "len": 10,
+                "xxh3": "87e4a6e26986532a"
+              }
+            },
+            "collaboration_mode": {
+              "mode": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "6c5b964d9473ac1a"
+                }
+              },
+              "settings": {
+                "developer_instructions": {
+                  "$stripped": {
+                    "len": 22,
+                    "xxh3": "5fb2331f5785f3b0"
+                  }
+                },
+                "model": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "0f0b628d24c0f439"
+                  }
+                },
+                "reasoning_effort": null
+              }
+            },
+            "current_date": {
+              "$stripped": {
+                "len": 10,
+                "xxh3": "b7fc159616f7a999"
+              }
+            },
+            "cwd": "/Users/user/work/demo",
+            "model": "gpt-5.4",
+            "personality": {
+              "$stripped": {
+                "len": 9,
+                "xxh3": "52d9344ae0572523"
+              }
+            },
+            "realtime_active": false,
+            "sandbox_policy": {
+              "exclude_slash_tmp": false,
+              "exclude_tmpdir_env_var": false,
+              "network_access": false,
+              "type": {
+                "$stripped": {
+                  "len": 15,
+                  "xxh3": "e325587847d3b33b"
+                }
+              },
+              "writable_roots": [
+                {
+                  "$stripped": {
+                    "len": 27,
+                    "xxh3": "f46173b1abfa9be2"
+                  }
+                }
+              ]
+            },
+            "summary": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "3356b483afc5064e"
+              }
+            },
+            "timezone": {
+              "$stripped": {
+                "len": 3,
+                "xxh3": "31173c1a9b9b93fe"
+              }
+            },
+            "truncation_policy": {
+              "limit": 10000,
+              "mode": {
+                "$stripped": {
+                  "len": 6,
+                  "xxh3": "fdea74e3b306f002"
+                }
+              }
+            },
+            "turn_id": "019dabc7-97da-7510-908e-81597e638179"
+          },
+          "timestamp": "2026-04-20T16:44:37.773Z",
+          "type": "turn_context"
+        },
+        "at": 1776703477773,
+        "cwd": "/Users/user/work/demo",
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 100,
+                    "xxh3": "6d1e2234f34d4f8b"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "role": "user",
+            "type": "message"
+          },
+          "timestamp": "2026-04-20T16:44:37.774Z",
+          "type": "response_item"
+        },
+        "at": 1776703477774,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "images": [],
+            "local_images": [],
+            "message": "create a basic python runtime in rust in @./py. it should not touch anything outside of that folder.",
+            "text_elements": [],
+            "type": "user_message"
+          },
+          "timestamp": "2026-04-20T16:44:37.775Z",
+          "type": "event_msg"
+        },
+        "at": 1776703477775,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "create a basic python runtime in rust in @./py. it should not touch anything outside of that folder."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "info": null,
+            "rate_limits": {
+              "credits": null,
+              "limit_id": {
+                "$stripped": {
+                  "len": 5,
+                  "xxh3": "3bd4cd40844b77c5"
+                }
+              },
+              "limit_name": null,
+              "plan_type": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "d9bc518d3b25b2d0"
+                }
+              },
+              "primary": {
+                "resets_at": 1776721478,
+                "used_percent": 1.0,
+                "window_minutes": 300
+              },
+              "secondary": {
+                "resets_at": 1777308278,
+                "used_percent": 0.0,
+                "window_minutes": 10080
+              }
+            },
+            "type": "token_count"
+          },
+          "timestamp": "2026-04-20T16:44:38.189Z",
+          "type": "event_msg"
+        },
+        "at": 1776703478189,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "content": null,
+            "encrypted_content": {
+              "$stripped": {
+                "len": 23,
+                "xxh3": "1cd7955830c55c6e"
+              }
+            },
+            "summary": [],
+            "type": "reasoning"
+          },
+          "timestamp": "2026-04-20T16:44:41.715Z",
+          "type": "response_item"
+        },
+        "at": 1776703481715,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "memory_citation": null,
+            "message": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "b52d7d7e78c0da2d"
+              }
+            },
+            "phase": {
+              "$stripped": {
+                "len": 10,
+                "xxh3": "c12d9dbdfa5aaded"
+              }
+            },
+            "type": "agent_message"
+          },
+          "timestamp": "2026-04-20T16:44:45.711Z",
+          "type": "event_msg"
+        },
+        "at": 1776703485711,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "content": [
+              {
+                "text": "[sanitized: 209 bytes]",
+                "type": "output_text"
+              }
+            ],
+            "phase": "commentary",
+            "role": "assistant",
+            "type": "message"
+          },
+          "timestamp": "2026-04-20T16:44:45.713Z",
+          "type": "response_item"
+        },
+        "at": 1776703485713,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "reply",
+            "text": "[sanitized: 209 bytes]"
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "arguments": "{\"cmd\":\"pwd\",\"max_output_tokens\":200,\"workdir\":\"/Users/user/work/demo\",\"yield_time_ms\":1000}",
+            "call_id": "call_28LHwiJl0lxksoe0dJQ5iQ1y",
+            "name": "exec_command",
+            "type": "function_call"
+          },
+          "timestamp": "2026-04-20T16:44:45.713Z",
+          "type": "response_item"
+        },
+        "at": 1776703485713,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "exec_command",
+            "target": "pwd",
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "arguments": "{\"cmd\":\"rg --files ./py\",\"max_output_tokens\":2000,\"workdir\":\"/Users/user/work/demo\",\"yield_time_ms\":1000}",
+            "call_id": "call_at2ZZPbj0x9WONvYfA96fuEj",
+            "name": "exec_command",
+            "type": "function_call"
+          },
+          "timestamp": "2026-04-20T16:44:45.714Z",
+          "type": "response_item"
+        },
+        "at": 1776703485714,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "exec_command",
+            "target": "rg --files ./py",
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "aggregated_output": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "ad3a17ae4e201fa4"
+              }
+            },
+            "call_id": "call_28LHwiJl0lxksoe0dJQ5iQ1y",
+            "command": [
+              "/opt/homebrew/bin/bash",
+              "-lc",
+              "pwd"
+            ],
+            "cwd": "/Users/user/work/demo",
+            "duration": {
+              "nanos": 4167,
+              "secs": 0
+            },
+            "exit_code": 0,
+            "formatted_output": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "parsed_cmd": [
+              {
+                "cmd": {
+                  "$stripped": {
+                    "len": 3,
+                    "xxh3": "7235e22f5859a1b3"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "6c5944d53f484bfe"
+                  }
+                }
+              }
+            ],
+            "process_id": {
+              "$stripped": {
+                "len": 5,
+                "xxh3": "03e461523af7fbcd"
+              }
+            },
+            "source": {
+              "$stripped": {
+                "len": 20,
+                "xxh3": "f53b3b1f6efbd856"
+              }
+            },
+            "status": "completed",
+            "stderr": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "stdout": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "turn_id": "019dabc7-97da-7510-908e-81597e638179",
+            "type": "exec_command_end"
+          },
+          "timestamp": "2026-04-20T16:44:45.797Z",
+          "type": "event_msg"
+        },
+        "at": 1776703485797,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "call_id": "call_sYb5HPObaiJRLYhllTHqbIxP",
+            "input": "[sanitized: 32645 bytes]",
+            "name": "apply_patch",
+            "status": "completed",
+            "type": "custom_tool_call"
+          },
+          "timestamp": "2026-04-20T16:47:37.285Z",
+          "type": "response_item"
+        },
+        "at": 1776703657285,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "apply_patch",
+            "target": null,
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "$fingerprint": {
+            "/Users/user/work/demo/py/Cargo.toml": [
+              {
+                "added": 9,
+                "lines": [
+                  "+e2513d27f6226691",
+                  "+5c466258900d487a",
+                  "+6b75d629d54aeeed",
+                  "+06e7b1cff9fff365",
+                  "+",
+                  "+49420b2e6ef80aab",
+                  "+ed91d93ad87f6c82",
+                  "+",
+                  "+17ab00d8bf95b389"
+                ],
+                "new": [
+                  1,
+                  9
+                ],
+                "old": [
+                  0,
+                  0
+                ],
+                "removed": 0
+              }
+            ],
+            "/Users/user/work/demo/py/src/lib.rs": [
+              {
+                "added": 1,
+                "lines": [
+                  "+226d5c8d31abb48e"
+                ],
+                "new": [
+                  1,
+                  1
+                ],
+                "old": [
+                  0,
+                  0
+                ],
+                "removed": 0
+              }
+            ],
+            "/Users/user/work/demo/py/src/main.rs": [
+              {
+                "added": 1,
+                "lines": [
+                  "+8a7d9499ead31d8f"
+                ],
+                "new": [
+                  1,
+                  1
+                ],
+                "old": [
+                  0,
+                  0
+                ],
+                "removed": 0
+              }
+            ],
+            "/Users/user/work/demo/py/src/runtime.rs": [
+              {
+                "added": 1,
+                "lines": [
+                  "+ff619db535cbbf58"
+                ],
+                "new": [
+                  1,
+                  1
+                ],
+                "old": [
+                  0,
+                  0
+                ],
+                "removed": 0
+              }
+            ]
+          },
+          "payload": {
+            "call_id": "call_sYb5HPObaiJRLYhllTHqbIxP",
+            "changes": {
+              "/Users/user/work/demo/py/Cargo.toml": {
+                "content": {
+                  "$stripped": {
+                    "len": 99,
+                    "xxh3": "805e704d9f501dc9"
+                  }
+                },
+                "type": "add"
+              },
+              "/Users/user/work/demo/py/src/lib.rs": {
+                "content": {
+                  "$stripped": {
+                    "len": 17,
+                    "xxh3": "50a95c76a58f4b85"
+                  }
+                },
+                "type": "add"
+              },
+              "/Users/user/work/demo/py/src/main.rs": {
+                "content": {
+                  "$stripped": {
+                    "len": 23,
+                    "xxh3": "732a539809c8ff51"
+                  }
+                },
+                "type": "add"
+              },
+              "/Users/user/work/demo/py/src/runtime.rs": {
+                "content": {
+                  "$stripped": {
+                    "len": 24,
+                    "xxh3": "012d2f8f77a8b6db"
+                  }
+                },
+                "type": "add"
+              }
+            },
+            "status": "completed",
+            "stderr": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "stdout": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "cedcfa5655252a51"
+              }
+            },
+            "success": true,
+            "turn_id": "019dabc7-97da-7510-908e-81597e638179",
+            "type": "patch_apply_end"
+          },
+          "timestamp": "2026-04-20T16:47:37.355Z",
+          "type": "event_msg"
+        },
+        "at": 1776703657355,
+        "cwd": null,
+        "events": [
+          {
+            "action": "created",
+            "kind": "file_written",
+            "path": "/Users/user/work/demo/py/Cargo.toml"
+          },
+          {
+            "action": "created",
+            "kind": "file_written",
+            "path": "/Users/user/work/demo/py/src/lib.rs"
+          },
+          {
+            "action": "created",
+            "kind": "file_written",
+            "path": "/Users/user/work/demo/py/src/main.rs"
+          },
+          {
+            "action": "created",
+            "kind": "file_written",
+            "path": "/Users/user/work/demo/py/src/runtime.rs"
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "call_id": "call_sYb5HPObaiJRLYhllTHqbIxP",
+            "output": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "59a6d21cc06d1839"
+              }
+            },
+            "type": "custom_tool_call_output"
+          },
+          "timestamp": "2026-04-20T16:47:37.431Z",
+          "type": "response_item"
+        },
+        "at": 1776703657431,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "call_id": "call_1PoU7ifm0xJLWpUNQoHyu7jh",
+            "input": "[sanitized: 161 bytes]",
+            "name": "apply_patch",
+            "status": "completed",
+            "type": "custom_tool_call"
+          },
+          "timestamp": "2026-04-20T16:47:52.277Z",
+          "type": "response_item"
+        },
+        "at": 1776703672277,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "apply_patch",
+            "target": null,
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "$fingerprint": {
+            "/Users/user/work/demo/py/src/runtime.rs": [
+              {
+                "added": 1,
+                "lines": [
+                  " ",
+                  "+b0e5f3c5e4919cae",
+                  " 3a5c9e9c86c4f823"
+                ],
+                "new": [
+                  173,
+                  3
+                ],
+                "old": [
+                  173,
+                  3
+                ],
+                "removed": 1
+              }
+            ]
+          },
+          "payload": {
+            "call_id": "call_1PoU7ifm0xJLWpUNQoHyu7jh",
+            "changes": {
+              "/Users/user/work/demo/py/src/runtime.rs": {
+                "move_path": null,
+                "type": "update",
+                "unified_diff": {
+                  "$stripped": {
+                    "len": 93,
+                    "xxh3": "936eff5908e9d2ec"
+                  }
+                }
+              }
+            },
+            "status": "completed",
+            "stderr": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "stdout": {
+              "$stripped": {
+                "len": 80,
+                "xxh3": "baa313c48455e8a2"
+              }
+            },
+            "success": true,
+            "turn_id": "019dabc7-97da-7510-908e-81597e638179",
+            "type": "patch_apply_end"
+          },
+          "timestamp": "2026-04-20T16:47:52.326Z",
+          "type": "event_msg"
+        },
+        "at": 1776703672326,
+        "cwd": null,
+        "events": [
+          {
+            "action": "modified",
+            "kind": "file_written",
+            "path": "/Users/user/work/demo/py/src/runtime.rs"
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "call_id": "call_1PoU7ifm0xJLWpUNQoHyu7jh",
+            "output": {
+              "$stripped": {
+                "len": 145,
+                "xxh3": "788eac049602c9a1"
+              }
+            },
+            "type": "custom_tool_call_output"
+          },
+          "timestamp": "2026-04-20T16:47:52.404Z",
+          "type": "response_item"
+        },
+        "at": 1776703672404,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "arguments": "{\"chars\":{\"$stripped\":{\"len\":0,\"xxh3\":\"2d06800538d394c2\"}},\"max_output_tokens\":4000,\"session_id\":33850,\"yield_time_ms\":1000}",
+            "call_id": "call_EgMbou4lVuuSkqtwq6ZPH6PI",
+            "name": "write_stdin",
+            "type": "function_call"
+          },
+          "timestamp": "2026-04-20T16:47:59.004Z",
+          "type": "response_item"
+        },
+        "at": 1776703679004,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "write_stdin",
+            "target": null,
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "call_id": "call_EgMbou4lVuuSkqtwq6ZPH6PI",
+            "output": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "816e4d200b00596d"
+              }
+            },
+            "type": "function_call_output"
+          },
+          "timestamp": "2026-04-20T16:48:04.039Z",
+          "type": "response_item"
+        },
+        "at": 1776703684039,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "call_id": "call_6o7i5rXbIvIZj6QqOKvVGoQA",
+            "input": "[sanitized: 1796 bytes]",
+            "name": "apply_patch",
+            "status": "completed",
+            "type": "custom_tool_call"
+          },
+          "timestamp": "2026-04-20T16:48:15.833Z",
+          "type": "response_item"
+        },
+        "at": 1776703695833,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "apply_patch",
+            "target": null,
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "call_id": "call_6o7i5rXbIvIZj6QqOKvVGoQA",
+            "output": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "1140e2af8620c84e"
+              }
+            },
+            "type": "custom_tool_call_output"
+          },
+          "timestamp": "2026-04-20T16:48:15.844Z",
+          "type": "response_item"
+        },
+        "at": 1776703695844,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "payload": {
+            "last_agent_message": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "2499510e55002f6f"
+              }
+            },
+            "turn_id": "019dabc7-97da-7510-908e-81597e638179",
+            "type": "task_complete"
+          },
+          "timestamp": "2026-04-20T16:48:46.864Z",
+          "type": "event_msg"
+        },
+        "at": 1776703726864,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      }
+    ],
+    "role": "main"
+  }
+]

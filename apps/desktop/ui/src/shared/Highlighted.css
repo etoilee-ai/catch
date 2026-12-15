@@ -1,0 +1,4 @@
+.search-match {
+  background: var(--color-selected);
+  color: inherit;
+}

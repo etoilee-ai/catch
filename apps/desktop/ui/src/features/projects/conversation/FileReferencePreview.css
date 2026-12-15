@@ -1,0 +1,69 @@
+.file-reference-preview {
+  width: var(--doc-width);
+  max-inline-size: calc(100vw - 2 * var(--space-5));
+  max-block-size: calc(100dvh - 2 * var(--space-5));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-dialog);
+  color: var(--color-text);
+  box-shadow: var(--shadow-dialog);
+}
+
+.file-reference-preview[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-reference-preview::backdrop {
+  background: var(--color-dialog-backdrop);
+}
+
+.file-reference-header {
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-3-5) var(--space-2-5);
+  border-bottom: 1px solid var(--color-board-line);
+}
+
+.file-reference-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.file-reference-toolbar h2 {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-subtitle);
+  font-weight: var(--weight-semibold);
+}
+
+.file-reference-path,
+.file-reference-position,
+.file-reference-note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.file-reference-path {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.file-reference-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-4);
+}
+
+.file-reference-image {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: calc(100dvh - var(--control-height) - 4 * var(--space-5));
+  margin-inline: auto;
+  object-fit: contain;
+}

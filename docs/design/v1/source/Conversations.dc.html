@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Catch 全部项目</title>
+<style>html,body{margin:0;padding:0;overflow:hidden}</style>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#91b5ff}a:hover{color:#b9cfff}
+input::placeholder{color:#6f7078}
+.cscroll{scrollbar-width:thin;scrollbar-color:transparent transparent}
+.cscroll:hover{scrollbar-color:#ffffff2e transparent}
+.cscroll::-webkit-scrollbar{width:8px;height:0}
+.cscroll::-webkit-scrollbar-thumb{background:transparent;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.cscroll:hover::-webkit-scrollbar-thumb{background-color:#ffffff2e}
+.cscroll::-webkit-scrollbar-track{background:transparent}
+.drag:hover>span,.drag.on>span{background:#91b5ff88}
+</style>
+</helmet>
+<div onMouseMove="{{dragMove}}" onMouseUp="{{dragEnd}}" onMouseLeave="{{dragEnd}}" style="{{rootCursor}} width: 1280px; height: 800px; box-sizing: border-box; display: flex; position: relative; overflow: hidden; background: #131315; color: #eeeef0; border: 1px solid #353538; border-radius: 12px; font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif; font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased;">
+
+<aside style="width: 210px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 10px 12px; border-right: 1px solid #252528; background: #111113;">
+<div style="display: flex; gap: 8px; align-items: center; height: 44px; padding-left: 6px;">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57;"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e;"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #28c840;"></span>
+</div>
+<div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 16px;">
+<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#67D7C0"></stop><stop offset=".22" stop-color="#57B3EE"></stop><stop offset=".44" stop-color="#8C81F0"></stop><stop offset=".63" stop-color="#CB83DB"></stop><stop offset=".82" stop-color="#F4AAAC"></stop><stop offset="1" stop-color="#F4D48A"></stop></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="20" fill="#fff"></rect><path d="M32 8C37 8 37 20 41 23C45 27 56 27 56 32C56 37 45 37 41 41C37 45 37 56 32 56C27 56 27 45 23 41C19 37 8 37 8 32C8 27 20 27 23 23C27 20 27 8 32 8Z" fill="url(#lg)"></path><circle cx="48.5" cy="14.5" r="4.5" fill="#EAB3CB"></circle></svg>
+<span style="font-size: 19px; font-weight: 600; letter-spacing: -1px;">Catch</span>
+</div>
+
+<button type="button" onClick="{{onSearchOpen}}" style="display: flex; align-items: center; gap: 8px; height: 32px; margin: 0 2px 14px; padding: 0 10px; border: 1px solid #2a2a2e; border-radius: 9px; background: #18181b; color: #6f7078; font-family: inherit; font-size: 12.5px; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="flex: 1; text-align: left;">搜索</span><kbd style="font-family: inherit; font-size: 10.5px; padding: 0 5px; border-radius: 4px; border: 1px solid #36363a;">⌘K</kbd></button>
+
+<a href="Main.dc.html" style="{{nav.home.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8H4z"></path></svg><span style="flex: 1;">首页</span></a>
+
+<div style="height: 1px; margin: 14px 8px 10px; background: #222225;"></div>
+<div style="display: flex; align-items: center; margin: 4px 8px 6px; font-size: 11px; color: #6f7078;">项目</div>
+<a href="Conversations.dc.html" style="{{allNavStyle}}"><span style="width: 8px; height: 8px; flex-shrink: 0; box-sizing: border-box; border-radius: 2px; border: 1px solid #6f7078;"></span>全部项目</a>
+<sc-for list="{{navProjects}}" as="np" hint-placeholder-count="3">
+<a href="{{np.href}}" style="{{np.style}} text-decoration: none;"><span style="{{np.dot}}"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{np.name}}</span></a>
+</sc-for>
+
+<div style="height: 1px; margin: 14px 8px 10px; background: #222225;"></div>
+<a href="Artifacts.dc.html" style="{{nav.artifacts.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"></path></svg><span style="flex: 1;">资料</span></a>
+<a href="Prompts.dc.html" style="{{nav.prompts.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"></path></svg><span style="flex: 1;">我的提示词</span></a>
+
+<div style="margin-top: auto; display: flex; flex-direction: column;">
+<div style="position: relative; display: flex; align-items: center; gap: 6px; padding: 8px 4px 0;">
+<a href="Settings.dc.html" aria-label="设置" title="设置" style="width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; color: #a7a8b0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></a>
+<a href="Settings.dc.html" onMouseEnter="{{agentIn}}" onMouseLeave="{{agentOut}}" onFocus="{{agentIn}}" onBlur="{{agentOut}}" aria-label="{{agentAria}}" style="{{agentChipStyle}}"><span style="display: inline-flex; align-items: center; padding-left: 3px;"><sc-for list="{{agentDots}}" as="ad" hint-placeholder-count="3"><span style="{{ad.style}}"></span></sc-for></span><sc-if value="{{agentHasMore}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; color: #8d8e96;">{{agentMore}}</span></sc-if><span>{{agentLabel}}</span><span style="{{agentStatusDot}}"></span></a>
+<sc-if value="{{agentTip}}" hint-placeholder-val="{{false}}">
+<div role="tooltip" style="position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 20; box-sizing: border-box; padding: 10px 12px 11px; border-radius: 10px; background: #252529; border: 1px solid #3a3a40; box-shadow: 0 18px 48px #000000a6, 0 2px 6px #00000066; pointer-events: none;">
+<span style="position: absolute; bottom: -6px; right: 40px; width: 10px; height: 10px; background: #252529; border-right: 1px solid #3a3a40; border-bottom: 1px solid #3a3a40; transform: rotate(45deg);"></span>
+<div style="font-size: 11px; color: #8d8e96;">读取的 Agent</div>
+<sc-for list="{{agentRows}}" as="ar" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12px; color: #dcdce0; min-width: 0;"><span style="{{ar.dot}}"></span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ar.name}}</span><span style="flex: 1;"></span><span style="{{ar.statusStyle}}">{{ar.status}}</span></div></sc-for>
+<div style="margin-top: 9px; padding-top: 8px; border-top: 1px solid #ffffff10; font-size: 11px; color: #6f7078;">点击在设置里管理</div>
+</div>
+</sc-if>
+</div>
+</div>
+</aside>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+<sc-if value="{{isScoped}}" hint-placeholder-val="{{false}}">
+<div style="{{band.style}}">
+<div style="display: flex; align-items: center; gap: 10px;"><span style="{{band.dot}}"></span><h1 style="margin: 0; flex: 1; font-size: 22px; font-weight: 600; letter-spacing: -0.8px;">{{band.name}}</h1><button type="button" onClick="{{onCopyProject}}" style="height: 28px; padding: 0 11px; border: 1px solid #ffffff1f; border-radius: 8px; background: #00000026; color: #dcdce0; font-family: inherit; font-size: 12px; cursor: pointer;">复制项目上下文</button></div>
+<button type="button" onClick="{{onEditPurpose}}" title="改成你自己的话" style="display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 0; border: 0; background: transparent; color: #dcdce0; font-family: inherit; font-size: 14px; text-align: left; cursor: pointer;"><span>{{band.purpose}}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6f7078" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+<div style="margin-top: 2px; font-size: 12px; color: #8d8e96;">{{band.meta}}</div>
+</div>
+</sc-if>
+<div style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px; border-bottom: 1px solid #242427;">
+<sc-if value="{{notScoped}}" hint-placeholder-val="{{true}}"><h1 style="margin: 0 6px 0 0; font-size: 16px; font-weight: 600; letter-spacing: -0.4px;">全部项目</h1></sc-if><span style="font-size: 12px; color: #6f7078; margin-right: 6px;">{{totalLabel}}</span>
+<label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: 8px; background: #19191c; border: 1px solid #2f2f33; color: #6f7078;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{q}}" onChange="{{onQuery}}" placeholder="搜对话名或内容" aria-label="搜索对话" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #eeeef0; font-family: inherit; font-size: 12.5px; outline: none; padding: 0;"></label>
+<sc-for list="{{facets}}" as="f" hint-placeholder-count="2"><button type="button" onClick="{{f.go}}" style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #2f2f33; background: transparent; color: #a7a8b0; font-family: inherit; font-size: 12px; cursor: pointer;">{{f.label}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-for>
+<div role="radiogroup" aria-label="时间范围" style="display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: #19191c; border: 1px solid #2a2a2e;"><sc-for list="{{scales}}" as="sc" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{sc.on}}" onClick="{{sc.go}}" style="{{sc.style}}">{{sc.label}}</button></sc-for></div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex;">
+<div style="{{treeStyle}}">
+<div style="flex-shrink: 0; display: flex; height: 30px; margin: 0 8px; border-bottom: 1px solid #222225; font-size: 11px; color: #55565c;">
+<div style="{{nameColHead}}">名称</div>
+<div style="width: 70px; flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px;">最近</div>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{true}}"><div style="position: relative; flex: 1; min-width: 0;">
+<sc-for list="{{ticks}}" as="tk" hint-placeholder-count="8"><span style="{{tk.style}}">{{tk.label}}</span></sc-for>
+<span style="{{nowLabelStyle}}">{{nowLabel}}</span>
+</div></sc-if>
+</div>
+<div class="cscroll" onMouseLeave="{{hoverOut}}" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; position: relative; padding: 4px 8px 16px;">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+<div onClick="{{r.pick}}" onMouseEnter="{{r.hoverIn}}" style="{{r.rowStyle}}">
+<div style="{{r.nameStyle}}">
+<sc-if value="{{r.isProject}}" hint-placeholder-val="{{false}}"><span style="{{r.pdot}}"></span><span style="font-size: 12px; font-weight: 600; color: #c9cad0; white-space: nowrap;">{{r.label}}</span><span style="font-size: 11.5px; color: #55565c; white-space: nowrap;">{{r.meta}}</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#55565c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="{{r.chev}}"></path></svg></sc-if>
+<sc-if value="{{r.isConv}}" hint-placeholder-val="{{true}}"><span title="{{r.full}}" style="{{r.labelStyle}}">{{r.label}}</span><span style="flex-shrink: 0; font-size: 11px; color: #55565c; white-space: nowrap;">{{r.convMeta}}</span><sc-if value="{{r.hasHit}}" hint-placeholder-val="{{false}}"><span style="flex-shrink: 0; font-size: 11px; color: #8d8e96;">{{r.hitLabel}}</span></sc-if></sc-if>
+<sc-if value="{{r.isArt}}" hint-placeholder-val="{{false}}"><span style="{{r.elbow}}"></span><sc-if value="{{r.hasStem}}" hint-placeholder-val="{{false}}"><span style="{{r.stem}}"></span></sc-if><sc-if value="{{r.isMore}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{r.toggleArts}}" style="padding: 0; border: 0; background: transparent; color: #8d8e96; font-family: inherit; font-size: 12px; cursor: pointer;">{{r.label}}</button></sc-if><sc-if value="{{r.isFile}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; color: #6f7078;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 3h8l4 4v14H6zM14 3v4h4"></path></svg></span><span title="{{r.tip}}" style="min-width: 0; font-size: 12px; color: #9a9ba3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.label}}</span><span style="flex-shrink: 0; font-size: 10.5px; color: #55565c;">{{r.ext}}</span></sc-if></sc-if>
+</div>
+<div style="width: 70px; flex-shrink: 0; padding-right: 12px; text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; color: #6f7078;">{{r.when}}</div>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{true}}"><div style="position: relative; flex: 1; min-width: 0; align-self: stretch;">
+<sc-for list="{{gridLines}}" as="gl" hint-placeholder-count="8"><span style="{{gl.style}}"></span></sc-for>
+<span style="{{nowLineStyle}}"></span>
+<sc-for list="{{r.bars}}" as="b" hint-placeholder-count="2"><span title="{{b.tip}}" style="{{b.style}}"></span></sc-for>
+<sc-if value="{{r.hasSpanLabel}}" hint-placeholder-val="{{false}}"><span style="{{r.spanLabelStyle}}">{{r.spanLabel}}</span></sc-if>
+<sc-for list="{{r.marks}}" as="mk" hint-placeholder-count="1"><span title="{{mk.tip}}" style="{{mk.style}}"></span></sc-for>
+<sc-if value="{{r.offRange}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; color: #55565c;">← 更早</span></sc-if>
+</div></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><div style="padding: 48px 16px; text-align: center; font-size: 12.5px; color: #8d8e96;">没有说过“{{q}}”</div></sc-if>
+</div>
+</div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{true}}">
+<div role="separator" aria-orientation="vertical" aria-label="拖动调整宽度" title="拖动调整宽度" class="{{dragClass}}" onMouseDown="{{dragStart}}" style="flex-shrink: 0; width: 9px; margin: 0 -4px; position: relative; z-index: 3; display: flex; justify-content: center; cursor: col-resize;"><span style="width: 1px; height: 100%; background: #2a2a2e;"></span></div>
+<sc-if value="{{isMsgPanel}}" hint-placeholder-val="{{true}}">
+<section aria-label="对话记录" style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: #161618;">
+<div style="flex-shrink: 0; padding: 12px 14px 10px; border-bottom: 1px solid #242427;">
+<div style="display: flex; align-items: center; gap: 8px;">
+<span style="font-size: 11.5px; color: #6f7078;">{{cur.span}}</span><span style="flex: 1;"></span>
+<div role="radiogroup" aria-label="显示" style="display: flex; gap: 2px; padding: 2px; border-radius: 7px; background: #1d1d20; border: 1px solid #2a2a2e;"><sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{m.on}}" onClick="{{m.go}}" style="{{m.style}}">{{m.label}}</button></sc-for></div>
+<div style="display: inline-flex; align-items: stretch; height: 26px; border-radius: 24px; overflow: hidden; background: linear-gradient(110deg, #467ff0 0%, #8b70d0 52%, #cc657e 100%); color: #fff;"><button type="button" onClick="{{onResume}}" style="padding: 0 9px 0 12px; border: 0; background: transparent; color: inherit; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;">接着做</button><button type="button" aria-label="换个 Agent 接着做或复制上下文" style="width: 22px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid #ffffff40; background: transparent; color: inherit;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div>
+<button type="button" onClick="{{closeSel}}" aria-label="关闭，回到时间轴" title="关闭，回到时间轴" style="width: 22px; height: 22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8d8e96; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</div>
+<div class="cscroll" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 8px 18px 18px;">
+<div style="max-width: 640px; position: relative; padding-left: 24px;">
+<span style="position: absolute; left: 4px; top: 16px; bottom: 12px; width: 1px; background: #26262a;"></span>
+<sc-for list="{{msgs}}" as="mg" hint-placeholder-count="5">
+<sc-if value="{{mg.isText}}" hint-placeholder-val="{{true}}">
+<div style="position: relative; padding: 8px 0 3px;">
+<span style="{{mg.avatar}}"></span>
+<div style="min-width: 0;">
+<div style="display: flex; align-items: baseline; gap: 7px; font-size: 11.5px;"><span style="{{mg.nameStyle}}">{{mg.name}}</span><span style="color: #6f7078;">{{mg.time}}</span></div>
+<div style="{{mg.textStyle}}">{{mg.text}}</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{mg.isTool}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 6px; margin: 0; padding: 2px 0; font-size: 11.5px; color: #6f7078;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>{{mg.text}}</div></sc-if>
+<sc-if value="{{mg.isArt}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{mg.go}}" title="在这里预览" style="display: flex; align-items: center; gap: 8px; width: 100%; margin: 4px 0 6px; padding: 7px 10px; border-radius: 9px; background: #1d1d20; border: 1px solid #2c2c31; color: inherit; font-family: inherit; text-align: left; cursor: pointer;"><span style="{{mg.badge}}">{{mg.ext}}</span><span style="flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{mg.text}}</span><span style="flex-shrink: 0; font-size: 11.5px; color: #8d8e96;">预览 →</span></button></sc-if>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{isFilePanel}}" hint-placeholder-val="{{false}}">
+<section aria-label="资料预览" style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: #161618;">
+<div style="flex-shrink: 0; padding: 12px 14px 10px; border-bottom: 1px solid #242427;">
+<div style="display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #8d8e96; min-width: 0;"><span style="{{file.pdot}}"></span>{{file.project}}<span style="color: #45464c;">/</span><button type="button" onClick="{{file.openConv}}" title="打开这次对话" style="min-width: 0; padding: 0; border: 0; background: transparent; color: #8d8e96; font-family: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; text-decoration: underline; text-decoration-color: #45464c; text-underline-offset: 3px;">{{file.conv}}</button><span style="flex: 1;"></span><button type="button" onClick="{{closeSel}}" aria-label="关闭，回到时间轴" title="关闭，回到时间轴" style="flex-shrink: 0; width: 22px; height: 22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8d8e96; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; min-width: 0;"><span style="min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{file.title}}</span><span style="flex-shrink: 0; font-size: 11px; color: #6f7078;">{{file.ext}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+<span style="min-width: 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: #6f7078; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{file.path}}</span><span style="flex: 1;"></span>
+<sc-if value="{{file.isLocal}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{onReveal}}" style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 1px solid #353538; border-radius: 8px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12px; cursor: pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"></path></svg>在 Finder 中显示</button><button type="button" onClick="{{onOpen}}" style="flex-shrink: 0; height: 26px; padding: 0 12px; border: 0; border-radius: 8px; background: #2b303a; color: #eeeef0; font-family: inherit; font-size: 12px; cursor: pointer;">用默认应用打开</button></sc-if>
+<sc-if value="{{file.isLink}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{onOpenLink}}" style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 12px; border: 0; border-radius: 8px; background: #2b303a; color: #eeeef0; font-family: inherit; font-size: 12px; cursor: pointer;">在浏览器中打开<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"></path></svg></button></sc-if>
+</div>
+</div>
+<div class="cscroll" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 16px 18px 18px;">
+<sc-if value="{{file.isDoc}}" hint-placeholder-val="{{true}}"><div style="max-width: 620px; padding: 22px 26px; border-radius: 10px; background: #1b1b1e; border: 1px solid #26262a;"><sc-for list="{{file.lines}}" as="ln" hint-placeholder-count="5"><div style="{{ln.style}}">{{ln.t}}</div></sc-for></div></sc-if>
+<sc-if value="{{file.isWeb}}" hint-placeholder-val="{{false}}"><div style="border-radius: 10px; overflow: hidden; border: 1px solid #2c2c31; background: #1b1b1e;"><div style="display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; background: #222226; border-bottom: 1px solid #2c2c31;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #45454c;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #45454c;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #45454c;"></span><span style="margin-left: 8px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; color: #6f7078; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{file.address}}</span></div><div style="height: 340px; padding: 18px; box-sizing: border-box;"><div style="font-size: 16px; font-weight: 600;">{{file.title}}</div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px;"><span style="height: 90px; border-radius: 6px; background: #8b70d026;"></span><span style="height: 90px; border-radius: 6px; background: #ffffff0d;"></span><span style="height: 90px; border-radius: 6px; background: #ffffff0d;"></span><span style="height: 60px; border-radius: 6px; background: #ffffff08;"></span><span style="height: 60px; border-radius: 6px; background: #ffffff08;"></span><span style="height: 60px; border-radius: 6px; background: #ffffff08;"></span></div></div></div><div style="margin-top: 8px; font-size: 11.5px; color: #6f7078;">{{file.webNote}}</div></sc-if>
+<sc-if value="{{file.isSheet}}" hint-placeholder-val="{{false}}"><div style="border-radius: 10px; overflow: hidden; border: 1px solid #2c2c31;"><sc-for list="{{file.rows}}" as="tr" hint-placeholder-count="4"><div style="{{tr.style}}"><sc-for list="{{tr.cells}}" as="td" hint-placeholder-count="3"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{td.t}}</span></sc-for></div></sc-for></div><div style="margin-top: 8px; font-size: 11.5px; color: #6f7078;">只显示前几行，完整表格用默认应用打开</div></sc-if>
+<sc-if value="{{file.isImage}}" hint-placeholder-val="{{false}}"><div style="display: grid; place-items: center; height: 380px; border-radius: 10px; background: linear-gradient(160deg, #1b2030 0%, #141416 70%); border: 1px solid #2c2c31;"><div style="width: 240px; padding: 22px; border-radius: 12px; background: #202024; border: 1px solid #34343a;"><div style="height: 10px; width: 120px; border-radius: 3px; background: #ffffff26;"></div><div style="height: 8px; width: 170px; margin-top: 10px; border-radius: 3px; background: #ffffff12;"></div><div style="height: 30px; margin-top: 22px; border-radius: 15px; background: linear-gradient(110deg, #467ff0 0%, #8b70d0 52%, #cc657e 100%);"></div></div></div></sc-if>
+</div>
+</section>
+</sc-if>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 10px; background: #303138; color: #eeeef0; font-size: 13px; box-shadow: 0 12px 40px #00000066; white-space: nowrap;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#78c7a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { treeW: 470, dragging: false, scope: '', sel: '', scale: 'today', q: '', mode: 'all', closed: {}, hover: '', toast: '' };
+    this.projects = [
+      { id: 'p1', name: 'catch-playground', color: '#8b70d0', purpose: '把 Claude Code 和 Codex 的会话收在一起的轻量版 Catch', since: '11 月 3 日开始' },
+      { id: 'p2', name: 'catch', color: '#467ff0', purpose: 'Catch 桌面端的打包与发布', since: '9 月 30 日开始' },
+      { id: 'p3', name: 'research', color: '#cc657e', purpose: '竞品和记忆类产品的调研笔记', since: '10 月 21 日开始' },
+      // 默认分组：没有项目目录的对话都先归到这里
+      { id: 'p0', name: '未归类', color: '#6f7078', loose: true, purpose: '没有项目目录的对话，在设置里可以归到某个项目', since: '' }
+    ];
+    this.agents = { cc: { name: 'Claude Code', color: '#f0a58a' }, cx: { name: 'Codex', color: '#7fd1c0' } };
+    // 侧栏底部的 Agent 入口与首页一致
+    this.agentList = [
+      { name: 'Claude Code', color: '#f0a58a', status: '已同步', ok: true },
+      { name: 'Codex', color: '#7fd1c0', status: '已同步', ok: true },
+      { name: 'Gemini CLI', color: '#a99bf2', status: '还没有对话', ok: true, idle: true },
+      { name: 'Grok', color: '#d4d4da', status: '2 个记录读不了', ok: false }
+    ];
+    this.kinds = { MD: '#91b5ff', HTML: '#b59cf0', CSV: '#78c7a0', PNG: '#dfba7c', LINK: '#a7a8b0' };
+    // 时间用“分钟”表示：0 = 周日 00:00，1440 = 周一（昨天），2880 = 周二（今天）。现在是今天 16:38
+    this.now = 2880 + 16 * 60 + 38;
+    const T = (d, hm) => { const p = hm.split(':'); return d * 1440 + (+p[0]) * 60 + (+p[1]); };
+    const S = (d, a, b) => [T(d, a), T(d, b)];
+    this.T = T;
+    // segs = 有消息往来的时间段；arts = 写出的资料 [类型, 标题, 写出的时刻]；turns = 消息
+    this.convos = [
+      { id: 'c10', p: 'p1', a: 'cx', segs: [S(2, '15:58', '16:04'), S(2, '16:09', '16:20')], arts: [['MD', 'Codex 适配器流式读取方案', T(2, '16:01')], ['MD', '流式读取测试结果', T(2, '16:20')]],
+        title: '把 Codex 适配器改成流式读取，超过 50MB 的会话文件不要一次读进内存，先写个方案给我看。',
+        turns: [['me', '15:58', '把 Codex 适配器改成流式读取，超过 50MB 的会话文件不要一次读进内存，先写个方案给我看。'], ['tool', '读了 codex.mjs 和 2 个测试文件'], ['agent', '16:01', '现在 codex.mjs 用 readFileSync 一次读完整个 jsonl。方案：改成 readline 逐行读取，只解析 response_item 和 session_meta；旧格式继续一次性解析。方案已写进 docs/adapter-streaming.md。'], ['art', 'MD', 'Codex 适配器流式读取方案'], ['me', '16:09', '方案可以，旧格式那段先不动，开始改吧，改完跑一下测试。'], ['tool', '改了 codex.mjs · 运行 npm test'], ['agent', '16:20', '正在把 readFileSync 换成 readline。41 个测试通过，2 个和旧格式有关的用例待确认，结果写进了测试报告。'], ['art', 'MD', '流式读取测试结果']] },
+      { id: 'c11', name: '资料列表按天分组', p: 'p1', a: 'cc', segs: [S(2, '15:40', '15:52'), S(2, '16:10', '16:12')], arts: [],
+        title: '项目页的资料列表按今天、昨天、更早分组。',
+        turns: [['me', '15:40', '项目页的资料列表按今天、昨天、更早分组。'], ['tool', '改了 ProjectPage.tsx、style.css'], ['agent', '15:52', '已按天分组，空组不显示。'], ['me', '16:10', '跑一下测试'], ['agent', '16:12', '测试通过。']] },
+      { id: 'c1', name: '主窗口改三栏布局', p: 'p1', a: 'cc', segs: [S(2, '11:48', '13:30'), S(2, '13:58', '14:05')], arts: [],
+        title: '主窗口改成三栏：左侧导航、中间会话列表、右侧详情，样式沿用 style.css 的 token。',
+        turns: [['me', '11:48', '主窗口改成三栏：左侧导航、中间会话列表、右侧详情，样式沿用 style.css 的 token。窄窗口时详情覆盖在列表上，加一个返回按钮。'], ['tool', '改了 4 个文件'], ['agent', '13:30', '三栏已完成。'], ['me', '13:58', '顺便把 router.ts 里旧的 /sessions 路由删掉'], ['agent', '14:05', '删除前先把两处深链接测试改到新路由，已处理。']] },
+      { id: 'c3', p: 'p1', a: 'cx', segs: [S(2, '10:40', '11:20')], arts: [],
+        title: '列表里的会话时间差了 8 小时，帮我查一下解析逻辑。',
+        turns: [['me', '10:40', '列表里的会话时间差了 8 小时，帮我查一下解析逻辑。'], ['agent', '11:02', '时间戳按 UTC 解析后没有转本地时区。'], ['me', '11:10', '补一条跨天的测试'], ['agent', '11:20', '已补上跨天和夏令时两个用例。']] },
+      { id: 'c4', p: 'p1', a: 'cx', segs: [S(2, '09:10', '09:40')], arts: [],
+        title: '给 Codex 适配器加几份不同版本的会话样本，然后跑一遍测试。',
+        turns: [['me', '09:10', '给 Codex 适配器加几份不同版本的会话样本，然后跑一遍测试。'], ['tool', '写了 3 个样本文件 · 运行 npm test'], ['agent', '09:40', '新增三份样本，测试全部通过。']] },
+      { id: 'c12', name: 'Catch v1 设计稿', p: 'p1', a: 'cc', segs: [S(1, '14:10', '17:40'), S(1, '19:20', '19:30')], arts: [['HTML', 'Catch v1 设计稿', T(1, '17:40')], ['LINK', 'Catch v1 设计稿 · 在线版', T(1, '17:45'), 'claude.ai/artifact/…'], ['PNG', '首页截图', T(1, '17:20')], ['PNG', '项目页截图', T(1, '17:35')], ['MD', '设计思路说明', T(1, '19:30')]],
+        title: '按 Catch 的设计规范出一版设计稿，每个界面都要能点击。',
+        turns: [['me', '14:10', '按 Catch 的设计规范出一版设计稿，每个界面都要能点击。'], ['tool', '写了 14 个文件'], ['agent', '17:40', '9 个界面已完成。'], ['art', 'HTML', 'Catch v1 设计稿'], ['me', '19:20', '每个界面下方补上设计思路'], ['agent', '19:30', '已补上，另外写了一份设计思路说明。'], ['art', 'MD', '设计思路说明']] },
+      { id: 'c9', name: '写 MVP 的正式 PRD', p: 'p1', a: 'cc', segs: [S(0, '18:02', '19:40'), S(0, '20:10', '20:15')], arts: [['MD', 'Catch Playground MVP 产品需求文档', T(0, '20:15')]],
+        title: '请你以产品经理的视角，输出成一份成文的、严格的、正式的 PRD',
+        turns: [['me', '18:02', '请你以产品经理的视角，输出成一份成文的、严格的、正式的 PRD'], ['agent', '19:40', 'PRD 初稿已写入 docs/PRD.md。'], ['me', '20:10', '数据源可能还有其他 agent，不一定只有 claude code 和 codex'], ['agent', '20:15', 'PRD 已更新。'], ['art', 'MD', 'Catch Playground MVP 产品需求文档']] },
+      { id: 'c6', name: '登录页只留 Google 登录', p: 'p2', a: 'cc', segs: [S(2, '13:20', '13:31'), S(2, '16:02', '16:10')], arts: [['PNG', '登录页 · 深色模式', T(2, '16:10')]],
+        title: '登录页只保留“使用 Google 继续”，去掉邀请码输入框。',
+        turns: [['me', '13:20', '登录页只保留“使用 Google 继续”，去掉邀请码输入框。'], ['agent', '13:31', '已删除邀请码输入框和相关校验。'], ['me', '16:02', '深色模式下按钮边框太亮，调暗一点，截图给我看'], ['tool', '改了 style.css · 截了 1 张图'], ['agent', '16:10', '边框改用 --line，截图在 screenshots/login-dark.png。'], ['art', 'PNG', '登录页 · 深色模式']] },
+      { id: 'c2', p: 'p2', a: 'cx', segs: [S(2, '14:50', '15:05'), S(2, '15:24', '15:30')], arts: [],
+        title: 'Windows 打包脚本里有重复步骤，帮我合并一下，再加上代码签名的占位步骤。',
+        turns: [['me', '14:50', 'Windows 打包脚本里有重复步骤，帮我合并一下，再加上代码签名的占位步骤。'], ['agent', '15:05', '合并了两段重复步骤，加了签名占位。'], ['me', '15:24', '跑一下打包看看能不能过'], ['tool', '运行 npm run package:win · 退出码 1'], ['agent', '15:30', '打包在安装依赖之后失败，可能是 npm ci 被移到了缓存恢复之前。']] },
+      { id: 'c13', p: 'p2', a: 'cx', segs: [S(1, '16:20', '17:05')], arts: [['HTML', 'Windows 打包问题排查', T(1, '17:05')]],
+        title: 'Windows 打包这周失败了好几次，整理一下原因，出一份带截图的 HTML 报告。',
+        turns: [['me', '16:20', 'Windows 打包这周失败了好几次，整理一下原因，出一份带截图的 HTML 报告。'], ['agent', '16:58', '报告已写好。'], ['me', '17:01', '截图放进报告里'], ['agent', '17:05', '附了 4 张截图。'], ['art', 'HTML', 'Windows 打包问题排查']] },
+      { id: 'c7', name: '菜单栏图标深色模式发灰', p: 'p2', a: 'cc', segs: [S(1, '14:00', '14:20')], arts: [],
+        title: '菜单栏图标在深色模式下是灰的，看看是不是没用模板图。',
+        turns: [['me', '14:00', '菜单栏图标在深色模式下是灰的，看看是不是没用模板图。'], ['agent', '14:20', '已按平台区分处理。']] },
+      { id: 'c5', name: '竞品 issue 归纳', p: 'p3', a: 'cc', segs: [S(2, '09:12', '09:40'), S(2, '09:55', '10:02')], arts: [['MD', '竞品用户 issue：最常见的五个问题', T(2, '09:40')], ['CSV', 'issues.csv', T(2, '10:02')]],
+        title: '分析两个竞品的用户 issue，归纳最常见的问题，压缩成五条。',
+        turns: [['me', '09:12', '分析两个竞品的用户 issue，归纳最常见的问题，压缩成五条。'], ['agent', '09:40', '五条归纳写在 competitors.md。'], ['art', 'MD', '竞品用户 issue：最常见的五个问题'], ['me', '09:55', '原始数据也导出一份表格'], ['agent', '10:02', '已导出到 data/issues.csv。'], ['art', 'CSV', 'issues.csv']] },
+      { id: 'c8', name: 'save_note 幂等方案', p: 'p3', a: 'cc', segs: [S(0, '15:30', '16:45')], arts: [['MD', 'save_note 幂等方案', T(0, '16:45')]],
+        title: 'save_note 重复调用会写出重复笔记，设计一个幂等方案。',
+        turns: [['me', '15:30', 'save_note 重复调用会写出重复笔记，设计一个幂等方案。'], ['agent', '16:30', '方案写在 save-note.md。'], ['me', '16:40', '列出需要的测试用例'], ['agent', '16:45', '列了 7 个用例。'], ['art', 'MD', 'save_note 幂等方案']] },
+      { id: 'c20', name: '截图按日期重命名', p: 'p0', a: 'cc', segs: [S(2, '12:05', '12:20')], arts: [],
+        title: '帮我写个脚本，把桌面上的截图按拍摄日期重命名。',
+        turns: [['me', '12:05', '帮我写个脚本，把桌面上的截图按拍摄日期重命名。'], ['tool', '写了 rename-shots.sh'], ['agent', '12:12', '脚本放在 ~/rename-shots.sh，先列出要改的名字，确认后再执行。'], ['me', '12:18', '只处理 png'], ['agent', '12:20', '已改成只匹配 .png。']] },
+      { id: 'c21', name: 'nginx 502 排查', p: 'p0', a: 'cx', segs: [S(1, '21:10', '21:30')], arts: [],
+        title: '这段 nginx 配置为什么一直 502？',
+        turns: [['me', '21:10', '这段 nginx 配置为什么一直 502？'], ['agent', '21:18', 'upstream 指向 127.0.0.1:3000，服务实际监听 3001。'], ['me', '21:25', '改完怎么验证'], ['agent', '21:30', '先 nginx -t 检查语法，再 reload，然后 curl 一下。']] }
+    ];
+  }
+
+  get previews() { return {
+    'Codex 适配器流式读取方案': ['# Codex 适配器流式读取方案', '## 问题', '超过 50MB 的会话文件现在用 readFileSync 一次读进内存，内存会涨到 400MB 左右。', '## 方案', '改成 readline 逐行读取，只解析 response_item 和 session_meta 两类事件，其余跳过。', '## 兼容', '旧格式（没有 type 字段的）继续走一次性解析，两套逻辑互不影响。'],
+    '流式读取测试结果': ['# 流式读取测试结果', '41 个通过，2 个待确认。', '## 待确认', 'v1.jsonl：旧格式样本，解析结果与之前一致，但耗时多了 40ms。', 'interrupted.jsonl：最后一行不完整，需要确认是跳过还是报错。'],
+    'Catch Playground MVP 产品需求文档': ['# Catch Playground MVP 产品需求文档', '## 1. 背景', '同一个项目分散在多个 Agent 里，资料难找、回来就忘了做到哪。', '## 2. 目标用户', '同时用两个以上 Agent 写代码和写文档的人。'],
+    '设计思路说明': ['# 设计思路说明', '每个界面回答一个问题：首页回答“现在该干什么”，项目页回答“这个项目做到哪了”。', '## 不放什么', '不放概括、不猜状态，只展示原话和能数出来的事实。'],
+    '竞品用户 issue：最常见的五个问题': ['# 竞品用户 issue：最常见的五个问题', '1. 同步卡住时没有进度提示', '2. 找不到之前的对话', '3. 导出的格式不统一', '4. 多设备之间记录对不上', '5. 删除后无法恢复'],
+    'save_note 幂等方案': ['# save_note 幂等方案', '用 note_id 加内容哈希判断重复；并发写入以先到的为准；外部编辑冲突时保留两份并提示。']
+  }; }
+  get paths() { return { 'Codex 适配器流式读取方案': 'docs/adapter-streaming.md', '流式读取测试结果': 'docs/streaming-test.md', 'Catch v1 设计稿': 'design/ui-demo/index.html', '首页截图': 'design/ui-demo/shots/home.png', '项目页截图': 'design/ui-demo/shots/project.png', '设计思路说明': 'design/ui-demo/notes.md', 'Catch Playground MVP 产品需求文档': 'docs/PRD.md', '登录页 · 深色模式': 'screenshots/login-dark.png', 'Windows 打包问题排查': 'reports/windows-build/index.html', '竞品用户 issue：最常见的五个问题': 'competitors.md', 'issues.csv': 'data/issues.csv', 'save_note 幂等方案': 'save-note.md' }; }
+  get sheets() { return { 'issues.csv': [['编号', '标题', '标签'], ['412', '同步卡在 99%', 'sync'], ['398', '搜不到旧对话', 'search'], ['377', '导出 md 乱码', 'export'], ['361', '两台电脑记录对不上', 'sync']] }; }
+
+  flash(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2000); }
+
+  window() {
+    const s = this.state.scale;
+    if (s === 'today') return [2880 + 8 * 60, 2880 + 17 * 60];
+    if (s === 'three') return [0, 2880 + 24 * 60];
+    return [-4 * 1440, 2880 + 24 * 60];
+  }
+
+  last(c) { return c.segs[c.segs.length - 1][1]; }
+
+  // 对话的名字：Agent 自己记的会话标题优先（Claude Code 会写），没有就取你第一句话的第一个分句
+  convName(c) { if (c.name) return c.name; const t = c.title.split(/[，。；！？,.;!?]/)[0].trim(); return t.length > 26 ? t.slice(0, 26) + '…' : t; }
+
+  dur(c) { const m = this.last(c) - c.segs[0][0]; return m < 60 ? m + ' 分钟' : (Math.round(m / 6) / 10) + ' 小时'; }
+
+  whenOf(m) {
+    const d = this.now - m;
+    if (d < 60) return d + ' 分钟前';
+    const day = Math.floor(m / 1440);
+    const hm = Math.floor((m % 1440) / 60) + ':' + ('0' + (m % 60)).slice(-2);
+    return day === 2 ? hm : day === 1 ? '昨天' : '周日';
+  }
+
+  hm(m) { return ['周日', '周一', '今天'][Math.floor(m / 1440)] + ' ' + Math.floor((m % 1440) / 60) + ':' + ('0' + (m % 60)).slice(-2); }
+
+  renderVals() {
+    const v = this.baseVals();
+    const st = this.state;
+    const scope = st.scope || '';
+    const navBase = 'display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 4px 8px; margin-bottom: 1px; border-radius: 7px; font-size: 13px; text-align: left; font-family: inherit; cursor: pointer; border: 0; text-decoration: none; box-sizing: border-box; ';
+    const navStyle = (on) => navBase + (on ? 'background: #2b303a; color: #eeeef0; font-weight: 550;' : 'background: transparent; color: #a7a8b0;');
+    const lasts = { p1: '16:20', p2: '16:10', p3: '10:02', p0: '12:20' };
+    v.nav = { home: { style: navStyle(false) }, artifacts: { style: navStyle(false) }, prompts: { style: navStyle(false) } };
+    v.allNavStyle = navStyle(!scope);
+    v.navProjects = this.projects.map((p) => ({ name: p.name, href: 'Project.dc.html', last: lasts[p.id] || '',
+      dot: 'width: 8px; height: 8px; flex-shrink: 0; border-radius: 2px; background: ' + p.color + ';',
+      style: navStyle(scope === p.id) + (p.loose ? ' opacity: 0.85;' : '') }));
+    v.onSearchOpen = () => this.flash('搜索你说过的话、资料和项目');
+    Object.assign(v, {
+      agentIn: () => { if (!this.state.agentTip) this.setState({ agentTip: true }); },
+      agentOut: () => { if (this.state.agentTip) this.setState({ agentTip: false }); },
+      agentTip: !!this.state.agentTip,
+      agentDots: this.agentList.slice(0, 3).map((g, k) => ({ style: 'width: 8px; height: 8px; border-radius: 50%; margin-left: ' + (k ? -3 : 0) + 'px; background: ' + g.color + '; box-shadow: 0 0 0 2px #111113;' })),
+      agentHasMore: this.agentList.length > 3, agentMore: '+' + (this.agentList.length - 3),
+      agentLabel: this.agentList.length + ' 个 Agent',
+      agentAria: '读取 ' + this.agentList.length + ' 个 Agent' + (this.agentList.some((g) => !g.ok) ? '，有 ' + this.agentList.filter((g) => !g.ok).length + ' 个需要处理' : '，都已同步'),
+      agentStatusDot: 'width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: ' + (this.agentList.some((g) => !g.ok) ? '#dfba7c' : '#78c7a0') + ';',
+      agentChipStyle: 'margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border-radius: 8px; font-size: 11.5px; color: #8d8e96; text-decoration: none; ' + (this.state.agentTip ? 'background: #1d1d21;' : ''),
+      agentRows: this.agentList.map((g) => ({
+        name: g.name, status: g.status,
+        dot: 'width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: ' + g.color + ';',
+        statusStyle: 'flex-shrink: 0; font-size: 11.5px; color: ' + (!g.ok ? '#dfba7c' : g.idle ? '#6f7078' : '#8d8e96') + ';'
+      }))
+    });
+    return v;
+  }
+
+  baseVals() {
+    const { scope, sel, scale, q, mode, closed, hover, toast } = this.state;
+    const [w0, w1] = this.window();
+    const pct = (m) => ((m - w0) / (w1 - w0)) * 100;
+    const clip = (a, b) => [Math.max(a, w0), Math.min(b, w1)];
+    const needle = q.trim().toLowerCase();
+    const hits = (c) => needle ? c.turns.filter((t) => (t[0] === 'me' || t[0] === 'agent') && t[2].toLowerCase().indexOf(needle) >= 0).length : 0;
+    const selArt = this.state.selArt || '';
+    const hasSel = (!!sel && !!this.convos.filter((c) => c.id === sel)[0]) || !!selArt;
+    const treeW = Math.max(320, Math.min(760, this.state.treeW || 470));
+    const nameW = hasSel ? treeW - 70 - 16 : 420;
+    const rowBase = 'display: flex; align-items: center; border-radius: 8px; cursor: pointer; ';
+    const barStyle = (a, b, col, h, op) => {
+      const c = clip(a, b);
+      if (c[1] <= c[0]) return null;
+      return 'position: absolute; top: 50%; transform: translateY(-50%); left: ' + pct(c[0]).toFixed(2) + '%; width: max(8px, ' + (pct(c[1]) - pct(c[0])).toFixed(2) + '%); height: ' + h + 'px; border-radius: 99px; background: ' + col + '; opacity: ' + op + '; box-shadow: inset 0 1px 0 #ffffff33;';
+    };
+    const rows = [];
+    const pushConvs = (pr, cs) => {
+      cs.forEach((c, ci) => {
+        const ag = this.agents[c.a];
+        const on = c.id === sel;
+        const hov = c.id === hover;
+        const lastConv = ci === cs.length - 1;
+        const h = hits(c);
+        const lit = on || hov;
+        const span = clip(c.segs[0][0], this.last(c));
+        const track = span[1] > span[0] ? [{ tip: '', style: 'position: absolute; top: 50%; height: 2px; margin-top: -1px; left: ' + pct(span[0]).toFixed(2) + '%; width: ' + (pct(span[1]) - pct(span[0])).toFixed(2) + '%; border-radius: 1px; background: ' + ag.color + (lit ? '55' : '2e') + ';' }] : [];
+        const bars = track.concat(c.segs.map((s) => ({ style: barStyle(s[0], s[1], ag.color, 8, lit ? 1 : 0.78), tip: ag.name + ' · ' + this.hm(s[0]) + ' – ' + this.hm(s[1]).slice(-5) })).filter((b) => b.style));
+        rows.push({
+          isProject: false, isConv: true, isArt: false, label: this.convName(c), full: '第一句：' + c.title, convMeta: c.turns.filter((t) => t[0] === 'me').length + ' 轮 · ' + this.dur(c),
+          labelStyle: 'min-width: 0; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ' + (on ? '#ffffff' : needle && !h ? '#55565c' : '#d4d4d8') + '; font-weight: ' + (on ? 550 : 400) + ';',
+          adot: 'width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: ' + ag.color + ';',
+          treeLine: 'position: absolute; left: 16px; top: 0; ' + (lastConv && !c.arts.length ? 'height: 50%;' : 'bottom: 0;') + ' border-left: 1px solid #2e2e33;',
+          when: this.whenOf(this.last(c)), whenColor: this.now - this.last(c) < 60 ? '#91b5ff' : '#6f7078',
+          rowStyle: rowBase + 'height: 28px; ' + (on ? 'background: #26262a;' : hov ? 'background: #1b1b1e;' : ''),
+          nameStyle: 'position: relative; width: ' + nameW + 'px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 ' + (scope ? 10 : 18) + 'px; min-width: 0;',
+          bars, hasMark: false, markStyle: '', markTip: '', marks: [], chips: [], hasMoreArts: false, moreArtsLabel: '', toggleArts: null, agentName: ag.name, offRange: bars.length === 0, hasSpanLabel: lit && bars.length > 0, spanLabel: this.hm(c.segs[0][0]).slice(-5) + ' – ' + this.hm(this.last(c)).slice(-5), spanLabelStyle: 'position: absolute; top: 50%; transform: translateY(-50%); left: calc(' + Math.min(pct(span[1]), 88).toFixed(2) + '% + 8px); font-size: 11px; color: #8d8e96; white-space: nowrap; pointer-events: none;',
+          hasHit: h > 0, hitLabel: h + ' 处', pdot: '', meta: '', chev: '', elbow: '', badge: '', ext: '',
+          pick: () => this.setState({ sel: c.id, selArt: '' }), hoverIn: () => { if (this.state.hover !== c.id) this.setState({ hover: c.id }); }
+        });
+        // 资料像 fork 一样挂在对话下面：一行一个，折线连回对话；多于 3 个时先露 2 个，再加一行“还有 N 个”
+        const artOpen = !!(this.state.artOpen || {})[c.id];
+        const shownArts = artOpen || c.arts.length <= 3 ? c.arts : c.arts.slice(0, 2);
+        const lines = shownArts.map((a) => ({ file: a })).concat(c.arts.length > 3 ? [{ more: true }] : []);
+        const indent = scope ? 16 : 24;
+        lines.forEach((ln, li) => {
+          const lastLine = li === lines.length - 1;
+          const a = ln.file;
+          rows.push({
+            isProject: false, isConv: false, isArt: true, isFile: !!a, isMore: !!ln.more,
+            label: a ? a[1] : (artOpen ? '收起' : '还有 ' + (c.arts.length - 2) + ' 份资料'), ext: a ? a[0] : '', tip: a ? a[1] + ' · 写出于 ' + this.hm(a[2]) : '',
+            elbow: 'position: absolute; left: ' + indent + 'px; top: -6px; width: 9px; height: 18px; border-left: 1px solid #34343a; border-bottom: 1px solid #34343a; border-bottom-left-radius: 6px;',
+            hasStem: !lastLine, stem: 'position: absolute; left: ' + indent + 'px; top: 12px; bottom: 0; border-left: 1px solid #34343a;',
+            toggleArts: () => { const n = Object.assign({}, this.state.artOpen || {}); n[c.id] = !n[c.id]; this.setState({ artOpen: n }); },
+            marks: a && a[2] >= w0 && a[2] <= w1 ? [{ tip: a[1] + ' · ' + this.hm(a[2]), style: 'position: absolute; top: 50%; left: ' + pct(a[2]).toFixed(2) + '%; width: 7px; height: 7px; margin-left: -3.5px; transform: translateY(-50%); border-radius: 50%; background: #c9cad0; box-shadow: 0 0 0 2px #131315;' }] : [],
+            when: '', whenColor: '#6f7078',
+            rowStyle: rowBase + 'height: 24px; ' + (a && this.state.selArt === c.id + ':' + c.arts.indexOf(a) ? 'background: #26262a;' : ''),
+            nameStyle: 'position: relative; width: ' + nameW + 'px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 ' + (indent + 16) + 'px; min-width: 0;',
+            bars: [], hasMark: false, markStyle: '', markTip: '', agentName: '', convMeta: '', chips: [], hasMoreArts: false, moreArtsLabel: '',
+            offRange: false, hasSpanLabel: false, spanLabel: '', spanLabelStyle: '', hasHit: false, hitLabel: '', adot: '', labelStyle: '', full: '', pdot: '', meta: '', chev: '', treeLine: '', badge: '',
+            pick: a ? () => this.setState({ selArt: c.id + ':' + c.arts.indexOf(a), sel: '', menu: '' }) : () => {}, hoverIn: () => {}
+          });
+        });
+      });
+    };
+    this.projects.filter((pr) => !scope || pr.id === scope).forEach((pr) => {
+      const cs = this.convos.filter((c) => c.p === pr.id && (!needle || hits(c) > 0)).sort((a, b) => this.last(b) - this.last(a));
+      if (!cs.length) return;
+      if (scope) { pushConvs(pr, cs); return; }
+      const isClosed = !!closed[pr.id];
+      const allSegs = [];
+      cs.forEach((c) => c.segs.forEach((s) => allSegs.push(s)));
+      rows.push({
+        isProject: true, isConv: false, isArt: false, label: pr.name, meta: cs.length + ' 个对话 · ' + cs.reduce((n, c) => n + c.arts.length, 0) + ' 份资料',
+        chev: isClosed ? 'M9 6l6 6-6 6' : 'M6 9l6 6 6-6', pdot: 'width: 8px; height: 8px; flex-shrink: 0; border-radius: 2px; background: ' + pr.color + ';',
+        when: this.whenOf(Math.max.apply(null, cs.map((c) => this.last(c)))), whenColor: '#8d8e96',
+        rowStyle: rowBase + 'height: 26px; margin-top: 12px; cursor: default;',
+        nameStyle: 'width: ' + nameW + 'px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 10px; min-width: 0;',
+        bars: [], hasMark: false, markStyle: '', markTip: '', marks: [], chips: [], hasMoreArts: false, moreArtsLabel: '', toggleArts: null, agentName: '', convMeta: '',
+        offRange: false, hasSpanLabel: false, spanLabel: '', spanLabelStyle: '', hasHit: false, hitLabel: '', treeLine: '', adot: '', labelStyle: '', full: '', elbow: '', badge: '', ext: '',
+        pick: () => { const n = Object.assign({}, closed); n[pr.id] = !n[pr.id]; this.setState({ closed: n }); }, hoverIn: () => {}
+      });
+      if (isClosed) return;
+      pushConvs(pr, cs);
+    });
+    // 时间轴刻度
+    const ticks = [];
+    const gridLines = [];
+    const tickXs = [];
+    const addTick = (m, label) => {
+      const x = pct(m);
+      if (x < 0 || x > 100) return;
+      ticks.push({ label, style: 'position: absolute; top: 0; bottom: 0; left: ' + x.toFixed(2) + '%; display: flex; align-items: center; padding-left: 5px; white-space: nowrap;' });
+      tickXs.push(x);
+    };
+    if (scale === 'today') { for (let h = 9; h <= 16; h++) addTick(2880 + h * 60, h + ':00'); }
+    else if (scale === 'three') { ['周日', '周一', '今天'].forEach((d, k) => { addTick(k * 1440, d); addTick(k * 1440 + 720, '12:00'); }); }
+    else { ['周四', '周五', '周六', '周日', '周一', '今天'].forEach((d, k) => addTick((k - 3) * 1440, d)); }
+    tickXs.forEach((x, k) => { if (k % 2 === 0) { const nx = k + 1 < tickXs.length ? tickXs[k + 1] : 100; gridLines.push({ style: 'position: absolute; top: 0; bottom: 0; left: ' + x.toFixed(2) + '%; width: ' + (nx - x).toFixed(2) + '%; background: #ffffff05;' }); } });
+    const nowX = pct(this.now).toFixed(2);
+    const c = this.convos.filter((x) => x.id === sel)[0] || this.convos[0];
+    const pr = this.projects.filter((p) => p.id === c.p)[0];
+    const ag = this.agents[c.a];
+    const msgs = c.turns.filter((t) => mode === 'all' || t[0] === 'me').map((t) => {
+      const b = { isText: false, isTool: false, isArt: false, text: '', time: '', name: '', initial: '', avatar: '', nameStyle: '', textStyle: '', badge: '', ext: '', go: null };
+      if (t[0] === 'tool') return Object.assign(b, { isTool: true, text: t[1] });
+      if (t[0] === 'art') { const col = this.kinds[t[1]]; const k = c.arts.findIndex((x) => x[1] === t[2]); return Object.assign(b, { isArt: true, ext: t[1], text: t[2], go: () => { if (k >= 0) this.setState({ selArt: c.id + ':' + k, sel: '', menu: '' }); }, badge: 'flex-shrink: 0; display: inline-grid; place-items: center; height: 16px; padding: 0 4px; border-radius: 4px; font-size: 9px; font-weight: 700; color: ' + col + '; background: ' + col + '1a; border: 1px solid ' + col + '33;' }); }
+      const me = t[0] === 'me';
+      return Object.assign(b, {
+        isText: true, text: t[2], time: t[1], name: me ? '你' : ag.name, initial: me ? '你' : ag.name.slice(0, 1),
+        avatar: 'position: absolute; left: -24px; top: 14px; width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 4px #131315; background: ' + (me ? '#eeeef0' : ag.color) + ';',
+        nameStyle: 'font-weight: 600; color: ' + (me ? '#dcdce0' : ag.color) + ';',
+        textStyle: 'margin-top: 2px; word-break: break-word; ' + (me ? 'font-size: 13.5px; line-height: 1.65; color: #f2f2f4;' : 'font-size: 13.5px; line-height: 1.75; color: #b9bac1;')
+      });
+    });
+    const count = (a) => this.convos.filter((x) => x.a === a).length;
+    return {
+      nowLabel: Math.floor((this.now % 1440) / 60) + ':' + ('0' + (this.now % 60)).slice(-2),
+      projectCount: String(this.projects.length),
+      rows, noRows: rows.length === 0, ticks, gridLines, hasSel, noSel: !hasSel, q, toast, hasToast: !!toast,
+      isScoped: !!scope, notScoped: !scope,
+      treeStyle: hasSel ? 'width: ' + treeW + 'px; flex-shrink: 0; display: flex; flex-direction: column; min-width: 0;' : 'flex: 1; min-width: 0; display: flex; flex-direction: column;',
+      band: (() => { const p = this.projects.filter((x) => x.id === scope)[0] || this.projects[0]; const cs = this.convos.filter((c) => c.p === p.id);
+        const ags = Array.from(new Set(cs.map((c) => this.agents[c.a].name))).join('、');
+        return { name: p.name, purpose: p.purpose, meta: p.since + ' · ' + ags + ' · ' + cs.length + ' 个对话 · ' + cs.reduce((n, c) => n + c.arts.length, 0) + ' 份资料',
+          dot: 'width: 12px; height: 12px; border-radius: 3px; background: ' + p.color + ';', style: 'flex-shrink: 0; padding: 20px 20px 14px; background: linear-gradient(180deg, ' + p.color + '24 0%, #131315 100%); border-bottom: 1px solid #242427;' }; })(),
+      ...((ni) => ({ navItems: ni, navTop: ni.slice(0, 1), navBottom: ni.slice(1) }))([['首页', 'Main.dc.html', 'M4 11l8-6 8 6v8H4z', false], ['资料', 'Artifacts.dc.html', 'M6 3h8l4 4v14H6zM14 3v4h4', false], ['我的提示词', 'Prompts.dc.html', 'M5 5h14v10H9l-4 4z', false]].map((n) => ({
+        label: n[0], href: n[1], icon: n[2], style: 'display: flex; align-items: center; gap: 9px; min-height: 30px; padding: 4px 8px; margin-bottom: 1px; border-radius: 7px; text-decoration: none; ' + (n[3] ? 'background: #2b303a; color: #eeeef0; font-weight: 550;' : 'color: #a7a8b0;') }))),
+      navProjects: [{ id: '', name: '全部项目', color: '' }].concat(this.projects).map((p) => ({ name: p.name, href: p.id ? 'Project.dc.html' : 'Conversations.dc.html',
+        dot: p.id ? 'width: 8px; height: 8px; flex-shrink: 0; border-radius: 2px; background: ' + p.color + ';' : 'width: 8px; height: 8px; flex-shrink: 0; box-sizing: border-box; border-radius: 2px; border: 1px solid #6f7078;',
+        style: 'display: flex; align-items: center; gap: 9px; min-height: 28px; padding: 3px 8px; border-radius: 7px; font-size: 12.5px; text-decoration: none; ' + ((scope || '') === p.id ? 'background: #2b303a; color: #eeeef0; font-weight: 550;' : 'color: #a7a8b0;') })),
+      onCopyProject: () => this.flash('已复制项目上下文'),
+      onEditPurpose: () => this.flash('可以改成你自己的一句话'),
+      totalLabel: scope ? '' : this.convos.length + ' 个 · ' + this.projects.length + ' 个项目',
+      nameColHead: 'width: ' + nameW + 'px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; padding-left: 12px;',
+      nowLineStyle: 'position: absolute; top: 0; bottom: 0; left: ' + nowX + '%; border-left: 1px solid #91b5ff59; pointer-events: none;',
+      nowLabelStyle: 'position: absolute; top: 6px; left: ' + nowX + '%; transform: translateX(-50%); padding: 0 6px; border-radius: 99px; color: #c7d7ff; background: #2a3550; font-size: 10.5px; line-height: 17px;',
+      agentLegend: Object.keys(this.agents).map((k) => ({ name: this.agents[k].name, count: String(count(k)), bar: 'width: 14px; height: 6px; border-radius: 2px; background: ' + this.agents[k].color + ';' })),
+      facets: (scope ? [] : [{ label: '所有项目', go: () => this.flash('按项目筛选') }]).concat([{ label: '所有 Agent', go: () => this.flash('按 Agent 筛选') }]),
+      scales: [['today', '今天'], ['three', '近 3 天'], ['week', '近 7 天']].map((s) => ({ label: s[1], on: scale === s[0], go: () => this.setState({ scale: s[0] }),
+        style: 'height: 24px; padding: 0 10px; border: 0; border-radius: 6px; font-family: inherit; font-size: 12px; cursor: pointer; ' + (scale === s[0] ? 'background: #2b303a; color: #eeeef0; font-weight: 550;' : 'background: transparent; color: #8d8e96;') })),
+      cur: { title: this.convName(c), first: c.title, project: pr.name, agent: ag.name, span: this.hm(c.segs[0][0]) + ' – ' + this.hm(this.last(c)).slice(-5) + ' · ' + c.turns.filter((t) => t[0] === 'me').length + ' 句',
+        pdot: 'width: 7px; height: 7px; border-radius: 2px; background: ' + pr.color + ';', adot: 'width: 6px; height: 6px; border-radius: 50%; background: ' + ag.color + ';' },
+      modes: [['all', '完整'], ['me', '只看我说的']].map((m) => ({ label: m[1], on: mode === m[0], go: () => this.setState({ mode: m[0] }),
+        style: 'height: 20px; padding: 0 8px; border: 0; border-radius: 5px; font-family: inherit; font-size: 11.5px; cursor: pointer; ' + (mode === m[0] ? 'background: #2b303a; color: #eeeef0;' : 'background: transparent; color: #8d8e96;') })),
+      msgs,
+      closeSel: () => this.setState({ sel: '', selArt: '' }),
+      isMsgPanel: !!sel && !selArt, isFilePanel: !!selArt,
+      file: (() => {
+        if (!selArt) return {};
+        const parts = selArt.split(':'); const fc = this.convos.filter((x) => x.id === parts[0])[0]; const a = fc.arts[+parts[1]];
+        const fp = this.projects.filter((p) => p.id === fc.p)[0];
+        const k = a[0];
+        const pv = this.previews[a[1]] || ['# ' + a[1]];
+        return {
+          title: a[1], ext: k === 'LINK' ? '链接' : k, project: fp.name, conv: this.convName(fc), pdot: 'width: 7px; height: 7px; flex-shrink: 0; border-radius: 2px; background: ' + fp.color + ';',
+          path: k === 'LINK' ? a[3] : (this.paths[a[1]] || ''), address: k === 'LINK' ? a[3] : 'file://' + (this.paths[a[1]] || ''),
+          isLocal: k !== 'LINK', isLink: k === 'LINK', isDoc: k === 'MD', isWeb: k === 'HTML' || k === 'LINK', isSheet: k === 'CSV', isImage: k === 'PNG',
+          webNote: k === 'LINK' ? '在这里直接加载网页。如果对方网站不允许被嵌入，这里会换成一张卡片，只留“在浏览器中打开”。' : '本地网页在这里直接加载，可以点击、滚动；引用的图片和样式一起显示。',
+          lines: pv.map((t) => ({ t: t.replace(/^#+ /, ''), style: t.indexOf('# ') === 0 ? 'font-size: 18px; font-weight: 600; margin: 0 0 12px;' : t.indexOf('## ') === 0 ? 'font-size: 14px; font-weight: 600; margin: 14px 0 4px; color: #dcdce0;' : 'font-family: Georgia, "Songti SC", serif; font-size: 13.5px; line-height: 1.75; color: #b9bac1;' })),
+          rows: (this.sheets[a[1]] || []).map((r, ri) => ({ style: 'display: grid; grid-template-columns: 60px minmax(0, 1fr) 90px; gap: 10px; padding: 7px 12px; font-size: 12px; border-bottom: 1px solid #26262a; ' + (ri === 0 ? 'background: #222226; color: #a7a8b0; font-weight: 600;' : 'color: #c9cad0;'), cells: r.map((t) => ({ t })) })),
+          openConv: () => this.setState({ sel: fc.id, selArt: '' })
+        };
+      })(),
+      onOpenLink: () => this.flash('已在浏览器中打开'),
+      onReveal: () => this.flash('已在 Finder 中显示'),
+      dragClass: 'drag' + (this.state.dragging ? ' on' : ''),
+      rootCursor: this.state.dragging ? 'cursor: col-resize; user-select: none;' : '',
+      dragStart: (e) => { this._drag = { x: e.clientX, w: treeW }; this.setState({ dragging: true }); if (e.preventDefault) e.preventDefault(); },
+      dragMove: (e) => { if (!this._drag) return; const w = Math.max(320, Math.min(760, this._drag.w + e.clientX - this._drag.x)); if (w !== this.state.treeW) this.setState({ treeW: w }); },
+      dragEnd: () => { if (this._drag) { this._drag = null; this.setState({ dragging: false }); } },
+      hoverOut: () => { if (this.state.hover) this.setState({ hover: '' }); },
+      onQuery: (e) => this.setState({ q: e.target.value }),
+      onResume: () => this.flash('已在 ' + ag.name + ' 中打开'),
+      onOpen: () => this.flash('已用默认应用打开')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>关键状态</title>
+<style>html,body{margin:0;padding:0;overflow:hidden}</style>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#91b5ff}a:hover{color:#b9cfff}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 20px; background: #0e0f11; color: #eeeef0; font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif; font-size: 13px; line-height: 1.6; -webkit-font-smoothing: antialiased;">
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
+<div style="font-size: 12px; color: #6f7078;">首页 · 还没有任何记录</div>
+<div style="flex: 1; display: grid; place-items: center; padding: 24px; background: #131315; border: 1px solid #2a2a2e; border-radius: 12px; text-align: center;">
+<div>
+<div style="display: flex; justify-content: center; gap: 6px; margin-bottom: 16px;"><span style="width: 34px; height: 10px; border-radius: 3px; background: #8b70d033;"></span><span style="width: 22px; height: 10px; border-radius: 3px; background: #467ff033;"></span><span style="width: 28px; height: 10px; border-radius: 3px; background: #cc657e33;"></span></div>
+<h3 style="margin: 0 0 6px; font-size: 16px; font-weight: 600;">去你常用的 AI Agent 里做点事</h3>
+<p style="margin: 0 0 16px; font-size: 13px; color: #a7a8b0;">Claude Code、Codex 等 Agent 的对话会按项目自动出现在这里</p>
+<button type="button" style="height: 30px; padding: 0 12px; border: 1px solid #353538; border-radius: 9px; background: transparent; color: #dcdce0; font-size: 12.5px;">指定记录所在目录</button>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
+<div style="font-size: 12px; color: #6f7078;">首页 · 今天还没有对话</div>
+<div style="flex: 1; padding: 26px 24px; background: #131315; border: 1px solid #2a2a2e; border-radius: 12px;">
+<div style="font-size: 12px; color: #6f7078;">周二 · 11 月 17 日</div>
+<h3 style="margin: 6px 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.8px;">今天还没有对话</h3>
+<div style="font-size: 13px; color: #a7a8b0;">上次停在昨天 19:30，最近对话照常显示</div>
+<div style="margin-top: 20px; padding: 14px; border-radius: 14px; border: 1px solid #8b70d033; background: linear-gradient(160deg, #8b70d01c 0%, #1b1b1e 55%);">
+<div style="display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #8d8e96;"><span style="width: 7px; height: 7px; border-radius: 2px; background: #8b70d0;"></span>catch-playground<span style="margin-left: auto; display: inline-flex; align-items: center; gap: 5px;"><span style="width: 5px; height: 5px; border-radius: 50%; background: #f0a58a;"></span>Claude Code</span></div>
+<div style="margin-top: 6px; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">按 Catch 的设计规范出一版设计稿</div>
+<div style="margin-top: 2px; font-size: 12px; color: #8d8e96;">你：每个界面下方补上设计思路 · 昨天 19:30</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
+<div style="font-size: 12px; color: #6f7078;">搜索 · 没有结果</div>
+<div style="flex: 1; padding: 14px; background: #131315; border: 1px solid #2a2a2e; border-radius: 12px; display: flex; flex-direction: column;">
+<div style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; background: #1c1c1f; border: 1px solid #3c3d42; border-radius: 9px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6f7078" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>签名证书</div>
+<div style="flex: 1; display: grid; place-items: center; text-align: center;">
+<div>
+<h3 style="margin: 0 0 4px; font-size: 15px; font-weight: 600;">没有说过"签名证书"</h3>
+<p style="margin: 0 0 14px; font-size: 12.5px; color: #a7a8b0;">搜过你说的话、资料文件名和项目名</p>
+<div style="font-size: 12.5px; color: #8d8e96;">相近的：<span style="color: #91b5ff;">代码签名</span>、<span style="color: #91b5ff;">证书</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
+<div style="font-size: 12px; color: #6f7078;">项目页 · 还没有资料</div>
+<div style="flex: 1; padding: 22px; background: #131315; border: 1px solid #2a2a2e; border-radius: 12px;">
+<h3 style="margin: 0 0 12px; font-size: 14px; font-weight: 600;">资料</h3>
+<div style="padding: 22px 16px; border: 1px dashed #333338; border-radius: 12px; text-align: center;">
+<div style="font-size: 13px; color: #a7a8b0;">这个项目还没有写出文档、网页、表格或图片</div>
+<div style="margin-top: 2px; font-size: 12px; color: #6f7078;">代码和配置的改动不算资料，在对话里看</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
+<div style="font-size: 12px; color: #6f7078;">设置 · 有记录读不了</div>
+<div style="flex: 1; padding: 22px; background: #131315; border: 1px solid #2a2a2e; border-radius: 12px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7fd1c0;"></span><h3 style="margin: 0; font-size: 14px; font-weight: 600;">Codex · 2 个记录读不了</h3></div>
+<div style="font-size: 12.5px; color: #a7a8b0;">记录格式是新版本，其余 64 个不受影响。</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 9px; background: #19191c; border: 1px solid #2a2a2e; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; color: #8d8e96;">
+<span>rollout-2026-11-17-…a41.jsonl</span>
+<span>rollout-2026-11-17-…c07.jsonl</span></div>
+<div style="display: flex; gap: 8px; margin-top: auto;">
+<button type="button" style="height: 30px; padding: 0 12px; border: 1px solid #353538; border-radius: 9px; background: transparent; color: #dcdce0; font-size: 12.5px;">再试一次</button>
+<button type="button" style="height: 30px; padding: 0 12px; border: 0; background: transparent; color: #91b5ff; font-size: 12.5px;">复制诊断信息</button>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
+<div style="font-size: 12px; color: #6f7078;">接着做 · 打不开原对话</div>
+<div style="flex: 1; display: grid; place-items: center; padding: 16px; background: #0b0b0c; border: 1px solid #2a2a2e; border-radius: 12px;">
+<div role="dialog" aria-label="打不开原对话" style="width: 100%; max-width: 330px; box-sizing: border-box; padding: 20px; background: #202023; border: 1px solid #353538; border-radius: 16px; box-shadow: 0 24px 80px #00000080;">
+<h3 style="margin: 0 0 4px; font-size: 15px; font-weight: 600;">打不开原来的对话</h3>
+<p style="margin: 0 0 16px; font-size: 12.5px; color: #a7a8b0;">项目目录已经移走。可以把这个对话的上下文带进一个新对话。</p>
+<div style="display: flex; gap: 8px; justify-content: flex-end;">
+<button type="button" style="height: 30px; padding: 0 12px; border: 1px solid #353538; border-radius: 9px; background: transparent; color: #dcdce0; font-size: 12.5px;">找到目录</button>
+<button type="button" style="height: 30px; padding: 0 15px; border: 0; border-radius: 24px; background: linear-gradient(110deg, #467ff0 0%, #8b70d0 52%, #cc657e 100%); color: #fff; font-size: 12.5px; font-weight: 600;">带上下文新开</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

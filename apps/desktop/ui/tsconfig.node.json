@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "include": [
+    "vite.config.ts",
+    "playwright.engine.config.ts",
+    "e2e-engine",
+    "scripts",
+    "tests/engineServers.test.ts",
+    "tests/tokens.test.ts",
+    "tests/keydown-listeners.test.ts",
+    "tests/query-keys.test.ts",
+    "tests/stylesheets.test.ts",
+    "tests/contract-coverage.test.ts",
+    "tests/ui-literals.test.ts"
+  ],
+  "exclude": []
+}

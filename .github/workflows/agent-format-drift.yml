@@ -1,0 +1,68 @@
+name: Agent session format drift
+
+# Called by required CI with the reviewed pins and by agent-format-nightly.yml with both release channels.
+on:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: reviewed
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    name: Official recordings (${{ inputs.mode }}, offline models)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+      FORMAT_MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - run: pnpm install --frozen-lockfile
+      - name: Type-check the recording harness
+        run: pnpm exec tsc -p scripts
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build the real adapter verifier
+        run: cargo build --locked -p catch-registry --example check_agent_format
+      - name: Test the bounded local model protocol
+        run: node --test scripts/agent-format/*.test.ts
+      - id: versions
+        name: Select reviewed pins or the scheduled release channel
+        run: node scripts/agent-format/versions.ts "$FORMAT_MODE" >> "$GITHUB_OUTPUT"
+      - name: Install selected official CLIs (installation failures)
+        env:
+          CLAUDE_VERSION: ${{ steps.versions.outputs.claude }}
+          CODEX_VERSION: ${{ steps.versions.outputs.codex }}
+        run: |
+          docker build --pull --no-cache -t catch-format-drift \
+            --build-arg "ACP_ASSETS=$(node scripts/agent-format/acp-assets.ts)" \
+            --build-arg "CLAUDE_VERSION=$CLAUDE_VERSION" \
+            --build-arg "CODEX_VERSION=$CODEX_VERSION" scripts/agent-format
+      - name: Generate real sessions without external networking (recording failures)
+        run: |
+          mkdir "$RUNNER_TEMP/catch-format"
+          docker run --rm --user "$(id -u):$(id -g)" --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            --tmpfs /tmp:rw,exec,nosuid,size=512m \
+            --mount "type=bind,src=$RUNNER_TEMP/catch-format,dst=/recordings" \
+            catch-format-drift
+      - name: Check adapter discovery, records and resumed turns (format failures)
+        run: target/debug/examples/check_agent_format "$RUNNER_TEMP/catch-format"
+      - name: Compare the raw recording with the official SDK's local reader
+        run: node scripts/agent-format/claude-reference.ts "$RUNNER_TEMP/catch-format"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: agent-format-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.mode }}
+          path: ${{ runner.temp }}/catch-format
+          if-no-files-found: ignore
+          retention-days: 7

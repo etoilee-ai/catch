@@ -1,0 +1,110 @@
+name: Nightly packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Package macOS (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, arch: aarch64 }
+          - { os: macos-15-intel, arch: x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    env:
+      TARGET: ${{ matrix.arch }}-apple-darwin
+      APPLE_SIGNING_IDENTITY: "-"
+      CATCH_RELEASE_CHANNEL: nightly
+      # Where the app reports anonymous diagnostics and usage (ADR-0009). Unset, the build sends nothing.
+      CATCH_POSTHOG_TOKEN: ${{ vars.CATCH_POSTHOG_TOKEN }}
+      CATCH_POSTHOG_HOST: ${{ vars.CATCH_POSTHOG_HOST }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tauri build --ci --target "$TARGET" --bundles app,dmg -- --locked
+      - name: Check the DMG and bundled runtime
+        run: |
+          bundle="target/$TARGET/release/bundle"
+          hdiutil verify "$bundle"/dmg/*.dmg
+          "$bundle/macos/Catch Nightly.app/Contents/Resources/agents/codex-node" --version
+      - name: Verify the installed nightly package
+        run: |
+          set -- "target/$TARGET/release/bundle/dmg/"*.dmg
+          test "$#" -eq 1
+          node scripts/release-smoke/run.ts --dmg "$1" --channel nightly --output "$RUNNER_TEMP/catch-smoke"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: Catch-nightly-smoke-${{ matrix.arch }}
+          path: ${{ runner.temp }}/catch-smoke/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Catch-nightly-${{ matrix.arch }}
+          path: target/${{ env.TARGET }}/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+  windows:
+    name: Package Windows (x86_64)
+    runs-on: windows-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: x86_64-pc-windows-msvc
+      CATCH_RELEASE_CHANNEL: nightly
+      # Where the app reports anonymous diagnostics and usage (ADR-0009). Unset, the build sends nothing.
+      CATCH_POSTHOG_TOKEN: ${{ vars.CATCH_POSTHOG_TOKEN }}
+      CATCH_POSTHOG_HOST: ${{ vars.CATCH_POSTHOG_HOST }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: pnpm install --frozen-lockfile
+      # Like the macOS nightly DMG, the installer carries no code signature and no update feed.
+      - run: pnpm tauri build --ci --target "$TARGET" --bundles nsis -- --locked
+      - name: Verify the installed nightly package
+        env:
+          CATCH_SMOKE_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          set -- "target/$TARGET/release/bundle/nsis/"*-setup.exe
+          test "$#" -eq 1
+          node scripts/release-smoke/windows.ts --installer "$1" --channel nightly --output "$RUNNER_TEMP/catch-smoke"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: Catch-nightly-smoke-windows-x86_64
+          path: ${{ runner.temp }}/catch-smoke/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Catch-nightly-windows-x86_64
+          path: target/${{ env.TARGET }}/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+          retention-days: 14

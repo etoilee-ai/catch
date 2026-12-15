@@ -1,0 +1,363 @@
+/* The page holds its scrolling column and, over it, the note an action leaves. */
+.prompts-page {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.prompts-scroll {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.prompts-content {
+  /* The design's column is its width plus the padding on either side. */
+  max-width: calc(var(--prompts-width) + 2 * var(--space-11));
+  margin: 0 auto;
+  padding: var(--space-11-5) var(--space-11) var(--space-10);
+}
+
+.prompts-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2-5);
+}
+
+.prompts-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+
+.prompts-total {
+  color: var(--color-text-faint);
+  font-size: var(--text-control);
+}
+
+.prompts-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4-5) 0 var(--space-1-5);
+}
+
+.prompts-count,
+.prompts-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-0-5) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.prompts-notice {
+  color: var(--color-danger);
+}
+
+.prompts-tabs {
+  display: flex;
+  gap: var(--space-5-5);
+  margin-top: var(--space-2-5);
+  /* Drawn inside the row, so the current tab's underline covers it. */
+  box-shadow: inset 0 -1px 0 var(--color-divider-strong);
+}
+
+.prompts-tab {
+  height: var(--tab-height);
+  padding: 0 var(--space-0-5);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.prompts-tab[aria-selected="true"] {
+  border-bottom-color: var(--color-text);
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.prompts-tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.prompts-tab-count {
+  margin-left: var(--space-1-5);
+  color: var(--color-text-faint);
+  font-weight: normal;
+}
+
+.prompts-day-label {
+  margin: var(--space-4-5) 0 var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: normal;
+}
+
+.prompts-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.prompts-list[data-grouped] {
+  border-top: 1px solid var(--color-divider-strong);
+}
+
+.prompt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-1);
+  border-bottom: 1px solid var(--color-divider-strong);
+}
+
+.prompt-square {
+  display: flex;
+  margin-top: var(--space-1-75);
+}
+
+.prompt-reason {
+  flex-shrink: 0;
+}
+
+.prompt-reason::after {
+  content: "·";
+  margin-left: var(--space-2);
+}
+
+.prompt-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.prompt-text {
+  font-size: var(--text-md);
+}
+
+.prompt-text[data-collapsed] > div {
+  display: -webkit-box;
+  overflow: clip;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.prompt-link-problem {
+  margin: var(--space-0-5) 0 0;
+  color: var(--color-danger);
+  font-size: var(--text-meta);
+}
+
+.prompt-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-top: var(--space-1);
+  color: var(--color-text-faint);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+.prompt-meta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prompt-source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: inherit;
+  cursor: pointer;
+}
+
+.prompt-source:hover,
+.prompt-source:focus-visible {
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+}
+
+.prompt-source svg {
+  flex-shrink: 0;
+}
+
+.prompt-link {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.prompt-link:hover {
+  color: var(--color-link-hover);
+}
+
+.prompt-variants {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1-5) var(--space-2-5);
+  border-left: 2px solid var(--color-border-control);
+  color: var(--color-text-secondary);
+  font-size: var(--text-control);
+}
+
+.prompt-variants > li {
+  padding: var(--space-0-5) 0;
+}
+
+.prompt-action {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--control-height-small);
+  height: var(--control-height-small);
+  border: 0;
+  border-radius: var(--radius-row);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.prompt-action:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.prompt-action:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.prompt-copy {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.prompt-copy-toast {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-1));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.more-menu-popover.prompt-copy-menu {
+  position: fixed;
+  top: 0;
+  right: auto;
+  width: max-content;
+}
+
+.prompt-copy-menu .more-menu-item > svg {
+  color: inherit;
+}
+
+.prompt-pin {
+  color: var(--color-text-faint);
+}
+
+.prompt-pin svg {
+  fill: none;
+}
+
+.prompt-pin[aria-pressed="true"] {
+  color: var(--color-link);
+}
+
+.prompt-pin[aria-pressed="true"]:not([aria-busy]) svg path:first-child {
+  fill: currentColor;
+}
+
+.prompt-pin:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.prompt-saving {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.prompts-more {
+  height: 1px;
+}
+
+.prompts-empty {
+  margin-top: var(--space-4-5);
+  padding: var(--space-7) var(--space-4);
+  border: 1px dashed var(--color-empty-border);
+  border-radius: var(--radius-window);
+  text-align: center;
+}
+
+.prompts-empty-title {
+  margin: 0;
+  color: var(--color-text-control);
+  font-size: var(--text-md);
+}
+
+.prompts-empty-hint {
+  margin: var(--space-0-5) 0 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.prompt-match {
+  font-size: var(--text-md);
+  line-height: var(--line-height-said);
+  overflow-wrap: anywhere;
+}
+.prompt-match[data-expanded] {
+  white-space: pre-wrap;
+}
+.prompt-wording {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+.prompt-excerpt {
+  display: flex;
+  white-space: pre;
+}
+.prompt-opening,
+.prompt-excerpt > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prompt-excerpt > :first-child {
+  flex-shrink: 0;
+  max-width: 38%;
+  direction: rtl;
+  text-align: left;
+}
+.prompt-excerpt > mark {
+  flex-shrink: 0;
+  max-width: 62%;
+}
+.prompt-match mark {
+  background: var(--color-search-title-match);
+  color: var(--color-text);
+}

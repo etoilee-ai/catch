@@ -1,0 +1,563 @@
+{
+  "home": "/contract",
+  "conversations": [
+    {
+      "agent": "claude-code",
+      "session_id": "s1",
+      "records": [
+        {
+          "at": 1794982000000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "登录页在 Safari 上白屏，帮我查一下原因"
+            }
+          ]
+        },
+        {
+          "at": 1794982120000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "原因找到了：Safari 不支持正则后行断言。"
+            }
+          ]
+        },
+        {
+          "at": 1794982180000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "file_written",
+              "path": "/contract/work/storefront/docs/safari-white-screen.md",
+              "action": "created"
+            }
+          ]
+        },
+        {
+          "at": 1794982600000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "跑一下测试，失败的话先告诉我原因再改"
+            }
+          ]
+        },
+        {
+          "at": 1794982720000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "测试都过了。"
+            }
+          ]
+        },
+        {
+          "events": [
+            {
+              "kind": "session_title",
+              "text": "Safari 兼容性排查",
+              "manual": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "session_id": "s2",
+      "records": [
+        {
+          "at": 1794988000000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "给购物车加上数量上限"
+            }
+          ]
+        },
+        {
+          "at": 1794988060000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "加好了，上限是 99。"
+            }
+          ]
+        },
+        {
+          "at": 1794988120000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "file_written",
+              "path": "/contract/work/storefront/design/cart/index.html",
+              "action": "created"
+            }
+          ]
+        },
+        {
+          "at": 1794988600000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "跑一下测试，失败的话先告诉我原因再改"
+            }
+          ]
+        },
+        {
+          "at": 1794988660000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "有一个测试失败：上限没有校验负数。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "session_id": "s3",
+      "records": [
+        {
+          "at": 1794970000000,
+          "cwd": "/contract/work/billing",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "把发票导出改成按月分组"
+            }
+          ]
+        },
+        {
+          "at": 1794970060000,
+          "cwd": "/contract/work/billing",
+          "events": [
+            {
+              "kind": "file_written",
+              "path": "/contract/work/billing/exports/invoices-by-month.csv",
+              "action": "created"
+            }
+          ]
+        },
+        {
+          "at": 1794970360000,
+          "cwd": "/contract/work/billing",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "已按月分组，并补了测试。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "session_id": "s4",
+      "archived": true,
+      "records": [
+        {
+          "at": 1794880000000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "Safari 上的发票页也白屏"
+            }
+          ]
+        },
+        {
+          "at": 1794880060000,
+          "cwd": "/contract/work/storefront",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "已修复。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "session_id": "s5",
+      "records": [
+        {
+          "at": 1794994000000,
+          "cwd": "/contract/work/storefront-ios",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "iOS 的 Safari 登录也白屏"
+            }
+          ]
+        },
+        {
+          "at": 1794994060000,
+          "cwd": "/contract/work/storefront-ios",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "我先看一下 WebKit 的日志。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "session_id": "s7",
+      "records": [
+        {
+          "at": 1794976000000,
+          "cwd": "/contract/work/billing",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "核对一下十月的发票金额"
+            }
+          ]
+        },
+        {
+          "at": 1794976120000,
+          "cwd": "/contract/work/billing",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "十月的发票金额都对得上。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "session_id": "s6",
+      "records": [
+        {
+          "at": 1794997000000,
+          "cwd": "/contract",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "整理一下下载目录里的发票"
+            }
+          ]
+        },
+        {
+          "at": 1794997060000,
+          "cwd": "/contract",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "整理好了。"
+            }
+          ]
+        },
+        {
+          "at": 1794997300000,
+          "cwd": "/contract",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "跑一下测试，失败的话先告诉我原因再改"
+            }
+          ]
+        },
+        {
+          "at": 1794997360000,
+          "cwd": "/contract",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "没有可以跑的测试。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "live": [
+    {
+      "runtime_id": "r-asks",
+      "agent": "claude-code",
+      "session_id": "s3",
+      "cwd": "/contract/work/billing",
+      "phase": "running",
+      "turn": 1,
+      "can_steer": false,
+      "entries": [],
+      "requests": [
+        {
+          "id": "q-1",
+          "kind": "permission",
+          "title": "运行 npm test",
+          "choices": [],
+          "schema": null
+        }
+      ],
+      "error": null,
+      "auth_required": false,
+      "stop_reason": null
+    }
+  ],
+  "searches": [
+    "safari",
+    "发票",
+    "storefront",
+    "store front",
+    "billing"
+  ],
+  "steps": [
+    {
+      "name": "as synced",
+      "now": 1795000000000
+    },
+    {
+      "name": "turns Catch ran ended",
+      "now": 1795000000000,
+      "actions": [
+        {
+          "op": "run",
+          "agent": "claude-code",
+          "session_id": "s1",
+          "started_at": 1794996400000,
+          "ended_at": 1794996700000,
+          "end": {
+            "kind": "completed"
+          }
+        },
+        {
+          "op": "run",
+          "agent": "codex",
+          "session_id": "s2",
+          "started_at": 1794997600000,
+          "ended_at": 1794997720000,
+          "end": {
+            "kind": "failed",
+            "reason": { "code": "request_failed", "detail": "rate limit" }
+          }
+        },
+        {
+          "op": "run",
+          "agent": "claude-code",
+          "session_id": "s5",
+          "started_at": 1794998200000,
+          "ended_at": 1794998260000,
+          "end": {
+            "kind": "lost",
+            "reason": "process exited"
+          }
+        },
+        {
+          "op": "run",
+          "agent": "claude-code",
+          "session_id": "s7",
+          "started_at": 1794997900000,
+          "ended_at": 1794998020000,
+          "end": {
+            "kind": "completed"
+          }
+        },
+        {
+          "op": "run",
+          "agent": "claude-code",
+          "session_id": "s6",
+          "started_at": 1794998320000,
+          "ended_at": 1794998380000,
+          "end": {
+            "kind": "quit"
+          }
+        },
+        {
+          "op": "run",
+          "agent": "claude-code",
+          "session_id": "s4",
+          "started_at": 1794998440000,
+          "ended_at": 1794998500000,
+          "end": {
+            "kind": "stopped"
+          }
+        },
+        {
+          "op": "run",
+          "agent": "claude-code",
+          "session_id": "s3",
+          "started_at": 1794998800000
+        }
+      ]
+    },
+    {
+      "name": "the user viewed one and ignored another",
+      "now": 1795000000000,
+      "actions": [
+        {
+          "op": "view",
+          "agent": "claude-code",
+          "session_id": "s1",
+          "at": 1794997000000
+        },
+        {
+          "op": "ignore",
+          "agent": "codex",
+          "session_id": "s2",
+          "at": 1794998200000
+        }
+      ]
+    },
+    {
+      "name": "Catch ran another turn in both",
+      "now": 1795000000000,
+      "actions": [
+        {
+          "op": "run",
+          "agent": "claude-code",
+          "session_id": "s1",
+          "started_at": 1794999100000,
+          "ended_at": 1794999400000,
+          "end": {
+            "kind": "completed"
+          }
+        },
+        {
+          "op": "run",
+          "agent": "codex",
+          "session_id": "s2",
+          "started_at": 1794999160000,
+          "ended_at": 1794999280000,
+          "end": {
+            "kind": "failed",
+            "reason": { "code": "request_failed", "detail": "rate limit" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "billing hidden and storefront-ios merged into storefront",
+      "now": 1795000000000,
+      "actions": [
+        {
+          "op": "change",
+          "project": "/contract/work/billing",
+          "changes": [
+            {
+              "kind": "hidden",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "merge",
+          "project": "/contract/work/storefront-ios",
+          "into": "/contract/work/storefront"
+        },
+        {
+          "op": "change",
+          "project": "/contract/work/storefront",
+          "changes": [
+            {
+              "kind": "name",
+              "value": "  网店  "
+            },
+            {
+              "kind": "color",
+              "value": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "prompts marked and taken out of 常用",
+      "now": 1795000000000,
+      "actions": [
+        {
+          "op": "common",
+          "text": "给购物车加上数量上限",
+          "common": true
+        },
+        {
+          "op": "common",
+          "text": "跑一下测试，失败的话先告诉我原因再改",
+          "common": false
+        }
+      ]
+    },
+    {
+      "name": "billing shown again",
+      "now": 1795000000000,
+      "actions": [
+        {
+          "op": "change",
+          "project": "/contract/work/billing",
+          "changes": [
+            {
+              "kind": "hidden",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a week after the last turn ended",
+      "now": 1795604200001
+    },
+    {
+      "name": "place a conversation by hand and undo a merge",
+      "now": 1795604200001,
+      "actions": [
+        {
+          "op": "place",
+          "agent": "claude-code",
+          "session_id": "s6",
+          "project": "/contract/work/storefront"
+        },
+        {
+          "op": "unmerge",
+          "project": "/contract/work/storefront-ios"
+        }
+      ]
+    },
+    {
+      "name": "restore the conversation's original placement",
+      "now": 1795604200001,
+      "actions": [
+        {
+          "op": "place",
+          "agent": "claude-code",
+          "session_id": "s6",
+          "project": null
+        }
+      ]
+    },
+    {
+      "name": "exclude a neighboring project by working directory",
+      "now": 1795604200001,
+      "actions": [
+        {
+          "op": "exclude",
+          "dir": "/contract/work/storefront-ios"
+        }
+      ]
+    }
+  ],
+  "project_read": "/contract/work/storefront",
+  "agent_read": "claude-code",
+  "exclude_dir": "/contract/work/storefront-ios",
+  "activity": {
+    "since": 1794980000000,
+    "starts": [1794960000000, 1794980000000, 1794990000000],
+    "end": 1795000000000
+  }
+}

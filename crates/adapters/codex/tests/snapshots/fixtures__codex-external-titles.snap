@@ -1,0 +1,10 @@
+---
+source: crates/adapters/codex/tests/fixtures.rs
+expression: "names.titles.iter().map(|title|\njson!({\"session\": title.session_id, \"title\": title.text})).collect::<Vec<_>>()"
+---
+[
+  {
+    "session": "00000000-0000-4000-8000-000000000001",
+    "title": "发布预览版本"
+  }
+]

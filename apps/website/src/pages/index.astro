@@ -1,0 +1,28 @@
+---
+import { messages } from "../i18n/messages";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Catch — local Claude Code and Codex session archives." />
+    <title>Catch</title>
+    <link rel="icon" href="/catch.png" />
+    <style>
+      body { color: #f1f0e9; background: #11120f; font: 18px/1.7 system-ui, sans-serif; margin: 15vh auto; padding: 24px; max-width: 500px; }
+      a { color: #b9b8ff; margin-right: 24px; }
+    </style>
+  </head>
+  <body>
+    <h1>Catch.</h1>
+    <nav aria-label={messages.en.chooseLanguage}>
+      <a href="/zh/" lang="zh-CN">{messages.zh.languageName}</a>
+      <a href="/en/" lang="en">{messages.en.languageName}</a>
+    </nav>
+    <script>
+      import { redirectToPreferredLanguage } from "../scripts/root-language";
+redirectToPreferredLanguage();
+    </script>
+  </body>
+</html>

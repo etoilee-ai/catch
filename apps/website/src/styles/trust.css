@@ -1,0 +1,127 @@
+.trust-section {
+  margin-top: 148px;
+  border-top: 1px solid var(--line);
+  padding-top: 72px;
+}
+.trust-heading {
+  text-align: center;
+}
+.trust-heading h2 {
+  font-size: 40px;
+}
+.trust-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 59px;
+  margin-top: 63px;
+}
+.trust-icon {
+  font-size: 25px;
+  display: block;
+  color: #9caa8a;
+  margin-bottom: 20px;
+}
+.trust-points h3 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.trust-points p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #849875;
+  margin-top: 12px;
+}
+.diagnostic-note {
+  font-size: 11px;
+  color: #687e58;
+  border-top: 1px solid #ffffff0b;
+  margin-top: 40px;
+  padding-top: 19px;
+  text-align: center;
+}
+.faq-section {
+  padding-top: 145px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr;
+  gap: 70px;
+}
+.faq-section h2 {
+  font-size: 36px;
+}
+.faq-list details {
+  border-bottom: 1px solid #ffffff16;
+}
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  padding: 19px 0;
+  color: #c0cdb1;
+  gap: 20px;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary > span {
+  font-size: 22px;
+  color: #677e55;
+  font-weight: 300;
+}
+.faq-list details[open] summary > span {
+  transform: rotate(45deg);
+}
+.faq-list p {
+  font-size: 14px;
+  color: #849b72;
+  line-height: 1.9;
+  padding: 0 25px 22px 0;
+}
+.closing {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  margin-top: 144px;
+  padding: 68px 24px 97px;
+  background: radial-gradient(ellipse at 50% 110%, #7572be1c, transparent 64%);
+}
+.closing > img {
+  border-radius: 13px;
+  margin-bottom: 27px;
+}
+.closing h2 {
+  font-family: var(--serif);
+  font-size: 51px;
+  line-height: 1.4;
+  position: relative;
+}
+.closing p {
+  color: #8b9c7d;
+  font-size: 15px;
+  margin-top: 19px;
+}
+.closing .button {
+  margin-top: 27px;
+}
+.closing-platforms {
+  font-size: 11px;
+  color: #647956;
+  margin-top: 16px;
+}
+.closing-orbit {
+  pointer-events: none;
+  position: absolute;
+  width: 750px;
+  height: 750px;
+  border: 1px solid #b9b8ff0b;
+  border-radius: 50%;
+  left: 50%;
+  top: 160px;
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 0 36px #b9b8ff03,
+    0 0 0 72px #b9b8ff03,
+    0 0 0 108px #b9b8ff03;
+}

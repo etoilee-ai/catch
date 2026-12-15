@@ -1,0 +1,10 @@
+{
+  "version": "2.8.0",
+  "assets": [
+    {
+      "name": "codex-acp-2.8.0.tgz",
+      "sha256": "4c281cfc52d7ba5b2584755343bd68392d0bd92240bdf3968ea73a9a6fea5782",
+      "url": "https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-2.8.0.tgz"
+    }
+  ]
+}

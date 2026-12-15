@@ -1,0 +1,7 @@
+packages:
+  - apps/desktop/ui
+  - apps/website
+  - packages/*
+
+# Dependencies are added at the exact version; `cargo xtask check` (npm-pins) rejects ranges.
+saveExact: true

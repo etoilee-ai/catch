@@ -1,0 +1,28 @@
+/* Page defaults and accessibility helpers consume the theme roles. */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Read by screen readers, not drawn: a heading the design leaves to the page's layout. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

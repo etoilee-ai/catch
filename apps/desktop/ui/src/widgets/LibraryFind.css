@@ -1,0 +1,52 @@
+.library-find {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: min(70%, var(--project-purpose-panel-width));
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.library-find > :nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.library-find > button:first-child {
+  color: var(--color-focus);
+  background: var(--color-selected);
+  margin-inline-end: var(--space-1);
+}
+.library-find > [role="status"] {
+  white-space: nowrap;
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .library-find {
+    width: 100%;
+  }
+}
+@media (max-width: 500px) {
+  .library-find > button:first-child span {
+    display: none;
+  }
+}
+::highlight(library-results) {
+  background-color: var(--color-search-title-match);
+}
+
+::highlight(library-current) {
+  background-color: var(--color-library-current);
+}
+@supports not selector(::highlight(library-current)) {
+  [data-reading-match] {
+    background-color: var(--color-search-title-match);
+  }
+}
+
+.library-find[data-compact] {
+  width: 100%;
+}
+.library-find[data-compact] > button:first-child span {
+  display: none;
+}

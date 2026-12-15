@@ -1,0 +1,111 @@
+name: macOS Dev package smoke
+
+on:
+  workflow_call:
+    inputs:
+      package-smoke:
+        type: boolean
+        required: true
+    outputs:
+      package-smoke:
+        value: ${{ jobs.desktop.outputs.package-smoke }}
+  schedule:
+    - cron: "23 13 * * *"
+  workflow_dispatch:
+    inputs:
+      continue-smoke:
+        description: Verify offline Continue, reply and connection close in the installed app
+        type: boolean
+        default: true
+      commit:
+        description: Commit SHA to test (defaults to the selected branch tip)
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Test the macOS desktop
+    timeout-minutes: 30
+    runs-on: macos-latest
+    outputs:
+      package-smoke: ${{ steps.package-smoke.outcome }}
+    env:
+      CARGO_TERM_COLOR: always
+      PACKAGE_SMOKE: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.package-smoke }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          persist-credentials: false
+      - name: Record the tested commit
+        run: printf 'Tested commit %s.\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'workflow_dispatch' }}
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
+        with:
+          tool: cargo-nextest
+      # core-tests leaves the shell out; its own tests run here on each platform it ships for.
+      - name: Test the desktop shell
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
+        run: cargo nextest run -p catch-desktop --locked
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        if: env.PACKAGE_SMOKE == 'true'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: env.PACKAGE_SMOKE == 'true'
+        with:
+          node-version: 22
+      - if: env.PACKAGE_SMOKE == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Sign two programs with the local Catch Dev identity
+        if: env.PACKAGE_SMOKE == 'true'
+        run: node --test scripts/dev-signing.test.ts
+      # Include pinned ACP adapters and produce an installable acceptance build; no real agent login.
+      - if: env.PACKAGE_SMOKE == 'true'
+        run: pnpm tauri build --debug --bundles app
+      - name: Verify the release adapter signing path under Hardened Runtime
+        if: env.PACKAGE_SMOKE == 'true'
+        env:
+          CATCH_SMOKE_AGENTS: target/debug/bundle/macos/Catch Dev.app/Contents/Resources/agents
+        run: node --test scripts/release-smoke/agent-signing.test.ts
+      # A local Catch Dev package keeps folder access across builds only with this requirement.
+      - name: Check the package's stable signing requirement
+        if: env.PACKAGE_SMOKE == 'true'
+        run: |
+          app="target/debug/bundle/macos/Catch Dev.app"
+          codesign --verify --strict "$app"
+          requirement="$(codesign -d -r- "$app")"
+          echo "$requirement"
+          [[ "$requirement" == *'identifier "ai.etoilee.catch.dev" and certificate leaf = H"'* ]]
+      - name: Build the external offline ACP peer for manual validation
+        if: github.event_name == 'workflow_dispatch' && inputs.continue-smoke
+        run: cargo build --locked -p catch-dev-server --bin catch-fake-acp-agent
+      - id: package-smoke
+        name: Verify the packaged macOS UI, sync and isolated profile
+        if: env.PACKAGE_SMOKE == 'true'
+        env:
+          CATCH_SMOKE_LOG_UI_READY: "1"
+          CONTINUE_SMOKE: ${{ github.event_name == 'workflow_dispatch' && inputs.continue-smoke }}
+        run: |
+          extra=()
+          if [[ "$CONTINUE_SMOKE" == true ]]; then extra+=(--offline-agent target/debug/catch-fake-acp-agent); fi
+          node scripts/release-smoke/run.ts --app "target/debug/bundle/macos/Catch Dev.app" --channel dev --debug-backtrace --end-content-process --output "$RUNNER_TEMP/catch-smoke" "${extra[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && env.PACKAGE_SMOKE == 'true'
+        with:
+          name: Catch-smoke-${{ runner.os }}-${{ runner.arch }}
+          path: ${{ runner.temp }}/catch-smoke/
+          if-no-files-found: warn
+          retention-days: 14
+      - if: github.event_name == 'workflow_dispatch'
+        run: ditto -c -k --sequesterRsrc --keepParent "target/debug/bundle/macos/Catch Dev.app" target/debug/bundle/macos/Catch.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: Catch-${{ runner.os }}-${{ runner.arch }}
+          path: target/debug/bundle/macos/Catch.zip
+          if-no-files-found: error
+          retention-days: 14

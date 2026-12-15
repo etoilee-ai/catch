@@ -1,0 +1,19 @@
+.library-resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  padding-inline: var(--space-4);
+}
+.library-resume::before,
+.library-resume::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--color-board-line);
+}
+.library-resume button {
+  color: var(--color-focus);
+}

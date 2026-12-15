@@ -1,0 +1,30 @@
+---
+import SiteShell from "../../components/SiteShell.astro";
+import Hero from "../../components/Hero.astro";
+import Story from "../../components/Story.astro";
+import Find from "../../components/Find.astro";
+import Trace from "../../components/Trace.astro";
+import Agents from "../../components/Agents.astro";
+import Trust from "../../components/Trust.astro";
+import Questions from "../../components/Questions.astro";
+import Downloads from "../../components/Downloads.astro";
+import Closing from "../../components/Closing.astro";
+import type { Locale } from "../../i18n/locale";
+
+export function getStaticPaths() {
+  return ["zh", "en"].map((lang) => ({ params: { lang }, props: { locale: lang as Locale } }));
+}
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<SiteShell locale={locale}>
+  <Hero locale={locale} />
+  <Story locale={locale} />
+  <Find locale={locale} />
+  <Agents locale={locale} />
+  <Trace locale={locale} />
+  <Trust locale={locale} />
+  <Questions locale={locale} />
+  <Downloads locale={locale} />
+  <Closing locale={locale} />
+</SiteShell>

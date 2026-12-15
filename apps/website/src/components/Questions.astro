@@ -1,0 +1,8 @@
+---
+import { messages } from "../i18n/messages";
+import type { Locale } from "../i18n/locale";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<section class="faq-section section-wrap reveal" id="questions"><div><span class="feature-label">{t.faq}</span><h2>{t.faqFirst}<br>{t.faqSecond}</h2></div><div class="faq-list"><details><summary>{t.supportedQuestion}<span>+</span></summary><p>{t.supportedAnswer}</p></details><details><summary>{t.deletedQuestion}<span>+</span></summary><p>{t.deletedAnswer}</p></details><details><summary>{t.savedQuestion}<span>+</span></summary><p>{t.savedAnswer}</p></details><details><summary>{t.noncoderQuestion}<span>+</span></summary><p>{t.noncoderAnswer}</p></details><details><summary>{t.platformsQuestion}<span>+</span></summary><p>{t.platformsAnswer}</p></details></div></section>

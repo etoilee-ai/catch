@@ -1,0 +1,20 @@
+[package]
+name = "catch-domain"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-cli-contract.workspace = true
+serde.workspace = true
+specta = { workspace = true, optional = true }
+thiserror.workspace = true
+
+[features]
+# Derives the TypeScript description of the types the desktop app sends to its UI.
+specta = ["dep:specta", "agent-cli-contract/specta"]
+
+[lints]
+workspace = true

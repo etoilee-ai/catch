@@ -1,0 +1,104 @@
+{
+  "streamed": [
+    {
+      "sessionUpdate": "tool_call",
+      "toolCallId": "exec-qa",
+      "name": "exec_command",
+      "kind": "execute",
+      "title": "printf \"QA-ERROR\\n\" >&2; exit 7",
+      "status": "in_progress",
+      "content": [
+        {
+          "type": "terminal",
+          "terminalId": "exec-qa"
+        }
+      ],
+      "rawInput": {
+        "command": "sh -c 'printf \"QA-ERROR\\n\" >&2; exit 7'",
+        "cwd": "/qa/project"
+      },
+      "_meta": {
+        "terminal_info": {
+          "cwd": "/qa/project",
+          "terminal_id": "exec-qa"
+        }
+      }
+    },
+    {
+      "sessionUpdate": "tool_call_update",
+      "toolCallId": "exec-qa",
+      "_meta": {
+        "terminal_output_delta": {
+          "data": "QA-",
+          "terminal_id": "exec-qa"
+        }
+      }
+    },
+    {
+      "sessionUpdate": "tool_call_update",
+      "toolCallId": "exec-qa",
+      "_meta": {
+        "terminal_output_delta": {
+          "data": "ERROR\n",
+          "terminal_id": "exec-qa"
+        }
+      }
+    },
+    {
+      "sessionUpdate": "tool_call_update",
+      "toolCallId": "exec-qa",
+      "name": "exec_command",
+      "status": "failed",
+      "_meta": {
+        "terminal_exit": {
+          "exit_code": 7,
+          "signal": null,
+          "terminal_id": "exec-qa"
+        }
+      }
+    }
+  ],
+  "unstreamed": [
+    {
+      "sessionUpdate": "tool_call",
+      "toolCallId": "exec-qa",
+      "name": "exec_command",
+      "kind": "execute",
+      "title": "printf \"QA-ERROR\\n\" >&2; exit 7",
+      "status": "in_progress",
+      "content": [
+        {
+          "type": "terminal",
+          "terminalId": "exec-qa"
+        }
+      ],
+      "rawInput": {
+        "command": "sh -c 'printf \"QA-ERROR\\n\" >&2; exit 7'",
+        "cwd": "/qa/project"
+      },
+      "_meta": {
+        "terminal_info": {
+          "cwd": "/qa/project",
+          "terminal_id": "exec-qa"
+        }
+      }
+    },
+    {
+      "sessionUpdate": "tool_call_update",
+      "toolCallId": "exec-qa",
+      "name": "exec_command",
+      "status": "failed",
+      "_meta": {
+        "terminal_output_delta": {
+          "data": "QA-ERROR\n",
+          "terminal_id": "exec-qa"
+        },
+        "terminal_exit": {
+          "exit_code": 7,
+          "signal": null,
+          "terminal_id": "exec-qa"
+        }
+      }
+    }
+  ]
+}

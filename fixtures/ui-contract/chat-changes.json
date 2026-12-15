@@ -1,0 +1,208 @@
+[
+  {
+    "cursor": null,
+    "delta": {
+      "changes": [],
+      "cursor": 1,
+      "reset": true,
+      "snapshot": {
+        "agent": "codex",
+        "auth_required": false,
+        "can_steer": false,
+        "cwd": "/work",
+        "entries": [
+          {
+            "at": null,
+            "detail_bytes": 0,
+            "id": "text-0",
+            "kind": "assistant",
+            "paths": [],
+            "status": "",
+            "text": "Hello",
+            "title": "",
+            "unavailable_bytes": 0
+          }
+        ],
+        "error": null,
+        "phase": "running",
+        "requests": [],
+        "runtime_id": "r",
+        "session_id": "s",
+        "stop_reason": null,
+        "streaming_entry_id": "text-0",
+        "turn": 1
+      }
+    }
+  },
+  {
+    "cursor": 1,
+    "delta": {
+      "changes": [
+        {
+          "index": 0,
+          "kind": "append",
+          "text": " 世界"
+        }
+      ],
+      "cursor": 2,
+      "reset": false,
+      "snapshot": {
+        "agent": "codex",
+        "auth_required": false,
+        "can_steer": false,
+        "cwd": "/work",
+        "entries": [],
+        "error": null,
+        "phase": "running",
+        "requests": [],
+        "runtime_id": "r",
+        "session_id": "s",
+        "stop_reason": null,
+        "streaming_entry_id": "text-0",
+        "turn": 1
+      }
+    }
+  },
+  {
+    "cursor": 2,
+    "delta": {
+      "changes": [
+        {
+          "entry": {
+            "at": null,
+            "detail_bytes": 0,
+            "id": "text-0",
+            "kind": "assistant",
+            "paths": [],
+            "reply_stage": "interim",
+            "status": "",
+            "text": "Hello 世界",
+            "title": "",
+            "unavailable_bytes": 0
+          },
+          "index": 0,
+          "kind": "replace"
+        },
+        {
+          "entry": {
+            "at": null,
+            "detail_bytes": 0,
+            "id": "tool-t",
+            "kind": "tool",
+            "paths": [],
+            "status": "completed",
+            "text": "",
+            "title": "Check notes",
+            "tool": {
+              "kind": "other"
+            },
+            "unavailable_bytes": 0
+          },
+          "index": 1,
+          "kind": "replace"
+        }
+      ],
+      "cursor": 5,
+      "reset": false,
+      "snapshot": {
+        "agent": "codex",
+        "auth_required": false,
+        "can_steer": false,
+        "cwd": "/work",
+        "entries": [],
+        "error": null,
+        "phase": "running",
+        "requests": [],
+        "runtime_id": "r",
+        "session_id": "s",
+        "stop_reason": null,
+        "streaming_entry_id": null,
+        "turn": 1
+      }
+    }
+  },
+  {
+    "cursor": 5,
+    "delta": {
+      "changes": [],
+      "cursor": 518,
+      "reset": true,
+      "snapshot": {
+        "agent": "codex",
+        "auth_required": false,
+        "can_steer": false,
+        "cwd": "/work",
+        "entries": [
+          {
+            "at": null,
+            "detail_bytes": 0,
+            "id": "text-0",
+            "kind": "assistant",
+            "paths": [],
+            "reply_stage": "interim",
+            "status": "",
+            "text": "Hello 世界",
+            "title": "",
+            "unavailable_bytes": 0
+          },
+          {
+            "at": null,
+            "detail_bytes": 0,
+            "id": "tool-t",
+            "kind": "tool",
+            "paths": [],
+            "status": "completed",
+            "text": "",
+            "title": "Check notes",
+            "tool": {
+              "kind": "other"
+            },
+            "unavailable_bytes": 0
+          },
+          {
+            "at": null,
+            "detail_bytes": 0,
+            "id": "text-2",
+            "kind": "assistant",
+            "paths": [],
+            "status": "",
+            "text": ".................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................",
+            "title": "",
+            "unavailable_bytes": 0
+          }
+        ],
+        "error": null,
+        "phase": "running",
+        "requests": [],
+        "runtime_id": "r",
+        "session_id": "s",
+        "stop_reason": null,
+        "streaming_entry_id": "text-2",
+        "turn": 1
+      }
+    }
+  },
+  {
+    "cursor": 518,
+    "delta": {
+      "changes": [],
+      "cursor": 518,
+      "reset": false,
+      "snapshot": {
+        "agent": "codex",
+        "auth_required": false,
+        "can_steer": false,
+        "cwd": "/work",
+        "entries": [],
+        "error": null,
+        "phase": "running",
+        "requests": [],
+        "runtime_id": "r",
+        "session_id": "s",
+        "stop_reason": null,
+        "streaming_entry_id": "text-2",
+        "turn": 1
+      }
+    }
+  }
+]

@@ -1,0 +1,321 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (blank: increment the latest published patch version)"
+        type: string
+        required: false
+      notes:
+        description: "Release notes shown in Catch (blank: AI-grouped Chinese summary)"
+        type: string
+        required: false
+      bootstrap:
+        description: "Allow a first stable candidate only when its platform feed returns HTTP 404"
+        type: boolean
+        default: false
+      build_windows:
+        description: "Include Windows x64 in this release"
+        type: boolean
+        default: true
+      first_windows:
+        description: "Allow a first Windows stable candidate only when the Windows platform feed returns HTTP 404"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-stable
+  cancel-in-progress: false
+
+env:
+  CATCH_BUILD_WINDOWS: ${{ inputs.build_windows && 'true' || 'false' }}
+  CATCH_RELEASE_CHANNEL: stable
+  CATCH_SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
+  # Where the app reports anonymous diagnostics and usage (ADR-0009). Unset, the build sends nothing.
+  CATCH_POSTHOG_TOKEN: ${{ vars.CATCH_POSTHOG_TOKEN }}
+  CATCH_POSTHOG_HOST: ${{ vars.CATCH_POSTHOG_HOST }}
+
+jobs:
+  validate:
+    name: Require a checked main commit
+    timeout-minutes: 15
+    environment: release
+    outputs:
+      version: ${{ steps.inputs.outputs.version }}
+      notes: ${{ steps.inputs.outputs.notes }}
+      publish: ${{ steps.inputs.outputs.publish }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - name: Require main
+        run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Check CI for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --event push --limit 1 --json conclusion --jq '.[0].conclusion')
+          if [[ "$result" != success ]]; then
+            echo "::error::CI has not passed on $GITHUB_SHA"
+            exit 1
+          fi
+
+      - name: Resolve the version and release notes, retaining them on retries
+        id: inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATCH_RELEASE_VERSION: ${{ inputs.version }}
+          CATCH_RELEASE_NOTES: ${{ inputs.notes }}
+          RELEASE_NOTES_API_KEY: ${{ secrets.RELEASE_NOTES_API_KEY }}
+          RELEASE_NOTES_BASE_URL: ${{ vars.RELEASE_NOTES_BASE_URL }}
+          RELEASE_NOTES_MODEL: ${{ vars.RELEASE_NOTES_MODEL }}
+        run: node scripts/release-promotion/release-inputs.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.inputs.outputs.created == 'true'
+        with:
+          name: release-inputs
+          path: ${{ runner.temp }}/release-inputs/inputs.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: node scripts/release.mjs validate
+        if: steps.inputs.outputs.publish == 'true'
+      - name: Check the stable candidate version tag before packaging
+        if: steps.inputs.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release.mjs check-tag
+
+  package:
+    if: needs.validate.outputs.publish == 'true'
+    name: Sign and test stable (${{ matrix.target }})
+    needs: validate
+    environment: release
+    outputs:
+      macos-aarch64: ${{ steps.built.outputs.macos-aarch64 }}
+      macos-x86_64: ${{ steps.built.outputs.macos-x86_64 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, arch: aarch64, target: macos-aarch64 }
+          - { os: macos-15-intel, arch: x86_64, target: macos-x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    env:
+      CATCH_RELEASE_VERSION: ${{ needs.validate.outputs.version }}
+      CATCH_RELEASE_NOTES: ${{ needs.validate.outputs.notes }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm agents:bundle
+      - name: Build the external offline ACP peer
+        run: cargo build --release --locked -p catch-dev-server --bin catch-fake-acp-agent
+      - name: Build and notarize the stable package
+        env:
+          CATCH_RELEASE_OUTPUT: ${{ runner.temp }}/catch-stable-candidate
+          CATCH_MACOS_TARGET: ${{ matrix.arch }}-apple-darwin
+          CATCH_UPDATER_PUBLIC_KEY: ${{ vars.CATCH_UPDATER_PUBLIC_KEY }}
+          APPLE_SIGNING_IDENTITY: ${{ vars.CATCH_APPLE_SIGNING_IDENTITY }}
+          APPLE_CERTIFICATE: ${{ secrets.CATCH_APPLE_CERTIFICATE_P12_BASE64 || secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.CATCH_APPLE_CERTIFICATE_PASSWORD || secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.CATCH_APPLE_API_KEY_ID || secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.CATCH_APPLE_API_ISSUER || secrets.APPLE_API_ISSUER }}
+          CATCH_APPLE_API_KEY_P8_BASE64: ${{ secrets.CATCH_APPLE_API_KEY_P8_BASE64 || secrets.APPLE_API_KEY_P8_BASE64 }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: bash scripts/sign-macos-release.sh
+      - name: Test the stable candidate against the published predecessor
+        env:
+          CATCH_UPDATER_PUBLIC_KEY: ${{ vars.CATCH_UPDATER_PUBLIC_KEY }}
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+        run: |
+          args=()
+          # The smoke reader permits only HTTP 404; existing feeds still require an upgrade.
+          if [[ "$BOOTSTRAP" == true ]]; then args+=(--bootstrap); fi
+          node scripts/release-smoke/run.ts --offline-agent target/release/catch-fake-acp-agent --dmg "$RUNNER_TEMP/catch-stable-candidate/Catch.dmg" \
+            --channel stable --version "$CATCH_RELEASE_VERSION" --signed --previous \
+            --output "$RUNNER_TEMP/smoke-stable" "${args[@]}"
+      - name: Seal the tested original stable bytes
+        env:
+          CATCH_UPDATER_PUBLIC_KEY: ${{ vars.CATCH_UPDATER_PUBLIC_KEY }}
+          CATCH_SMOKE_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          CATCH_SMOKE_REPORT: ${{ runner.temp }}/smoke-stable/report.json
+          TARGET: ${{ matrix.target }}
+        run: |
+          node scripts/release-promotion/run.ts seal "$RUNNER_TEMP/catch-stable-candidate" "$TARGET"
+          node scripts/release-promotion/verify-macos.ts "$RUNNER_TEMP/catch-stable-candidate" "$TARGET"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: stable-candidate-${{ matrix.target }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catch-stable-candidate/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: release-smoke-${{ matrix.target }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/smoke-stable/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Record the completed build attempt
+        id: built
+        env:
+          TARGET: ${{ matrix.target }}
+        run: echo "$TARGET=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+  # The Windows installer has no Authenticode signature yet; Tauri's updater signature (minisign)
+  # is what installed apps verify before running an update.
+  package-windows:
+    if: inputs.build_windows && needs.validate.outputs.publish == 'true'
+    name: Sign and test stable (windows-x86_64)
+    needs: validate
+    environment: release
+    runs-on: windows-latest
+    outputs:
+      attempt: ${{ steps.built.outputs.attempt }}
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    env:
+      CATCH_RELEASE_VERSION: ${{ needs.validate.outputs.version }}
+      CATCH_RELEASE_NOTES: ${{ needs.validate.outputs.notes }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-nextest
+      - name: Test the Rust workspace on Windows
+        timeout-minutes: 30
+        env:
+          CATCH_RELEASE_CHANNEL: dev
+        run: |
+          cargo nextest run --workspace --locked
+          # Free the test build's disk space before compiling the release packages.
+          cargo clean --profile dev
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm agents:bundle
+      - name: Build the external offline ACP peer
+        run: cargo build --release --locked -p catch-dev-server --bin catch-fake-acp-agent
+      - name: Build the stable package
+        env:
+          CATCH_RELEASE_OUTPUT: ${{ runner.temp }}/catch-stable-candidate
+          CATCH_UPDATER_PUBLIC_KEY: ${{ vars.CATCH_UPDATER_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: node scripts/build-windows-release.ts
+      - name: Test the stable candidate against the published predecessor
+        env:
+          CATCH_SMOKE_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          CATCH_UPDATER_PUBLIC_KEY: ${{ vars.CATCH_UPDATER_PUBLIC_KEY }}
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+          FIRST_WINDOWS: ${{ inputs.first_windows }}
+        run: |
+          args=()
+          if [[ "$BOOTSTRAP" == true ]]; then args+=(--bootstrap); fi
+          if [[ "$FIRST_WINDOWS" == true ]]; then args+=(--first-windows); fi
+          node scripts/release-smoke/windows.ts --offline-agent target/release/catch-fake-acp-agent.exe --installer "$RUNNER_TEMP/catch-stable-candidate/Catch-setup.exe" \
+            --channel stable --version "$CATCH_RELEASE_VERSION" --previous \
+            --output "$RUNNER_TEMP/smoke-stable" "${args[@]}"
+      - name: Seal the tested original stable bytes
+        env:
+          CATCH_UPDATER_PUBLIC_KEY: ${{ vars.CATCH_UPDATER_PUBLIC_KEY }}
+          CATCH_SMOKE_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          CATCH_SMOKE_REPORT: ${{ runner.temp }}/smoke-stable/report.json
+        run: |
+          node scripts/release-promotion/run.ts seal "$RUNNER_TEMP/catch-stable-candidate" windows-x86_64
+          node scripts/release-promotion/verify-windows.ts "$RUNNER_TEMP/catch-stable-candidate" windows-x86_64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: stable-candidate-windows-x86_64-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catch-stable-candidate/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: release-smoke-windows-x86_64-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/smoke-stable/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Record the completed build attempt
+        id: built
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish installers and signed updates to GitHub Releases
+    permissions:
+      contents: write
+    needs: [validate, package, package-windows]
+    if: >-
+      ${{ !cancelled() && needs.validate.outputs.publish == 'true' && needs.package.result == 'success' &&
+          (inputs.build_windows && needs.package-windows.result == 'success' ||
+           !inputs.build_windows && needs.package-windows.result == 'skipped') }}
+    environment: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CATCH_RELEASE_VERSION: ${{ needs.validate.outputs.version }}
+      CATCH_RELEASE_NOTES: ${{ needs.validate.outputs.notes }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Require one original build attempt
+        id: source
+        env:
+          CATCH_MACOS_AARCH64_ATTEMPT: ${{ needs.package.outputs.macos-aarch64 }}
+          CATCH_MACOS_X86_64_ATTEMPT: ${{ needs.package.outputs.macos-x86_64 }}
+          CATCH_WINDOWS_ATTEMPT: ${{ needs.package-windows.outputs.attempt }}
+        run: node scripts/release-promotion/artifact-attempt.ts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: stable-candidate-macos-aarch64-attempt-${{ steps.source.outputs.attempt }}
+          path: ${{ runner.temp }}/candidates/macos-aarch64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: stable-candidate-macos-x86_64-attempt-${{ steps.source.outputs.attempt }}
+          path: ${{ runner.temp }}/candidates/macos-x86_64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: inputs.build_windows
+        with:
+          name: stable-candidate-windows-x86_64-attempt-${{ steps.source.outputs.attempt }}
+          path: ${{ runner.temp }}/candidates/windows-x86_64
+      - name: Verify and publish the signed GitHub release
+        env:
+          CATCH_SOURCE_RUN_ATTEMPT: ${{ steps.source.outputs.attempt }}
+          GH_TOKEN: ${{ github.token }}
+          CATCH_UPDATER_PUBLIC_KEY: ${{ vars.CATCH_UPDATER_PUBLIC_KEY }}
+        run: node scripts/release.mjs publish "$RUNNER_TEMP/candidates"

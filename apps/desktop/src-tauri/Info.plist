@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Catch reads the files your agents wrote in projects on your Desktop and their READMEs to sort conversations by project. When you continue a conversation in Catch, the agent works in the project too.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Catch reads the files your agents wrote in projects in Documents and their READMEs to sort conversations by project. When you continue a conversation in Catch, the agent works in the project too.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Catch reads the files your agents wrote in projects in Downloads and their READMEs to sort conversations by project. When you continue a conversation in Catch, the agent works in the project too.</string>
+  <key>NSFileProviderDomainUsageDescription</key>
+  <string>Catch reads the files your agents wrote in projects in iCloud Drive and their READMEs to sort conversations by project. When you continue a conversation in Catch, the agent works in the project too.</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>Catch reads the files your agents wrote in projects on this disk to show them with their conversations.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>Catch reads the files your agents wrote in projects on this network volume to show them with their conversations.</string>
+</dict>
+</plist>

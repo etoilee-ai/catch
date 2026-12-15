@@ -1,0 +1,26 @@
+.spinner {
+  display: inline-flex;
+  flex: none;
+  color: inherit;
+}
+
+.spinner-ring {
+  box-sizing: border-box;
+  inline-size: var(--space-3);
+  block-size: var(--space-3);
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--radius-pill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner-ring {
+    animation: spinner-turn 900ms linear infinite;
+  }
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

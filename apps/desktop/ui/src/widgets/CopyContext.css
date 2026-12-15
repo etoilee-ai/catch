@@ -1,0 +1,37 @@
+.copy-context {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.copy-context-feedback {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(var(--tooltip-width), calc(100vw - var(--space-8)));
+  padding: var(--space-2-5) var(--space-3);
+  border: 1px solid var(--color-tooltip-border);
+  border-radius: var(--radius-card);
+  background: var(--color-tooltip);
+  box-shadow: var(--shadow-tooltip);
+  color: var(--color-text-control);
+}
+
+.copy-context-note {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}
+
+.copy-context-feedback[data-failed] {
+  color: var(--color-danger);
+}

@@ -1,0 +1,125 @@
+---
+source: crates/adapters/codex/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "sessions/2026/11/22/rollout-2026-11-22T00-04-52-00000000-0000-4000-8000-000000000002.jsonl",
+    "records": [
+      {
+        "agent_version": "0.169.1",
+        "archived": {
+          "ordinal": 4195,
+          "payload": {
+            "account_scoped": true,
+            "attached_thread": true,
+            "base_instructions": {
+              "provenance": {
+                "model": {
+                  "$stripped": {
+                    "len": 11,
+                    "xxh3": "bf0ef4a426d53224"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 5,
+                    "xxh3": "72347b00c5cd9f16"
+                  }
+                }
+              },
+              "text": {
+                "$stripped": {
+                  "len": 24,
+                  "xxh3": "f91e1729a143d235"
+                }
+              }
+            },
+            "cli_version": "0.169.1",
+            "context_window": {
+              "window_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "592233f121e91f41"
+                }
+              }
+            },
+            "creator_account_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "deef6f0cacc7ecae"
+              }
+            },
+            "creator_user_id": {
+              "$stripped": {
+                "len": 12,
+                "xxh3": "4c43543f15bb07c5"
+              }
+            },
+            "cwd": "/Users/user/work/demo",
+            "forked_from_id": "00000000-0000-4000-8000-000000000001",
+            "forked_from_ordinal_exclusive": 4195,
+            "git": {
+              "branch": "main",
+              "commit_hash": "0000000000000000000000000000000000000000",
+              "repository_url": "https://example.test/demo.git"
+            },
+            "history_base": {
+              "end_byte_offset": 16355702,
+              "end_ordinal_exclusive": 4195,
+              "thread_id": "00000000-0000-4000-8000-000000000001"
+            },
+            "history_mode": "paginated",
+            "id": "00000000-0000-4000-8000-000000000002",
+            "model_provider": {
+              "$stripped": {
+                "len": 6,
+                "xxh3": "e532f13a1bdb200d"
+              }
+            },
+            "multi_agent_version": {
+              "$stripped": {
+                "len": 2,
+                "xxh3": "2225df3932692638"
+              }
+            },
+            "originator": {
+              "$stripped": {
+                "len": 13,
+                "xxh3": "b00591739bd8f086"
+              }
+            },
+            "runtime_workspace_roots": [
+              {
+                "$stripped": {
+                  "len": 21,
+                  "xxh3": "676ebbdda0f3d7af"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 29,
+                  "xxh3": "b94be154386669a0"
+                }
+              }
+            ],
+            "session_id": "00000000-0000-4000-8000-000000000002",
+            "source": "vscode",
+            "thread_source": "user",
+            "timestamp": "2026-11-21T16:04:52.700Z"
+          },
+          "timestamp": "2026-11-21T16:04:52.722Z",
+          "type": "session_meta"
+        },
+        "at": 1795277092722,
+        "cwd": "/Users/user/work/demo",
+        "events": [],
+        "forked_from": "00000000-0000-4000-8000-000000000001",
+        "git_branch": "main",
+        "repository_url": "https://example.test/demo.git",
+        "session": "00000000-0000-4000-8000-000000000002"
+      }
+    ],
+    "role": "main"
+  }
+]

@@ -1,0 +1,277 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "Reply exactly: CONTENT-SEED.",
+          "type": "text"
+        },
+        "messageId": "00000000-0000-4000-8000-000000000018",
+        "sessionUpdate": "user_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "CONTENT-SEED.",
+          "type": "text"
+        },
+        "messageId": "msg_content_020",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "claudeCode": {
+            "toolName": "Read"
+          }
+        },
+        "content": [],
+        "kind": "read",
+        "locations": [],
+        "name": "Read",
+        "rawInput": {},
+        "sessionUpdate": "tool_call",
+        "status": "pending",
+        "title": "Read File",
+        "toolCallId": "toolu_content_026"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "claudeCode": {
+            "toolName": "Read"
+          }
+        },
+        "locations": [
+          {
+            "line": 1,
+            "path": "/example/content/src/view.tsx"
+          }
+        ],
+        "rawInput": {
+          "file_path": "/example/content/src/view.tsx"
+        },
+        "sessionUpdate": "tool_call_update",
+        "title": "Read src/view.tsx",
+        "toolCallId": "toolu_content_026"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "claudeCode": {
+            "toolName": "Bash"
+          }
+        },
+        "content": [],
+        "kind": "execute",
+        "name": "Bash",
+        "rawInput": {},
+        "sessionUpdate": "tool_call",
+        "status": "pending",
+        "title": "Terminal",
+        "toolCallId": "toolu_content_027"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "claudeCode": {
+            "toolName": "Bash"
+          }
+        },
+        "rawInput": {
+          "command": "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'"
+        },
+        "sessionUpdate": "tool_call_update",
+        "title": "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'",
+        "toolCallId": "toolu_content_027"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "claudeCode": {
+            "toolName": "Read",
+            "toolResponse": {
+              "file": {
+                "content": "export const item = \"content\";\nexport const enabled = true;\nexport const label = \"baseline\";\n",
+                "filePath": "/example/content/src/view.tsx",
+                "numLines": 4,
+                "startLine": 1,
+                "totalLines": 4
+              },
+              "type": "text"
+            }
+          }
+        },
+        "sessionUpdate": "tool_call_update",
+        "toolCallId": "toolu_content_026"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "claudeCode": {
+            "toolName": "Read"
+          }
+        },
+        "content": [
+          {
+            "content": {
+              "text": "```\n1\texport const item = \"content\";\n2\texport const enabled = true;\n3\texport const label = \"baseline\";\n```",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "rawOutput": "1\texport const item = \"content\";\n2\texport const enabled = true;\n3\texport const label = \"baseline\";\n4\t",
+        "sessionUpdate": "tool_call_update",
+        "status": "completed",
+        "toolCallId": "toolu_content_026"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "claudeCode": {
+            "toolName": "Bash"
+          }
+        },
+        "content": [
+          {
+            "content": {
+              "text": "Print two lines to stderr and exit 7",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "rawInput": {
+          "command": "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'",
+          "description": "Print two lines to stderr and exit 7"
+        },
+        "sessionUpdate": "tool_call_update",
+        "toolCallId": "toolu_content_027"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "claudeCode": {
+            "toolName": "Bash"
+          }
+        },
+        "content": [
+          {
+            "content": {
+              "text": "```\nExit code 7\nA\nB\n```",
+              "type": "text"
+            },
+            "type": "content"
+          }
+        ],
+        "rawOutput": "Exit code 7\nA\nB",
+        "sessionUpdate": "tool_call_update",
+        "status": "failed",
+        "toolCallId": "toolu_content_027"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "[",
+          "type": "text"
+        },
+        "messageId": "msg_content_022",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "view](src/view.ts",
+          "type": "text"
+        },
+        "messageId": "msg_content_022",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "x:3)",
+          "type": "text"
+        },
+        "messageId": "msg_content_022",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  }
+]

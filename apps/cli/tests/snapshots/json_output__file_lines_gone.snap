@@ -1,0 +1,84 @@
+---
+source: apps/cli/tests/json_output.rs
+expression: "both(&[\"file\", &calc, \"--lines\", \"5-10\", \"--diff\"])"
+---
+$ catch file <repo>/src/calc.py --lines 5-10 --diff
+2026-11-20 08:29Z  codex  <repo>  01a1f812-8d57-7393-87df-7cfc4fefbfb3
+  Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence.
+  2026-11-20 08:29Z  modified: added 2 of 4 non-blank selected lines by its fingerprint: 9-10
+    after you said: Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence.
+    (change not shown: the session file that recorded it is not where Catch last read it; if the agent moved it, run catch sync and try again)
+    lines 6-10: 4 added, 0 removed
+no change Catch read added lines 5-6; Catch does not see changes made by shell commands, scripts or by hand
+--- stderr
+catch: 1 write was matched on the fingerprint Catch keeps of its change, which could not be read from its session file; a fingerprint cannot tell a line added exactly from one with other whitespace
+catch: last complete sync: claude-code 2026-12-07 16:13Z, codex 2026-12-07 16:13Z
+--- exit 0
+--- --json
+{
+  "path": "<repo>/src/calc.py",
+  "first": 5,
+  "last": 10,
+  "counted": 4,
+  "conversations": [
+    {
+      "worktree": null,
+      "agent": "codex",
+      "session_id": "01a1f812-8d57-7393-87df-7cfc4fefbfb3",
+      "project": "<repo>",
+      "project_pending": false,
+      "title": "Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence.",
+      "writes": [
+        {
+          "at": "2026-11-20T08:29:07.327Z",
+          "change": "modified",
+          "moved_path": null,
+          "earlier_path": null,
+          "prompt": "Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence.",
+          "diff": {
+            "status": "source_missing",
+            "hunks": null,
+            "reason": null,
+            "ranges": [
+              {
+                "old_start": 6,
+                "old_lines": 1,
+                "new_start": 6,
+                "new_lines": 5,
+                "added": 4,
+                "removed": 0
+              }
+            ]
+          },
+          "exact": [],
+          "ignoring_whitespace": [],
+          "by_fingerprint": [
+            9,
+            10
+          ],
+          "matched_on": "fingerprint"
+        }
+      ]
+    }
+  ],
+  "more": 0,
+  "unmatched": [
+    5,
+    6
+  ],
+  "unread": 0,
+  "left_out": 0,
+  "other_worktrees_left_out": 0,
+  "excluded_directories": 0,
+  "masked": 0,
+  "sources": [
+    {
+      "agent": "claude-code",
+      "last_complete_sync": "2026-12-07T16:13:20.000Z"
+    },
+    {
+      "agent": "codex",
+      "last_complete_sync": "2026-12-07T16:13:20.000Z"
+    }
+  ]
+}

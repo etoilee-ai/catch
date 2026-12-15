@@ -1,0 +1,85 @@
+.source-setup {
+  display: grid;
+  gap: var(--space-2-75);
+  margin-top: var(--space-3);
+  text-align: start;
+}
+
+.source-setup-card {
+  padding: var(--space-3) var(--space-3-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+}
+
+.source-setup-card h3 {
+  margin: 0;
+  font-size: var(--text-subtitle);
+  font-weight: var(--weight-semibold);
+}
+
+.source-setup-card p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+}
+
+.source-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.source-setup-actions[data-settings] {
+  margin-top: 0;
+  margin-inline-start: auto;
+  max-width: min(100%, var(--menu-width));
+  gap: var(--space-1);
+}
+
+.source-setup-actions[data-settings] > button:first-child:enabled {
+  color: var(--color-link);
+}
+
+.source-setup-actions .source-setup-error {
+  margin: 0;
+  color: var(--color-danger);
+  overflow-wrap: anywhere;
+}
+
+.source-recovery {
+  margin-top: var(--space-3);
+  border-color: var(--color-status-warning);
+}
+
+.source-setup-places {
+  margin-top: var(--space-2-75);
+  text-align: start;
+}
+
+.source-setup-places summary,
+.source-recovery summary {
+  margin: var(--space-2) 0;
+  color: var(--color-link);
+  cursor: pointer;
+}
+
+.source-recovery-list {
+  display: grid;
+  gap: var(--space-2);
+  max-height: var(--first-run-width);
+  overflow: auto;
+  padding: 0;
+  margin: var(--space-2) 0;
+  list-style: none;
+}
+
+.source-recovery-list li {
+  overflow-wrap: anywhere;
+}
+
+.source-recovery-list li span {
+  display: block;
+  color: var(--color-text-secondary);
+}

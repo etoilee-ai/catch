@@ -1,0 +1,10 @@
+---
+import DownloadButton from "./DownloadButton.astro";
+import { release } from "../downloads/release";
+import { messages } from "../i18n/messages";
+import type { Locale } from "../i18n/locale";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<section class="closing reveal"><div class="closing-orbit" aria-hidden="true"></div><img src="/catch.png" alt="" width="58" height="58"><h2>{t.closingFirst}<br><span class="serif-accent">{t.closingSecond}</span></h2><p>{t.closingBody}</p><DownloadButton locale={locale} />{release && <p class="download-meta">v{release.version} · {t.stableRelease}</p>}<div class="closing-platforms">macOS · Windows</div></section>

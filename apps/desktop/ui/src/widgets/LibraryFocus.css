@@ -1,0 +1,40 @@
+.library-focus-bar,
+.library-focus-bar > div:not([hidden], [role="search"]),
+.library-turn-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.library-focus-bar {
+  justify-content: space-between;
+}
+.library-focus-bar > [data-focus-toggle] {
+  color: var(--color-focus);
+  white-space: nowrap;
+}
+.library-focus-bar > strong {
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  font-weight: var(--weight-medium);
+}
+.library-turn-step {
+  background: var(--color-bg-rail);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  gap: var(--space-1);
+}
+@media (max-width: 760px) {
+  .library-focus-bar:has([role="search"]) > :not([role="search"]) {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  .library-focus-bar > strong {
+    display: none;
+  }
+}

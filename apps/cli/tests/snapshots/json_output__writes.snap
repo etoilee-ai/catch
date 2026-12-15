@@ -1,0 +1,33 @@
+---
+source: apps/cli/tests/json_output.rs
+expression: "both(&[\"writes\"])"
+---
+$ catch writes
+codex  2026-11  2 writes
+--- stderr
+catch: last complete sync: claude-code 2026-12-07 16:13Z, codex 2026-12-07 16:13Z
+--- exit 0
+--- --json
+{
+  "months": [
+    {
+      "agent": "codex",
+      "month": "2026-11",
+      "writes": 2,
+      "gone": 0,
+      "unopened": 0
+    }
+  ],
+  "left_out": 0,
+  "excluded_directories": 0,
+  "sources": [
+    {
+      "agent": "claude-code",
+      "last_complete_sync": "2026-12-07T16:13:20.000Z"
+    },
+    {
+      "agent": "codex",
+      "last_complete_sync": "2026-12-07T16:13:20.000Z"
+    }
+  ]
+}

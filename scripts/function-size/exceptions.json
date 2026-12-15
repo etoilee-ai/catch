@@ -1,0 +1,17 @@
+{
+  "apps/desktop/ui/src/features/projects/board/ProjectsBoard.tsx": {
+    "ProjectsBoard": 229
+  },
+  "apps/desktop/ui/src/features/projects/conversation/ConversationPane.tsx": {
+    "ConversationPane": 274
+  },
+  "apps/desktop/ui/src/features/projects/conversation/Handoff.tsx": {
+    "Handoff": 158
+  },
+  "apps/desktop/ui/src/features/projects/conversation/useTranscriptVirtualizer.ts": {
+    "useTranscriptVirtualizer": 168
+  },
+  "apps/desktop/ui/src/features/settings/ExcludedDirs.tsx": {
+    "ExcludedDirs": 173
+  }
+}

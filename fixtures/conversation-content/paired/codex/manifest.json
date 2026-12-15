@@ -1,0 +1,115 @@
+{
+  "agent": "codex",
+  "capture_kind": "real CLI seed and real direct ACP resume through bundled adapter; not App GUI acceptance",
+  "source_selected_original_line_numbers": [
+    1,
+    12,
+    13,
+    14,
+    15,
+    18,
+    20,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    35,
+    36,
+    39
+  ],
+  "acp_selected_original_frame_numbers": [
+    5,
+    6,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "boundaries": [
+    {
+      "method": "initialize",
+      "direction": "sent",
+      "frame_index": 0,
+      "unix": 1795588470.2653608
+    },
+    {
+      "method": "initialize",
+      "direction": "received",
+      "frame_index": 0,
+      "unix": 1795588471.089888
+    },
+    {
+      "method": "session/load",
+      "direction": "sent",
+      "frame_index": 1,
+      "unix": 1795588471.090092
+    },
+    {
+      "method": "session/load",
+      "direction": "received",
+      "frame_index": 6,
+      "unix": 1795588473.9929678
+    },
+    {
+      "method": "session/prompt",
+      "direction": "sent",
+      "frame_index": 7,
+      "unix": 1795588473.993473
+    },
+    {
+      "method": "session/prompt",
+      "direction": "received",
+      "frame_index": 39,
+      "unix": 1795588483.428204
+    }
+  ],
+  "source_raw_sha256": "9434c1ae58f842d8158e45935b856218de8b02edc3f8fd61322c38ade685a840",
+  "source_raw_records": 39,
+  "source_raw_bytes": 259471,
+  "sanitized_session_id": "00000000-0000-4000-8000-000000000001",
+  "record_shapes_preserved": true,
+  "long_strings": "cargo xtask fixture retains max160bytes; no bypass or pre-shortening",
+  "limitations": [
+    "source long tool orchestration/output and injected context are sanitized according to existing policy",
+    "This pair is direct ACP; independent native GUI results are a separate evidence segment."
+  ],
+  "wire_agent_sha256": "0563a2ca57d54d8cc54339a9cd99abaf7695530e9726330593859a0d1410d0c9",
+  "wire_client_sha256": "217ae43c42b168c8fcebec42309a6d1e7770b78f2871e91540aa879697806428",
+  "wire_agent_frames": 40,
+  "wire_client_frames": 3,
+  "proxy_sha256": "b24084cd24bc03bfbe82d6d8f325d9e837f135c058e3f6cfb7a802ed6dfdaa2d",
+  "request_file": "requests.json",
+  "frame_number_convention": "selected frame numbers 1-based; boundaries frame_index0-based. sent boundary is number of frames observed before write; received is actual response index",
+  "live_prompt_echo": "live user message is outgoing session/prompt; these adapters do not emit a user_message_chunk for it. Load seed replay emits one.",
+  "corpus_version": "v3-actual-prompt-response",
+  "responses_file": "responses.json",
+  "response_original_frame_numbers_1_based": [
+    40
+  ]
+}

@@ -1,0 +1,85 @@
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-size: var(--text-control);
+  white-space: nowrap;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-control);
+  cursor: pointer;
+}
+
+.button[data-size="small"] {
+  height: var(--control-height-small);
+  padding: 0 var(--space-2-75);
+  font-size: var(--text-sm);
+}
+
+.button:disabled:not([data-pending]) {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.button:hover:not(:disabled, [data-pending]) {
+  background: var(--color-surface);
+}
+
+.button[data-variant="primary"] {
+  border-color: transparent;
+  background: var(--gradient-brand);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.button[data-variant="primary"]:hover:not(:disabled, [data-pending]) {
+  background: linear-gradient(var(--color-action-hover), var(--color-action-hover)), var(--gradient-brand);
+}
+
+.button[data-variant="primary"]:disabled:not([data-pending]) {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface);
+  color: var(--color-text-faint);
+  opacity: 1;
+}
+
+.button[data-variant="tonal"] {
+  border-color: var(--color-action-border);
+  background: var(--color-action);
+  font-weight: var(--weight-semibold);
+}
+
+.button[data-variant="tonal"]:hover:not(:disabled, [data-pending]) {
+  background: var(--color-action-tonal-hover);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.button[data-variant="ghost"] {
+  border-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.button[data-variant="ghost"][data-icon-only] {
+  width: var(--control-height-small);
+  padding: 0;
+}
+
+.button[data-variant="ghost"]:hover:not(:disabled, [data-pending]) {
+  background: var(--color-hover);
+  color: var(--color-text-control);
+}
+
+/* A running action stays readable: the spinner says it is busy, not a faded control. */
+.button[data-pending] {
+  cursor: progress;
+}

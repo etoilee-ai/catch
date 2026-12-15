@@ -1,0 +1,24 @@
+---
+source: apps/cli/tests/json_output.rs
+expression: "both_in(fresh.path(), &[\"sync\"])"
+---
+$ catch sync
+read 1 of 1 session files (0 rewritten), 31 new records
+codex: 1 files, 1 sessions, 0 records of unknown types
+--- exit 0
+--- --json
+{
+  "files_seen": 1,
+  "files_read": 1,
+  "files_rewritten": 0,
+  "records_added": 31,
+  "failures": [],
+  "sources": [
+    {
+      "agent": "codex",
+      "files": 1,
+      "sessions": 1,
+      "unknown_records": 0
+    }
+  ]
+}

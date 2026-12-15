@@ -1,0 +1,42 @@
+[
+  {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "_meta": {
+        "quota": {
+          "model_usage": [
+            {
+              "model": "gpt-6.1-sol",
+              "token_count": {
+                "cacheWriteInputTokens": 0,
+                "cachedInputTokens": 52992,
+                "inputTokens": 8285,
+                "outputTokens": 114,
+                "reasoningOutputTokens": 0,
+                "totalTokens": 61391
+              }
+            }
+          ],
+          "token_count": {
+            "cacheWriteInputTokens": 0,
+            "cachedInputTokens": 52992,
+            "inputTokens": 8285,
+            "outputTokens": 114,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 61391
+          }
+        }
+      },
+      "stopReason": "end_turn",
+      "usage": {
+        "cachedReadTokens": 52992,
+        "cachedWriteTokens": 0,
+        "inputTokens": 8285,
+        "outputTokens": 114,
+        "thoughtTokens": 0,
+        "totalTokens": 61391
+      }
+    }
+  }
+]

@@ -1,0 +1,22 @@
+.pane-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--pane-close-size);
+  height: var(--pane-close-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.pane-close:hover {
+  background: var(--color-hover);
+}
+
+.pane-close:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}

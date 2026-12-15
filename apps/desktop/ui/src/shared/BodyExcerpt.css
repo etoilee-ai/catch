@@ -1,0 +1,29 @@
+.search-body-plain {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.search-body-excerpt {
+  display: flex;
+  max-width: 100%;
+  color: var(--color-text);
+  white-space: pre;
+}
+.search-body-excerpt > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-body-excerpt > :first-child {
+  direction: rtl;
+  text-align: left;
+  max-width: 35%;
+}
+.search-body-excerpt > mark {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.search-body-excerpt mark {
+  color: var(--color-find-ink);
+  background: var(--color-find-active);
+}

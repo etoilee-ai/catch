@@ -1,0 +1,120 @@
+[workspace]
+resolver = "3"
+members = [
+  "apps/cli",
+  "apps/dev-server",
+  "apps/desktop/src-tauri",
+  "crates/chat",
+  "apps/cli-maintenance",
+  "crates/core-tests",
+  "crates/domain",
+  "crates/engine",
+  "crates/fixture",
+  "crates/query",
+  "crates/source",
+  "crates/adapters/claude-code",
+  "crates/adapters/codex",
+  "crates/redact",
+  "crates/registry",
+  "crates/store",
+  "crates/telemetry",
+  "xtask",
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+catch-cli-maintenance = { package = "agent-cli-maintenance", version = "=0.5.0" }
+agent-cli-contract = { version = "=0.5.0" }
+catch-chat = { path = "crates/chat" }
+catch-domain = { path = "crates/domain" }
+catch-engine = { path = "crates/engine" }
+catch-fixture = { path = "crates/fixture" }
+catch-query = { path = "crates/query" }
+catch-registry = { path = "crates/registry" }
+catch-source = { path = "crates/source" }
+catch-adapter-claude-code = { path = "crates/adapters/claude-code" }
+catch-adapter-codex = { path = "crates/adapters/codex" }
+catch-redact = { path = "crates/redact" }
+catch-store = { path = "crates/store" }
+catch-telemetry = { path = "crates/telemetry" }
+
+anydoc = "=0.2.5"
+dom_query = "=0.29.0"
+zip = { version = "9.5.1", default-features = false, features = ["deflate"] }
+anstream = "1.0.0"
+anyhow = "1.0.104"
+base64 = "0.23.1"
+# tauri-specta is a release candidate; it and the specta crates it requires are pinned exactly
+# (ADR-0002 names the fallback, ts-rs).
+specta = { version = "=2.0.0-rc.28", features = ["derive"] }
+specta-typescript = "=0.0.15"
+tauri = "2.12.7"
+tauri-build = "2.7.6"
+tauri-plugin-clipboard-manager = "2.5.0"
+tauri-plugin-dialog = "2.8.4"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-process = "2.4.0"
+tauri-plugin-updater = { version = "2.14.1", default-features = false, features = ["native-tls", "system-proxy", "zip"] }
+tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
+clap = { version = "4.6.8", features = ["derive"] }
+insta = { version = "1.49.0", features = ["json"] }
+pulldown-cmark = { version = "0.13.6", default-features = false }
+regex = "1.13.2"
+notify = "8.2.2"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+time = { version = "0.3.55", features = ["parsing"] }
+xxhash-rust = { version = "0.8.21", features = ["xxh3"] }
+zstd = "0.14.4"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+toml = "1.2.1"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt"] }
+unicode-normalization = "0.1.26"
+# The version wry uses, so the WebView2 controller Tauri hands out has these types.
+webview2-com = "0.39.1"
+
+[workspace.lints.rust]
+# Deny, not forbid: catch-desktop allows it in the one function that registers WebView2's
+# ProcessFailed handler, which Tauri does not expose (webview_recovery.rs), catch-store in the
+# one call that reads a Windows volume's free space, which std does not expose (space.rs),
+# and catch-engine in the one call that announces a changed Path to running programs (user_path.rs).
+unsafe_code = "deny"
+
+# Build profiles live in .cargo/config.toml: CI's rust-cache keys hash that file, not this one.
+
+[workspace.lints.clippy]
+# A selected part of the pedantic group: the lints that catch real mistakes or keep code uniform,
+# without the noisy ones (casts, doc sections, must_use).
+cloned_instead_of_copied = "warn"
+explicit_iter_loop = "warn"
+flat_map_option = "warn"
+implicit_clone = "warn"
+inefficient_to_string = "warn"
+items_after_statements = "warn"
+manual_let_else = "warn"
+match_same_arms = "warn"
+needless_pass_by_value = "warn"
+redundant_closure_for_method_calls = "warn"
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+unnested_or_patterns = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+# Function complexity: the file limit (xtask lines) can be met by squeezing; this keeps each
+# function readable on its own. The threshold is in clippy.toml.
+cognitive_complexity = "warn"
+# clippy.toml lists the file system and process APIs a thin crate must not call. The lints stay
+# off here and a crate opts in at its root with
+# `#![deny(clippy::disallowed_methods, clippy::disallowed_types)]` (Cargo rejects per-crate
+# overrides next to `lints.workspace = true`).
+disallowed_methods = "allow"
+disallowed_types = "allow"

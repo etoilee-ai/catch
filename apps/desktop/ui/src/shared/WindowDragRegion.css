@@ -1,0 +1,16 @@
+.window-drag-region {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: var(--space-11-5);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.window-drag-region[data-size="toolbar"] {
+  height: var(--space-2-5);
+}
+
+.window-drag-region[data-size="compact"] {
+  height: var(--space-2);
+}

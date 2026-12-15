@@ -1,0 +1,43 @@
+.file-diff {
+  display: block;
+  max-height: var(--chat-output-height);
+  overflow: auto;
+  border-radius: var(--radius-control);
+  color-scheme: inherit;
+  --diffs-font-family: var(--font-mono);
+  --diffs-header-font-family: var(--font-sans);
+  --diffs-font-size: var(--text-sm);
+  --diffs-line-height: calc(var(--text-sm) * var(--line-height));
+  --diffs-gap-inline: var(--space-2);
+  --diffs-gap-block: var(--space-2);
+  --diffs-light: var(--color-text);
+  --diffs-dark: var(--color-text);
+  --diffs-light-bg: var(--color-bg);
+  --diffs-dark-bg: var(--color-bg);
+  --diffs-fg-number-override: var(--color-text-faint);
+  --diffs-addition-color-override: var(--color-diff-added);
+  --diffs-deletion-color-override: var(--color-danger);
+  --diffs-modified-color-override: var(--color-focus);
+  --diffs-bg-context-override: var(--color-bg);
+  --diffs-bg-context-gutter-override: var(--color-bg);
+  --diffs-bg-buffer-override: var(--color-bg);
+  --diffs-bg-separator-override: var(--color-card);
+  --diffs-bg-addition-override: var(--color-diff-added);
+  --diffs-bg-deletion-override: var(--color-danger);
+  --diffs-bg-addition-number-override: var(--color-diff-added);
+  --diffs-bg-deletion-number-override: var(--color-danger);
+  --diffs-bg-addition-emphasis-override: var(--color-diff-added-emphasis);
+  --diffs-bg-deletion-emphasis-override: var(--color-diff-removed-emphasis);
+}
+
+.file-diff-fallback pre {
+  max-height: var(--chat-output-height);
+  overflow: auto;
+  margin: var(--space-2) 0;
+  padding: var(--space-2);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--text-sm) / var(--line-height) var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,46 @@
+---
+source: apps/cli/tests/json_output.rs
+expression: "both(&[\"search\", \"unittest\", \"deploy\"])"
+---
+$ catch search unittest deploy
+no message holds every word of: unittest deploy; these conversations hold some of them
+2026-11-20 08:29Z  codex  <repo>  01a1f812-8d57-7393-87df-7cfc4fefbfb3  (some words only)
+  #4 agent: `python3 -m unittest discover -s tests` ran 1 test and failed: `test_add` expected 4 but got 3 (exit status 1).
+--- stderr
+catch: last complete sync: claude-code 2026-12-07 16:13Z, codex 2026-12-07 16:13Z
+--- exit 0
+--- --json
+{
+  "hits": [
+    {
+      "at": "2026-11-20T08:29:37.747Z",
+      "agent": "codex",
+      "session_id": "01a1f812-8d57-7393-87df-7cfc4fefbfb3",
+      "project": "<repo>",
+      "project_pending": false,
+      "said": "reply",
+      "message": 4,
+      "every_word": false,
+      "snippet": "`python3 -m unittest discover -s tests` ran 1 test and failed: `test_add` expected 4 but got 3 (exit status 1).",
+      "highlights": [
+        [
+          12,
+          20
+        ]
+      ]
+    }
+  ],
+  "left_out": 0,
+  "excluded_directories": 0,
+  "masked": 0,
+  "sources": [
+    {
+      "agent": "claude-code",
+      "last_complete_sync": "2026-12-07T16:13:20.000Z"
+    },
+    {
+      "agent": "codex",
+      "last_complete_sync": "2026-12-07T16:13:20.000Z"
+    }
+  ]
+}

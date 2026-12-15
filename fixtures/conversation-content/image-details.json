@@ -1,0 +1,106 @@
+[
+  {
+    "raw": "{\"label\":\"🌿中\",\"mimeType\":\"image/png\",\"data\":\"YWJj\"}",
+    "view": {
+      "kind": "image",
+      "mime_type": "image/png",
+      "data": {
+        "kind": "slice",
+        "start_utf16": 46,
+        "end_utf16": 50
+      }
+    },
+    "copy": {
+      "kind": "raw"
+    }
+  },
+  {
+    "raw": "{\"mimeType\":\"image/jpeg\",\"data\":\"YWJj\"}",
+    "view": {
+      "kind": "image",
+      "mime_type": "image/jpeg",
+      "data": {
+        "kind": "slice",
+        "start_utf16": 33,
+        "end_utf16": 37
+      }
+    },
+    "copy": {
+      "kind": "raw"
+    }
+  },
+  {
+    "raw": "{\"mimeType\":\"image/webp\",\"data\":\"YWJj\"}",
+    "view": {
+      "kind": "image",
+      "mime_type": "image/webp",
+      "data": {
+        "kind": "slice",
+        "start_utf16": 33,
+        "end_utf16": 37
+      }
+    },
+    "copy": {
+      "kind": "raw"
+    }
+  },
+  {
+    "raw": "{\"mimeType\":\"image/gif\",\"data\":\"YWJj\"}",
+    "view": {
+      "kind": "image",
+      "mime_type": "image/gif",
+      "data": {
+        "kind": "slice",
+        "start_utf16": 32,
+        "end_utf16": 36
+      }
+    },
+    "copy": {
+      "kind": "raw"
+    }
+  },
+  {
+    "raw": "{\"mimeType\":\"image\\/png\",\"data\":\"YWJ\\u006a\"}",
+    "view": {
+      "kind": "image",
+      "mime_type": "image/png",
+      "data": {
+        "kind": "owned",
+        "text": "YWJj"
+      }
+    },
+    "copy": {
+      "kind": "raw"
+    }
+  },
+  {
+    "raw": "{\"mimeType\":\"image/svg+xml\",\"data\":\"YWJj\"}",
+    "view": {
+      "kind": "invalid_image",
+      "reason": "invalid"
+    },
+    "copy": {
+      "kind": "raw"
+    }
+  },
+  {
+    "raw": "{\"mimeType\":\"image/png\",\"data\":\"file:///image.png\"}",
+    "view": {
+      "kind": "invalid_image",
+      "reason": "invalid"
+    },
+    "copy": {
+      "kind": "raw"
+    }
+  },
+  {
+    "raw": "damaged",
+    "view": {
+      "kind": "invalid_image",
+      "reason": "invalid"
+    },
+    "copy": {
+      "kind": "raw"
+    }
+  }
+]

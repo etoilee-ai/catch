@@ -1,0 +1,118 @@
+.state {
+  max-width: 420px;
+  margin: var(--space-16) auto;
+  text-align: center;
+}
+
+.state-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.state-body {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* 「详情」 ends the sentence it explains, quieter than the sentence, so it takes no line of its own. */
+.details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  margin-inline-start: var(--space-1-5);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  font-size: var(--text-sm);
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+.details-toggle:hover {
+  color: var(--color-link-hover);
+}
+
+/* The system's words can be one long word, such as a path. In a wrapping row, such as a sentence
+   beside its retry, the block takes a line of its own under them. */
+.details-block {
+  position: relative;
+  flex-basis: 100%;
+  margin: var(--space-1-5) 0 var(--space-3);
+  padding: var(--space-1-5) var(--space-12) var(--space-1-5) var(--space-2-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--color-content-subtle);
+  text-align: start;
+}
+
+.details-text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.details-copy {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1-5);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.skeleton {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skeleton-row {
+  height: 52px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-skeleton);
+}
+
+.skeleton-block {
+  display: block;
+  border-radius: var(--radius-pill);
+  background: var(--color-skeleton);
+}
+
+/* One line of text, at the height of body copy. */
+.skeleton-block[data-shape="line"] {
+  inline-size: 40%;
+  block-size: 12px;
+  margin-block: var(--space-1-5);
+}
+
+/*
+ * A read that answers within a second shows its placeholder still. A longer one breathes, fading to
+ * 40% and back every 2s, so the wait looks alive without flickering on quick reads. Placeholders on a
+ * page breathe together: `usePulseDelay` starts each on the page's shared beat.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-row,
+  .skeleton-block,
+  .skeleton-pulse {
+    /* `PULSE_CYCLE_MS` matches the 2s. */
+    animation: skeleton-pulse 2s ease-in-out var(--skeleton-pulse-delay) infinite;
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

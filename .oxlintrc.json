@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "import", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react-hooks/exhaustive-deps": "error",
+    "react-hooks/rules-of-hooks": "error",
+    "no-console": [
+      "error",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "prefer-const": "error",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "packages/bindings/src/index.ts",
+    "**/dist/**",
+    "**/dist-engine/**",
+    "**/dist-engine-home/**",
+    "fixtures/**",
+    "target/**"
+  ],
+  "overrides": [
+    {
+      "files": ["apps/desktop/ui/src/features/projects/conversation/useTranscriptVirtualizer.ts"],
+      "rules": {
+        "no-underscore-dangle": [
+          "error",
+          {
+            "allow": ["_didMount", "_willUpdate"]
+          }
+        ]
+      }
+    }
+  ]
+}

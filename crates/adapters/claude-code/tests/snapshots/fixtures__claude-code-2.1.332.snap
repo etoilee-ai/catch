@@ -1,0 +1,341 @@
+---
+source: crates/adapters/claude-code/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "projects/observer-helpers/helper-1.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.332",
+        "archived": {
+          "cwd": "/Users/user/.claude-mem/observer-sessions/-1",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "HEAD",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 489,
+                    "xxh3": "890a418b9bf70f59"
+                  }
+                },
+                "type": "text"
+              }
+            ],
+            "role": "user"
+          },
+          "parentUuid": null,
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "b4af89bb99b37560"
+            }
+          },
+          "promptId": "example-helper-1-id-1",
+          "promptSource": "sdk",
+          "rowSource": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "f6a8e84f2fb3cb31"
+            }
+          },
+          "sentAtMs": 1796011219200,
+          "sessionId": "example-helper-1",
+          "timestamp": "2026-12-02T00:00:00Z",
+          "turnOrigin": "sdk",
+          "turnPosition": {
+            "promptIndex": 0,
+            "turnIndex": 1
+          },
+          "turnPromptId": {
+            "$stripped": {
+              "len": 21,
+              "xxh3": "2de41f5431abd9c6"
+            }
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-helper-1-id-2",
+          "version": "2.1.332"
+        },
+        "at": 1796169600000,
+        "cwd": "/Users/user/.claude-mem/observer-sessions/-1",
+        "events": [],
+        "git_branch": "HEAD",
+        "session": "example-helper-1"
+      }
+    ],
+    "role": "main"
+  },
+  {
+    "file": "projects/observer-helpers/helper-2.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.332",
+        "archived": {
+          "cwd": "/Users/user/.claude-mem/observer-sessions/-1",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "HEAD",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 489,
+                    "xxh3": "997a6a99ebf617b4"
+                  }
+                },
+                "type": "text"
+              }
+            ],
+            "role": "user"
+          },
+          "parentUuid": null,
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "b4af89bb99b37560"
+            }
+          },
+          "promptId": "example-helper-2-id-1",
+          "promptSource": "sdk",
+          "rowSource": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "f6a8e84f2fb3cb31"
+            }
+          },
+          "sentAtMs": 1796019895599,
+          "sessionId": "example-helper-2",
+          "timestamp": "2026-12-02T00:00:00Z",
+          "turnOrigin": "sdk",
+          "turnPosition": {
+            "promptIndex": 0,
+            "turnIndex": 1
+          },
+          "turnPromptId": {
+            "$stripped": {
+              "len": 21,
+              "xxh3": "43f5db8b3f041741"
+            }
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-helper-2-id-2",
+          "version": "2.1.332"
+        },
+        "at": 1796169600000,
+        "cwd": "/Users/user/.claude-mem/observer-sessions/-1",
+        "events": [],
+        "git_branch": "HEAD",
+        "session": "example-helper-2"
+      }
+    ],
+    "role": "main"
+  },
+  {
+    "file": "projects/observer-helpers/helper-3.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.332",
+        "archived": {
+          "cwd": "/Users/user/.claude-mem/observer-sessions/-2",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "HEAD",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 489,
+                    "xxh3": "0541f597d0b91229"
+                  }
+                },
+                "type": "text"
+              }
+            ],
+            "role": "user"
+          },
+          "parentUuid": null,
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "b4af89bb99b37560"
+            }
+          },
+          "promptId": "example-helper-3-id-1",
+          "promptSource": "sdk",
+          "rowSource": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "f6a8e84f2fb3cb31"
+            }
+          },
+          "sentAtMs": 1796190176401,
+          "sessionId": "example-helper-3",
+          "timestamp": "2026-12-02T00:00:00Z",
+          "turnOrigin": "sdk",
+          "turnPosition": {
+            "promptIndex": 0,
+            "turnIndex": 1
+          },
+          "turnPromptId": {
+            "$stripped": {
+              "len": 21,
+              "xxh3": "4148fa942a971321"
+            }
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-helper-3-id-2",
+          "version": "2.1.332"
+        },
+        "at": 1796169600000,
+        "cwd": "/Users/user/.claude-mem/observer-sessions/-2",
+        "events": [],
+        "git_branch": "HEAD",
+        "session": "example-helper-3"
+      }
+    ],
+    "role": "main"
+  },
+  {
+    "file": "projects/observer-helpers/helper-4.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.332",
+        "archived": {
+          "cwd": "/Users/user/.claude-mem/observer-sessions/-2",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "HEAD",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 489,
+                    "xxh3": "b0da0bd52028512a"
+                  }
+                },
+                "type": "text"
+              }
+            ],
+            "role": "user"
+          },
+          "parentUuid": null,
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "b4af89bb99b37560"
+            }
+          },
+          "promptId": "example-helper-4-id-1",
+          "promptSource": "sdk",
+          "rowSource": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "f6a8e84f2fb3cb31"
+            }
+          },
+          "sentAtMs": 1796190128490,
+          "sessionId": "example-helper-4",
+          "timestamp": "2026-12-02T00:00:00Z",
+          "turnOrigin": "sdk",
+          "turnPosition": {
+            "promptIndex": 0,
+            "turnIndex": 1
+          },
+          "turnPromptId": {
+            "$stripped": {
+              "len": 21,
+              "xxh3": "348914c1ff8c78fa"
+            }
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-helper-4-id-2",
+          "version": "2.1.332"
+        },
+        "at": 1796169600000,
+        "cwd": "/Users/user/.claude-mem/observer-sessions/-2",
+        "events": [],
+        "git_branch": "HEAD",
+        "session": "example-helper-4"
+      }
+    ],
+    "role": "main"
+  },
+  {
+    "file": "projects/observer-helpers/helper-5.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.332",
+        "archived": {
+          "cwd": "/Users/user/.claude-mem/observer-sessions/-2",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "HEAD",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 489,
+                    "xxh3": "59591550a1392183"
+                  }
+                },
+                "type": "text"
+              }
+            ],
+            "role": "user"
+          },
+          "parentUuid": null,
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "b4af89bb99b37560"
+            }
+          },
+          "promptId": "example-helper-5-id-1",
+          "promptSource": "sdk",
+          "rowSource": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "f6a8e84f2fb3cb31"
+            }
+          },
+          "sentAtMs": 1796189705731,
+          "sessionId": "example-helper-5",
+          "timestamp": "2026-12-02T00:00:00Z",
+          "turnOrigin": "sdk",
+          "turnPosition": {
+            "promptIndex": 0,
+            "turnIndex": 1
+          },
+          "turnPromptId": {
+            "$stripped": {
+              "len": 21,
+              "xxh3": "f10dc3e2c33aa496"
+            }
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-helper-5-id-2",
+          "version": "2.1.332"
+        },
+        "at": 1796169600000,
+        "cwd": "/Users/user/.claude-mem/observer-sessions/-2",
+        "events": [],
+        "git_branch": "HEAD",
+        "session": "example-helper-5"
+      }
+    ],
+    "role": "main"
+  }
+]

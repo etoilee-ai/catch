@@ -1,0 +1,7 @@
+{
+  "kind": "archive",
+  "reason": {
+    "code": "source_permission_denied",
+    "detail": "source read denied"
+  }
+}

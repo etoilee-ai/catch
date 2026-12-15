@@ -1,0 +1,481 @@
+/*
+ * One conversation in the projects page's pane, as the design's message panel draws it
+ * (docs/design/v1, source/Conversations.dc.html): a header, then what was said as a timeline.
+ */
+
+.conversation-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-4-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.conversation-notes:not(:empty) {
+  padding-top: var(--space-2-5);
+}
+
+.conversation-notes p {
+  margin: 0;
+}
+
+.conversation-notes > .button {
+  align-self: flex-start;
+}
+
+/* 接着做 could not open the conversation again: why, and a new one that takes its context. */
+.reopen-failed {
+  max-width: var(--dialog-width);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-dialog);
+  color: var(--color-text-secondary);
+  font-size: var(--text-control);
+  box-shadow: var(--shadow-dialog);
+}
+
+.conversation-notes .reopen-failed-title {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.reopen-failed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.reopen-failed {
+  position: relative;
+}
+
+.reopen-failed:has(> .button[data-icon-only]) > :is(.reopen-failed-title, .reopen-failed-heading) {
+  padding-right: var(--control-height-small);
+}
+
+/* A title with 「详情」 after it, when the title is all the recovery can say. */
+.reopen-failed-heading {
+  display: flex;
+  align-items: baseline;
+}
+
+.reopen-failed > .button[data-icon-only] {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.occupied-recovery .reopen-failed-actions > .button[data-variant="ghost"] {
+  padding-inline: var(--space-2);
+  color: var(--color-link);
+}
+
+.occupied-recovery
+  .reopen-failed-actions
+  > .button[data-variant="ghost"]:hover:not(:disabled, [data-pending]) {
+  color: var(--color-link-hover);
+}
+
+.chat-error {
+  color: var(--color-danger);
+}
+
+/* The transcript: a line down the left with a dot for each speaker. */
+
+.transcript-viewport {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: var(--chat-min-height);
+}
+
+/* Leave space for the reply controls even when a request or a queue is open. */
+@media (max-height: 660px) {
+  .transcript-viewport {
+    min-height: 0;
+  }
+}
+
+.transcript-viewport > .transcript-jump {
+  position: absolute;
+  right: var(--space-4-5);
+  bottom: var(--space-4-5);
+  z-index: 1;
+}
+
+.transcript-jump > .button {
+  width: var(--control-height);
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+}
+
+.transcript-jump .tooltip[data-hint] {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.transcript {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-2) var(--space-4-5) var(--space-4-5);
+  overflow-anchor: none;
+}
+
+.transcript-empty {
+  margin: var(--space-4) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-control);
+}
+
+.transcript-line {
+  position: relative;
+  isolation: isolate;
+}
+
+.transcript-line::before {
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-3);
+  left: var(--space-1);
+  border-left: 1px solid var(--color-row-selected);
+  content: "";
+}
+
+.transcript-row {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--space-6);
+}
+
+/*
+ * Each row's transform makes it a stacking context, so the next row would paint over this row's hints.
+ * The line's isolation keeps a raised row below the pane's own overlays, such as the jump to latest.
+ */
+.transcript-row:hover,
+.transcript-row:focus-within {
+  z-index: 1;
+}
+
+.transcript-row[data-prompt-target] > .message::after,
+.transcript-row[data-prompt-target] > .message-tool > summary::after,
+.message-artifact[data-artifact-target]::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--space-2));
+  border: 1px solid var(--color-focus);
+  border-radius: var(--radius-control);
+  pointer-events: none;
+  content: "";
+}
+
+/* A closed disclosure paints only its summary. Keep the pulse on that line when opened, too. */
+.transcript-row[data-prompt-target] > .message-tool > summary {
+  position: relative;
+}
+
+.transcript-row[data-prompt-target] > .message-tool > summary::after {
+  inset-block: calc(-1 * var(--space-0-5));
+}
+
+.transcript-row[data-prompt-target] > .message[data-sender="user"]::after {
+  inset: 0;
+}
+
+/* Absolute positioning starts inside the card's 1px border. */
+.message-artifact[data-artifact-target]::after {
+  inset: -1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .transcript-row[data-prompt-target] > .message::after,
+  .transcript-row[data-prompt-target] > .message-tool > summary::after,
+  .message-artifact[data-artifact-target]::after {
+    animation: source-target-pulse 3s ease-in-out both;
+    animation-delay: var(--source-pulse-delay);
+  }
+}
+
+@keyframes source-target-pulse {
+  0%,
+  48% {
+    opacity: 1;
+  }
+
+  24% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.message {
+  position: relative;
+  padding: var(--space-2) 0 var(--space-0-75);
+}
+
+.message-dot {
+  position: absolute;
+  top: var(--space-3-5);
+  left: calc(-1 * var(--space-6));
+  width: var(--space-2-25);
+  height: var(--space-2-25);
+  border-radius: 50%;
+  background: var(--agent-color);
+  box-shadow: 0 0 0 4px var(--color-bg);
+}
+
+.message[data-sender="user"] .message-dot {
+  background: var(--color-text);
+}
+
+.message-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-75);
+  font-size: var(--text-meta);
+}
+
+.message-copy {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.message-copy .button[data-icon-only] {
+  width: var(--segment-height);
+  height: var(--segment-height);
+}
+
+.message-copy .tooltip[data-hint] {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+/* Virtual rows keep their measured height as the pointer moves across the transcript. */
+@media (hover: hover) {
+  .message:not(:hover) .message-copy:not(:focus-within),
+  .message-tool:not(:hover) > .message-tool-copy:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.message-name {
+  color: var(--agent-color);
+  font-weight: var(--weight-semibold);
+}
+
+.message[data-sender="user"] .message-name {
+  color: var(--color-focus);
+}
+
+.message-time {
+  white-space: nowrap;
+  color: var(--color-text-faint);
+}
+
+.message-text {
+  position: relative;
+  margin-top: var(--space-0-5);
+  color: var(--color-agent-said);
+  font-size: var(--text-md);
+  line-height: var(--line-height-agent);
+  overflow-wrap: anywhere;
+}
+
+.message[data-sender="user"] .message-text {
+  color: var(--color-said);
+  line-height: var(--line-height-said);
+}
+
+.message-text > p {
+  margin: 0;
+}
+
+.message-text pre,
+.chat-unsent {
+  max-height: var(--chat-output-height);
+  overflow: auto;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message[data-sender="user"] {
+  margin-block: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-library-question);
+}
+.transcript-line[data-mine]::before,
+.transcript-line[data-mine] .message[data-sender="user"] :is(.message-dot, .message-name) {
+  display: none;
+}
+.transcript-line[data-mine] .transcript-row {
+  left: 0;
+}
+.transcript-line[data-mine] .message[data-sender="user"] {
+  margin: 0;
+  background: transparent;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto auto;
+  column-gap: var(--space-2);
+  align-items: start;
+}
+.transcript-line[data-mine] .message[data-sender="user"]:is(:hover, :focus-within) {
+  background: var(--color-selected);
+}
+.transcript-line[data-mine] .message[data-sender="user"] .message-head {
+  display: contents;
+}
+.transcript-line[data-mine] .message-time {
+  font-size: var(--text-meta);
+  line-height: var(--segment-height);
+  font-variant-numeric: tabular-nums;
+}
+.transcript-line[data-mine] .message-copy {
+  grid-column: 4;
+  grid-row: 1;
+}
+.transcript-line[data-mine] .message-text {
+  grid-column: 2;
+  grid-row: 1;
+}
+.transcript-line[data-mine] [data-reply] {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--color-focus);
+}
+@media (hover: hover) {
+  .message:not(:hover, :focus-within) [data-reply] {
+    opacity: 0;
+  }
+}
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-top: var(--space-1);
+}
+
+.message-file-actions {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.message-file-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+/* Let the transcript measure an open menu so it can be reached at the end of a conversation. */
+.message-file-heading .more-menu {
+  display: contents;
+}
+
+.message-file-heading .more-menu-popover {
+  position: static;
+  grid-column: 1 / -1;
+  justify-self: end;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.message-tool {
+  position: relative;
+  margin: 0;
+  padding: var(--space-0-5) 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-meta);
+}
+
+/* An open tool's output copy sits on its summary row, as a message keeps its copy beside the author. */
+.message-tool-copy {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.message-tool[open]:has(> .message-tool-copy) > summary {
+  padding-inline-end: var(--segment-height);
+}
+
+.message-tool > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.message-tool > summary::-webkit-details-marker {
+  display: none;
+}
+
+.message-tool[open] > summary svg {
+  transform: rotate(90deg);
+}
+
+.message-tool .message-text {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--line-height);
+}
+
+.tool-run-entries {
+  padding-inline-start: var(--space-4);
+}
+
+.message-artifact {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin: var(--space-1) 0 var(--space-1-5);
+  padding: var(--space-1-75) var(--space-2-5);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.message-artifact:disabled {
+  cursor: default;
+}
+
+.message-artifact-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-control);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message-artifact-go {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}

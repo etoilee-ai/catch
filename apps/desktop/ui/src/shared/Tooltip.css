@@ -1,0 +1,107 @@
+.tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.tooltip {
+  position: absolute;
+  left: calc(-1 * var(--space-2));
+  z-index: 20;
+  width: max-content;
+  max-width: var(--tooltip-width);
+  padding: var(--space-2-5) var(--space-3-25) var(--space-2-75);
+  border: 1px solid var(--color-tooltip-border);
+  border-radius: var(--radius-card);
+  background: var(--color-tooltip);
+  box-shadow: var(--shadow-tooltip);
+  color: var(--color-text-control);
+  font-size: var(--text-sm);
+  font-weight: normal;
+  line-height: var(--line-height);
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.tooltip[hidden] {
+  display: none;
+}
+
+.tooltip[data-placement="below"] {
+  top: calc(100% + var(--space-1-5));
+}
+
+.tooltip[data-placement="above"] {
+  bottom: calc(100% + var(--space-2));
+}
+
+.tooltip[data-span] {
+  left: 0;
+  right: 0;
+  width: auto;
+  padding: var(--space-2-5) var(--space-3) var(--space-2-75);
+}
+
+/* The arrow: a square turned on its corner, drawn with the card's own background and border. */
+.tooltip::before {
+  content: "";
+  position: absolute;
+  left: var(--space-5-5);
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  background: var(--color-tooltip);
+  transform: rotate(45deg);
+}
+
+.tooltip[data-placement="below"]::before {
+  top: calc(-1 * var(--space-1-5));
+  border-top: 1px solid var(--color-tooltip-border);
+  border-left: 1px solid var(--color-tooltip-border);
+}
+
+.tooltip[data-placement="above"]::before {
+  bottom: calc(-1 * var(--space-1-5));
+  border-right: 1px solid var(--color-tooltip-border);
+  border-bottom: 1px solid var(--color-tooltip-border);
+}
+
+.tooltip[data-span]::before {
+  left: auto;
+  right: var(--space-10);
+}
+
+.tooltip[data-hint] {
+  left: 50%;
+  padding: var(--space-1) var(--space-2);
+  border-color: var(--color-hint-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-hint);
+  box-shadow: var(--shadow-hint);
+  color: var(--color-hint-text);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.tooltip[data-hint]::before {
+  display: none;
+}
+
+.tooltip[data-hint][data-align="end"] {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+/* The small grey heading a card opens with. */
+.tooltip-label {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.tooltip[data-hint][data-placement="above"] {
+  bottom: calc(100% + var(--space-1-5));
+}

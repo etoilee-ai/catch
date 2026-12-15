@@ -1,0 +1,36 @@
+.conversation-time {
+  flex-shrink: 0;
+}
+
+.conversation-time > span {
+  display: grid;
+  place-items: center;
+  width: var(--control-height-small);
+  height: var(--control-height-small);
+  border-radius: var(--radius-control);
+}
+
+.conversation-time > span:hover,
+.conversation-time > span:focus-visible {
+  color: var(--color-text-control);
+  background: var(--color-hover);
+}
+
+.conversation-time > span:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.conversation-time > [role="tooltip"] {
+  left: auto;
+  right: 0;
+  max-width: min(
+    var(--tooltip-width),
+    calc(100cqw - 2 * var(--space-4-5) - var(--control-height-small) - var(--space-2))
+  );
+}
+
+.conversation-time > [role="tooltip"]::before {
+  left: auto;
+  right: var(--space-2);
+}

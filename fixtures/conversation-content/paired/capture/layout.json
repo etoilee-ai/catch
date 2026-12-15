@@ -1,0 +1,16 @@
+{
+  "claude/source.jsonl": "fixtures/claude-code/2.1.325/projects/example-content/00000000-0000-4000-8000-000000000001.jsonl",
+  "claude/updates.json": "fixtures/conversation-content/paired/claude/updates.json",
+  "claude/requests.json": "fixtures/conversation-content/paired/claude/requests.json",
+  "claude/responses.json": "fixtures/conversation-content/paired/claude/responses.json",
+  "claude/permission.json": "fixtures/conversation-content/paired/claude/permission.json",
+  "claude/manifest.json": "fixtures/conversation-content/paired/claude/manifest.json",
+  "codex/source.jsonl": "fixtures/codex/0.169.0/sessions/2026/11/25/rollout-2026-11-25T06-26-56-00000000-0000-4000-8000-000000000001.jsonl",
+  "codex/updates.json": "fixtures/conversation-content/paired/codex/updates.json",
+  "codex/requests.json": "fixtures/conversation-content/paired/codex/requests.json",
+  "codex/responses.json": "fixtures/conversation-content/paired/codex/responses.json",
+  "codex/permission.json": "fixtures/conversation-content/paired/codex/permission.json",
+  "codex/manifest.json": "fixtures/conversation-content/paired/codex/manifest.json",
+  "README.md": "fixtures/conversation-content/paired/capture/capture.md",
+  "provenance.json": "fixtures/conversation-content/paired/capture/provenance.json"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "sessionUpdate": "tool_call_update",
+    "toolCallId": "literal",
+    "title": "Printed JSON",
+    "kind": "execute",
+    "status": "failed",
+    "rawOutput": " \n[{\"type\":\"diff\",\"path\":\"printed.json\",\"oldText\":\"a\",\"newText\":\"b\",\"extra\":\"KEEP\"}]\n "
+  },
+  {
+    "sessionUpdate": "tool_call_update",
+    "toolCallId": "mixed",
+    "title": "Mixed content",
+    "kind": "edit",
+    "status": "failed",
+    "rawOutput": [
+      {
+        "type": "diff",
+        "path": "file.txt",
+        "oldText": "before",
+        "newText": "after"
+      },
+      {
+        "type": "content",
+        "content": {
+          "type": "text",
+          "text": "Keep accompanying text"
+        }
+      }
+    ]
+  },
+  {
+    "sessionUpdate": "tool_call_update",
+    "toolCallId": "unknown",
+    "title": "Unknown content",
+    "kind": "other",
+    "status": "failed",
+    "rawOutput": [
+      {
+        "content": {
+          "text": "keep object"
+        },
+        "other": "needed"
+      }
+    ]
+  }
+]

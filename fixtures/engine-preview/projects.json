@@ -1,0 +1,190 @@
+{
+  "home": "/Users/preview",
+  "first_run_done": true,
+  "conversations": [
+    {
+      "agent": "claude-code",
+      "session_id": "checkout-layout",
+      "records": [
+        {
+          "at": 1795000000000,
+          "cwd": "/Users/preview/work/storefront",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "结账页改成两栏：左侧购物车、右侧支付表单，样式沿用 tokens.css。"
+            }
+          ]
+        },
+        {
+          "at": 1795000120000,
+          "cwd": "/Users/preview/work/storefront",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "两栏布局改好了，窄窗口下会堆叠成一栏。"
+            }
+          ]
+        },
+        {
+          "at": 1795000150000,
+          "cwd": "/Users/preview/work/storefront",
+          "events": [
+            {
+              "kind": "file_written",
+              "path": "/Users/preview/work/storefront/docs/checkout-two-columns.md",
+              "action": "created"
+            }
+          ]
+        },
+        {
+          "at": 1795003600000,
+          "cwd": "/Users/preview/work/storefront",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "再把优惠券输入框挪到支付表单的上方。"
+            }
+          ]
+        },
+        {
+          "at": 1795003720000,
+          "cwd": "/Users/preview/work/storefront",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "挪好了。"
+            }
+          ]
+        },
+        {
+          "events": [
+            {
+              "kind": "session_title",
+              "text": "结账页两栏布局",
+              "manual": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "codex",
+      "session_id": "safari-blank",
+      "records": [
+        {
+          "at": 1795007200000,
+          "cwd": "/Users/preview/work/storefront",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "登录页在 Safari 上白屏，帮我查一下原因"
+            }
+          ]
+        },
+        {
+          "at": 1795007320000,
+          "cwd": "/Users/preview/work/storefront",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "原因是 Safari 不支持正则后行断言，已经换成兼容写法。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "session_id": "invoice-export",
+      "records": [
+        {
+          "at": 1794913600000,
+          "cwd": "/Users/preview/work/billing",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "给账单页加一个导出 CSV 的按钮，接口用这个 key：sk-proj-abcdefghijklmnopqrstuv"
+            }
+          ]
+        },
+        {
+          "at": 1794913720000,
+          "cwd": "/Users/preview/work/billing",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "导出按钮加好了。"
+            }
+          ]
+        },
+        {
+          "events": [
+            {
+              "kind": "session_title",
+              "text": "账单导出",
+              "manual": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "claude-code",
+      "session_id": "scratch",
+      "records": [
+        {
+          "at": 1794827200000,
+          "cwd": "/Users/preview",
+          "events": [
+            {
+              "kind": "prompt",
+              "text": "帮我写一个重命名照片的小脚本"
+            }
+          ]
+        },
+        {
+          "at": 1794827260000,
+          "cwd": "/Users/preview",
+          "events": [
+            {
+              "kind": "reply",
+              "text": "脚本写好了。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "agent": "claude-code",
+      "session_id": "checkout-layout",
+      "started_at": 1795003600000,
+      "ended_at": 1795003720000,
+      "end": {
+        "kind": "completed"
+      }
+    },
+    {
+      "agent": "claude-code",
+      "session_id": "invoice-export",
+      "started_at": 1794913600000,
+      "ended_at": 1794913720000,
+      "end": {
+        "kind": "failed",
+        "reason": { "code": "request_failed", "detail": "测试没有通过" }
+      }
+    },
+    {
+      "agent": "codex",
+      "session_id": "safari-blank",
+      "started_at": 1795007200000,
+      "ended_at": 1795007320000,
+      "end": {
+        "kind": "stopped"
+      }
+    }
+  ],
+  "script_documents": "codex"
+}

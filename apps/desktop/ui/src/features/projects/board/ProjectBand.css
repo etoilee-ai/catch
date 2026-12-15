@@ -1,0 +1,227 @@
+/* One project's colour band (docs/design/v1, source/Project.dc.html). */
+
+.project-band {
+  position: relative;
+  flex-shrink: 0;
+  padding: var(--space-5) var(--space-5) var(--space-3-5);
+  border-bottom: 1px solid var(--color-board-line);
+  background: var(--color-bg);
+}
+
+/* The project's colour fades down into the page, faint enough for the text over it. */
+.project-band::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--project-color) 0%, transparent 100%);
+  opacity: 0.14;
+  content: "";
+  pointer-events: none;
+}
+
+.project-band > * {
+  position: relative;
+}
+
+.project-band-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+}
+
+/* Include the band's top and side padding without making the description a drag region. */
+.project-band-title[data-tauri-drag-region] {
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0;
+  padding: var(--space-5) var(--space-5) 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.project-band-square {
+  flex-shrink: 0;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-square);
+  background: var(--project-color);
+}
+
+.project-band h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-band);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-band-purpose {
+  margin: var(--space-1-5) 0 0;
+  color: var(--color-text-control);
+  font-size: var(--text-subtitle);
+  overflow-wrap: anywhere;
+}
+
+.project-band-purpose-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  margin-top: var(--space-1-5);
+  font-size: var(--text-subtitle);
+}
+
+.project-band-purpose-row > .project-band-purpose {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  block-size: 2lh;
+  margin: 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+
+.project-band-purpose-actions {
+  display: grid;
+  grid-template-rows: repeat(2, 1lh);
+  align-items: center;
+  justify-items: end;
+}
+
+.project-band-purpose-icon,
+.project-band-purpose-more {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.project-band-purpose-icon {
+  inline-size: var(--space-6);
+  block-size: var(--space-5-5);
+}
+
+.project-band-purpose-icon:hover,
+.project-band-purpose-icon[aria-expanded="true"] {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.project-band-purpose-more {
+  color: var(--color-link);
+  white-space: nowrap;
+}
+
+.project-band-purpose-more:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.project-band-purpose-more:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* Keep the text column the same width while measuring whether it needs "View full". */
+.project-band-purpose-more[data-visible="false"] {
+  visibility: hidden;
+}
+
+.project-band-facts {
+  margin: var(--space-0-5) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.project-band-problem {
+  margin: var(--space-2) 0 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.project-band-purpose-panel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-end: 0;
+  z-index: 10;
+  display: grid;
+  gap: var(--space-2);
+  inline-size: min(100%, var(--project-purpose-panel-width));
+  max-block-size: 65dvh;
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-menu-border);
+  border-radius: var(--radius-control);
+  background: var(--color-menu);
+  box-shadow: var(--shadow-menu);
+}
+
+.project-band-purpose-panel h2 {
+  margin: 0;
+  font-size: var(--text-subtitle);
+  font-weight: var(--weight-semibold);
+}
+
+.project-band-purpose-heading,
+.project-band-purpose-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.project-band-purpose-heading {
+  justify-content: space-between;
+}
+
+.project-band-purpose-full {
+  max-block-size: 40dvh;
+  margin: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.project-band-purpose-editor {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.project-band-purpose-editor textarea {
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-2-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-field);
+  color: var(--color-text);
+  font: inherit;
+  resize: none;
+}
+
+.project-band-purpose-editor textarea:focus-visible {
+  border-color: var(--color-selected-border);
+  outline: none;
+}
+
+.project-band-purpose-panel .project-band-problem {
+  margin: 0;
+}
+
+.project-band-purpose-footer {
+  justify-content: end;
+}
+
+/* Drawn over the band's colour fade, as the band's other parts are. */
+.project-band-folder {
+  position: relative;
+  margin-top: var(--space-3);
+}
+
+/* The band is tinted with the project's colour, which the usual skeleton fill disappears into. */
+.project-band-purpose-skeleton {
+  background: var(--color-board-line);
+}

@@ -1,0 +1,7 @@
+/* What macOS shows when Catch first reads in a protected folder (ADR-0011). */
+"NSDesktopFolderUsageDescription" = "Catch 读取桌面上项目里由 Agent 写出的文件和 README，用来按项目整理对话。你在 Catch 里继续对话时，Agent 也会在项目中工作。";
+"NSDocumentsFolderUsageDescription" = "Catch 读取「文稿」里项目中由 Agent 写出的文件和 README，用来按项目整理对话。你在 Catch 里继续对话时，Agent 也会在项目中工作。";
+"NSDownloadsFolderUsageDescription" = "Catch 读取「下载」里项目中由 Agent 写出的文件和 README，用来按项目整理对话。你在 Catch 里继续对话时，Agent 也会在项目中工作。";
+"NSFileProviderDomainUsageDescription" = "Catch 读取 iCloud 云盘里项目中由 Agent 写出的文件和 README，用来按项目整理对话。你在 Catch 里继续对话时，Agent 也会在项目中工作。";
+"NSRemovableVolumesUsageDescription" = "Catch 读取这个磁盘上项目里由 Agent 写出的文件，和对应的对话一起显示。";
+"NSNetworkVolumesUsageDescription" = "Catch 读取这个网络卷上项目里由 Agent 写出的文件，和对应的对话一起显示。";

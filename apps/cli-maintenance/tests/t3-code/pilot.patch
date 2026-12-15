@@ -1,0 +1,505 @@
+diff --git a/apps/server/src/provider/CodexProvider.ts b/apps/server/src/provider/CodexProvider.ts
+index cf12d073..b34efdff 100644
+--- a/apps/server/src/provider/CodexProvider.ts
++++ b/apps/server/src/provider/CodexProvider.ts
+@@ -830,7 +830,7 @@ const probeCodexAppServerProvider = Effect.fn("probeCodexAppServerProvider")(fun
+ });
+
+ // Old CLIs can exit before initialize reports the version needed for compatibility advice.
+-const probeCodexCliVersion = Effect.fn("probeCodexCliVersion")(
++export const probeCodexCliVersion = Effect.fn("probeCodexCliVersion")(
+   function* (input: {
+     readonly binaryPath: string;
+     readonly homePath?: string | undefined;
+diff --git a/apps/server/src/provider/Drivers/CodexDriver.test.ts b/apps/server/src/provider/Drivers/CodexDriver.test.ts
+index 7cf96b80..d9e09fde 100644
+--- a/apps/server/src/provider/Drivers/CodexDriver.test.ts
++++ b/apps/server/src/provider/Drivers/CodexDriver.test.ts
+@@ -6,6 +6,18 @@ import * as ServerEnvironment from "../../environment/ServerEnvironment.ts";
+ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+ import * as NodeServices from "@effect/platform-node/NodeServices";
+ import * as NodePath from "node:path";
++import { assert, test as nodeTest } from "vite-plus/test";
++import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
++import { execFileSync } from "node:child_process";
++import { createHash } from "node:crypto";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import * as DateTime from "effect/DateTime";
++import * as Ref from "effect/Ref";
++import * as ProviderRegistry from "../ProviderRegistry.ts";
++import * as ProviderInstallationGate from "../ProviderInstallationGate.ts";
++import * as ProviderMaintenanceRunner from "../providerMaintenanceRunner.ts";
++import { probeCodexCliVersion } from "../CodexProvider.ts";
+ import { expect, it } from "@effect/vitest";
+ import { EnvironmentId, ProviderInstanceId, ProviderSessionId, ThreadId } from "@t3tools/contracts";
+ import * as HostProcess from "@t3tools/shared/HostProcess";
+@@ -891,3 +903,223 @@ it.layer(layerTest)("CodexDriver", (it) => {
+     }),
+   );
+ });
++
++// The public runner writes the same update state the settings page receives.
++for (const scenario of [
++  "selected copy updates",
++  "lower-priority copy updates",
++  "launcher changes before fresh resolution",
++  "channel unavailable",
++] as const) {
++  const wrongCopy = scenario === "lower-priority copy updates";
++  const changedTarget = scenario === "launcher changes before fresh resolution";
++  const noChannel = scenario === "channel unavailable";
++  nodeTest.skipIf(process.platform === "win32" || !process.env.T3_CATCH_MAINTAIN)(
++    `Catch pilot: ${scenario}`,
++    async () => {
++      const tool = process.env.T3_CATCH_MAINTAIN!;
++      const installer = scenario === "selected copy updates" && process.env.T3_PILOT_INSTALLER;
++      const expected = installer ? (process.env.T3_PILOT_CHANNEL_VERSION?.trim() ?? "") : "0.174.0";
++      if (installer)
++        assert.match(
++          expected,
++          /^\d+\.\d+\.\d+$/,
++          "Set T3_PILOT_CHANNEL_VERSION to the verified stable release before running the live installer.",
++        );
++      const home = await mkdtemp(join(tmpdir(), "t3 catch "));
++      const bin = join(home, ".local/bin");
++      const root = join(home, ".codex/packages/standalone");
++      const other = join(home, "other");
++      const network = installer
++        ? Object.fromEntries(
++            Object.entries(process.env).filter(([name]) =>
++              /^(https?_proxy|no_proxy|ssl_cert_file|curl_ca_bundle)$/i.test(name),
++            ),
++          )
++        : {};
++      const env = {
++        ...network,
++        CODEX_NON_INTERACTIVE: "1",
++        HOME: home,
++        CODEX_HOME: join(home, ".codex"),
++        XDG_STATE_HOME: join(home, "state"),
++        PATH: [bin, join(other, "bin"), "/usr/bin", "/bin"].join(":"),
++      };
++      try {
++        await mkdir(bin, { recursive: true });
++        await mkdir(join(other, "bin"), { recursive: true });
++        await writeFile(join(other, "version"), "0.173.0");
++        await writeFile(
++          join(other, "bin/codex"),
++          '#!/bin/sh\n[ "$1" = --version ] || exit 2\nprintf "codex-cli %s\\n" "$(cat "$HOME/other/version")"\n',
++          { mode: 0o755 },
++        );
++        const launcher = join(bin, "codex");
++        if (installer) {
++          const digest = createHash("sha256")
++            .update(await readFile(installer))
++            .digest("hex");
++          assert.strictEqual(
++            digest,
++            "58a00f6540fe1abc76766e329ae799172836af75c1766e30e9dcc6c22f20ba99",
++          );
++          execFileSync("/bin/sh", [installer, "--release", "0.173.0"], {
++            env: { ...env, CODEX_INSTALL_DIR: bin },
++            timeout: 180_000,
++          });
++        } else {
++          for (const version of ["0.173.0", "0.174.0"]) {
++            const dir = join(root, "releases", version, "bin");
++            await mkdir(dir, { recursive: true });
++            const update =
++              wrongCopy || noChannel
++                ? 'echo 0.174.0 > "$HOME/other/version"'
++                : 'cd "$CODEX_HOME/packages/standalone" && rm current && ln -s releases/0.174.0 current';
++            await writeFile(
++              join(dir, "codex"),
++              `#!/bin/sh\nset -eu\ncase "$1" in\n--version) echo "codex-cli ${version}";;\nupdate) ${update}\necho 0 >> "$HOME/update-exits";;\n*) exit 2;;\nesac\n`,
++              { mode: 0o755 },
++            );
++          }
++          await symlink("releases/0.173.0", join(root, "current"));
++          await symlink(join(root, "current/bin/codex"), launcher);
++        }
++        await Effect.runPromise(
++          Effect.scoped(
++            Effect.gen(function* () {
++              const instanceId = ProviderInstanceId.make("codex");
++              const instance = yield* CodexDriver.create({
++                instanceId,
++                displayName: "Codex",
++                enabled: false,
++                environment: [],
++                config: {
++                  ...CodexDriver.defaultConfig(),
++                  binaryPath: "codex",
++                  homePath: env.CODEX_HOME,
++                },
++              }).pipe(
++                Effect.provideService(HostProcess.Environment, env),
++                Effect.provideService(HostProcess.HomeDirectory, home),
++              );
++              const resolve = (options?: { fresh?: boolean }) =>
++                instance.snapshot.resolveMaintenance(options);
++              const snapshot = yield* instance.snapshot.getSnapshot;
++              const providersRef = yield* Ref.make([{ ...snapshot, installed: true }]);
++              const probe = (binaryPath: string) =>
++                probeCodexCliVersion({
++                  binaryPath,
++                  cwd: home,
++                  environment: env,
++                  homePath: env.CODEX_HOME,
++                }).pipe(Effect.provide(NodeServices.layer));
++              const refresh = Effect.gen(function* () {
++                const version = yield* probe("codex");
++                const checkedAt = DateTime.formatIso(yield* DateTime.now);
++                return yield* Ref.updateAndGet(providersRef, (providers) =>
++                  providers.map((p) => ({ ...p, version, checkedAt })),
++                );
++              });
++              let redirected = false;
++              const registry = Layer.mock(ProviderRegistry.ProviderRegistry)({
++                getProviders: Ref.get(providersRef),
++                getProviderMaintenanceCapabilitiesForInstance: (_id, _driver, options) =>
++                  Effect.gen(function* () {
++                    if (changedTarget && options?.fresh && !redirected) {
++                      redirected = true;
++                      yield* Effect.promise(async () => {
++                        await rm(join(root, "current"));
++                        await symlink("releases/0.174.0", join(root, "current"));
++                      });
++                    }
++                    return yield* resolve(options);
++                  }),
++                refreshInstance: () => refresh,
++                refreshAfterUpdate: () => refresh,
++                setProviderMaintenanceActionState: ({ state }) =>
++                  Ref.updateAndGet(providersRef, (providers) =>
++                    providers.map((p) => ({ ...p, ...(state ? { updateState: state } : {}) })),
++                  ),
++              });
++              const updater = yield* ProviderMaintenanceRunner.make().pipe(
++                Effect.provide(Layer.mergeAll(registry, ProviderInstallationGate.layer)),
++              );
++              assert.strictEqual((yield* resolve()).installPath, launcher);
++              assert.strictEqual((yield* resolve()).update?.executable, tool);
++              assert.strictEqual(yield* probe("codex"), "0.173.0");
++              assert.strictEqual(yield* probe(join(other, "bin/codex")), "0.173.0");
++              const result = yield* updater.updateProvider({
++                instanceId,
++                provider: snapshot.driver,
++              });
++              const state = result.providers[0]?.updateState;
++              if (changedTarget) {
++                assert.isTrue(redirected);
++                assert.strictEqual(state?.status, "failed", JSON.stringify(state));
++                assert.include(state!.message!, "Provider installation changed");
++                assert.strictEqual(yield* probe("codex"), "0.174.0");
++                assert.strictEqual(
++                  yield* probe(join(root, "releases/0.173.0/bin/codex")),
++                  "0.173.0",
++                );
++                return;
++              }
++              if (noChannel) {
++                assert.strictEqual(state?.status, "failed", JSON.stringify(state));
++                assert.include(state!.message!, "Could not verify the latest provider version");
++                assert.strictEqual(yield* probe("codex"), "0.173.0");
++                assert.strictEqual(yield* probe(join(other, "bin/codex")), "0.173.0");
++                return;
++              }
++              assert.strictEqual(
++                state?.status,
++                wrongCopy ? "failed" : "succeeded",
++                JSON.stringify(state),
++              );
++              assert.strictEqual(yield* probe("codex"), wrongCopy ? "0.173.0" : expected);
++              assert.strictEqual(result.providers[0]?.version, wrongCopy ? "0.173.0" : expected);
++              assert.strictEqual(
++                yield* probe(join(other, "bin/codex")),
++                wrongCopy ? "0.174.0" : "0.173.0",
++              );
++              if (wrongCopy) {
++                assert.include(state!.message!, launcher);
++                assert.include(state!.message!, "0.173.0");
++                assert.include(state!.message!, "0.174.0");
++                assert.include(state!.message!, "refresh");
++              }
++            }).pipe(
++              Effect.provide(
++                Layer.merge(
++                  layerTest,
++                  Layer.succeed(
++                    HttpClient.HttpClient,
++                    HttpClient.make((request) =>
++                      Effect.succeed(
++                        HttpClientResponse.fromWeb(
++                          request,
++                          noChannel
++                            ? new Response(null, { status: 503 })
++                            : Response.json({ tag_name: "rust-v" + expected }),
++                        ),
++                      ),
++                    ),
++                  ),
++                ),
++              ),
++            ),
++          ),
++        );
++        if (noChannel || changedTarget)
++          await expect(readFile(join(home, "update-exits"))).rejects.toMatchObject({
++            code: "ENOENT",
++          });
++        else if (!installer)
++          assert.strictEqual(await readFile(join(home, "update-exits"), "utf8"), "0\n");
++      } finally {
++        await rm(home, { recursive: true, force: true });
++      }
++    },
++    300_000,
++  );
++}
+diff --git a/apps/server/src/provider/Drivers/CodexDriver.ts b/apps/server/src/provider/Drivers/CodexDriver.ts
+index eec09a7f..ea2e7746 100644
+--- a/apps/server/src/provider/Drivers/CodexDriver.ts
++++ b/apps/server/src/provider/Drivers/CodexDriver.ts
+@@ -3,6 +3,7 @@ import { CodexSettings, ProviderDriverKind } from "@t3tools/contracts";
+ import * as Digest from "effect/crypto/Digest";
+ import * as SecureRandom from "effect/crypto/SecureRandom";
+ import type * as Signature from "effect/crypto/Signature";
++import * as Config from "effect/Config";
+ import * as Deferred from "effect/Deferred";
+ import * as Duration from "effect/Duration";
+ import * as Effect from "effect/Effect";
+@@ -55,6 +56,7 @@ import {
+ import {
+   enrichProviderSnapshotWithVersionAdvisory,
+   makeCachedProviderMaintenanceResolution,
++  makeCatchCodexResolver,
+   makePackageManagedProviderMaintenanceResolver,
+   resolveProviderMaintenanceCapabilitiesEffect,
+   type ProviderMaintenanceCapabilities,
+@@ -244,9 +246,17 @@ export const CodexDriver: ProviderDriver<
+       homePath: homeLayout.effectiveHomePath ?? "",
+       launchArgs: codexHomeLaunchArgs(pathService, homeLayout, config.launchArgs),
+     } satisfies CodexSettings;
++    const pilot = Option.getOrUndefined(
++      yield* Config.String("T3_CATCH_MAINTAIN").pipe(
++        Config.option,
++        Effect.orElseSucceed(() => Option.none<string>()),
++      ),
++    );
+     const resolveInstallation = yield* makeCachedProviderMaintenanceResolution(
+       resolveProviderMaintenanceCapabilitiesEffect(
+-        makeCodexMaintenanceResolver(homeLayout.sharedHomePath),
++        pilot && pathService.isAbsolute(pilot) && effectiveConfig.binaryPath === "codex"
++          ? makeCatchCodexResolver(pilot)
++          : makeCodexMaintenanceResolver(homeLayout.sharedHomePath),
+         {
+           binaryPath: effectiveConfig.binaryPath,
+           env: processEnv,
+diff --git a/apps/server/src/provider/providerMaintenanceRunner.ts b/apps/server/src/provider/providerMaintenanceRunner.ts
+index 043e5219..a31fd54c 100644
+--- a/apps/server/src/provider/providerMaintenanceRunner.ts
++++ b/apps/server/src/provider/providerMaintenanceRunner.ts
+@@ -15,6 +15,7 @@ import * as Duration from "effect/Duration";
+ import * as Effect from "effect/Effect";
+ import * as Fiber from "effect/Fiber";
+ import * as Layer from "effect/Layer";
++import * as Option from "effect/Option";
+ import * as Ref from "effect/Ref";
+ import * as Schedule from "effect/Schedule";
+ import * as Schema from "effect/Schema";
+@@ -234,6 +235,15 @@ function installationTargetKey(
+     return null;
+   }
+   const update = capabilities.update;
++  if (capabilities.catchMaintenance && update)
++    return [
++      "installation",
++      provider,
++      lockKey,
++      update.executable,
++      ...update.args,
++      capabilities.installPath,
++    ].join("\0");
+   return update !== null
+     ? ["installation", provider, lockKey, update.executable, ...update.args].join("\0")
+     : ["installation", provider, lockKey].join("\0");
+@@ -285,6 +295,33 @@ function failureReason(result: ProviderMaintenanceCommandResult): string | null
+   );
+ }
+
++const catchUpdateResult = Schema.decodeUnknownOption(
++  Schema.fromJsonString(
++    Schema.Struct({
++      after: Schema.Struct({
++        installation: Schema.Struct({ executable: Schema.String, version: Schema.String }),
++        meets_minimum: Schema.NullOr(Schema.Boolean),
++        minimum: Schema.NullOr(Schema.String),
++        channel_version: Schema.NullOr(Schema.String),
++        channel_status: Schema.String,
++      }),
++    }),
++  ),
++);
++
++function catchVerificationFailure(result: ProviderMaintenanceCommandResult): string | null {
++  const after = Option.getOrNull(catchUpdateResult(result.stdout))?.after;
++  if (!after) return null;
++  const needed =
++    after.meets_minimum === false
++      ? after.minimum
++      : after.channel_status === "behind"
++        ? after.channel_version
++        : null;
++  if (!needed) return null;
++  return `Verification found ${after.installation.executable} at ${after.installation.version}; expected ${needed}. Update that launcher or change the provider PATH, then refresh.`;
++}
++
+ function failureMessage(result: ProviderMaintenanceCommandResult): string {
+   const summary =
+     result.exitCode !== null && result.exitCode !== 0
+@@ -524,7 +561,11 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
+               provider,
+               { fresh: true },
+             );
+-            if (updateLockKey(fresh) !== lockKey) {
++            const freshTargetKey = installationTargetKey(provider, fresh);
++            if (
++              updateLockKey(fresh) !== lockKey ||
++              (capabilities.catchMaintenance && freshTargetKey !== targetKey)
++            ) {
+               return yield* finish(
+                 makeUpdateState({
+                   status: "failed",
+@@ -537,7 +578,6 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
+
+             // A fresh resolution can name another executable under the same lock, so the
+             // progress follows the installation the command will actually update.
+-            const freshTargetKey = installationTargetKey(provider, fresh);
+             if (freshTargetKey !== null && freshTargetKey !== targetKey) {
+               const previous = yield* Ref.get(stateRecipientsRef);
+               const next = yield* siblingsOnInstallation(freshTargetKey);
+@@ -665,12 +705,14 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
+                             "Provider installation changed. Refresh and try again.";
+                           return MANAGED_UPDATE_SUCCEEDED;
+                         }
++                        let channelVersion = candidateVersion;
+                         if (
+                           targetVersion === undefined &&
+                           fresh.requireVerifiedLatestVersion === true
+                         ) {
+                           yield* setRunningMessage("Checking for the latest version");
+                           const rechecked = yield* resolveCandidate;
++                          channelVersion = rechecked.candidateVersion;
+                           if (rechecked.unverifiedLatest) {
+                             postDrainFailure =
+                               "Could not verify the latest provider version. Check the network connection and try again.";
+@@ -686,7 +728,14 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
+                           }
+                         }
+                         yield* setRunningMessage(`Running ${describeCommand(command)}`);
+-                        return yield* runMaintenanceCommand(command, setRunningMessage);
++                        const action =
++                          fresh.catchMaintenance && channelVersion
++                            ? {
++                                ...command,
++                                args: [...command.args, "--channel-version", channelVersion],
++                              }
++                            : command;
++                        return yield* runMaintenanceCommand(action, setRunningMessage);
+                       }),
+                     ),
+                   ),
+@@ -714,12 +763,17 @@ export const make = Effect.fn("ProviderMaintenanceRunner.make")(function* () {
+                 exitCode: result.exitCode,
+                 output: commandOutput(result),
+               });
++              const verificationFailure = fresh.catchMaintenance
++                ? catchVerificationFailure(result)
++                : null;
++              if (verificationFailure)
++                yield* providerRegistry.refreshAfterUpdate(provider, instanceId);
+               return yield* finish(
+                 makeUpdateState({
+                   status: "failed",
+                   startedAt,
+                   finishedAt,
+-                  message: failureMessage(result),
++                  message: verificationFailure ?? failureMessage(result),
+                   output: commandOutput(result),
+                 }),
+               );
+diff --git a/packages/provider-core/src/server/maintenance.ts b/packages/provider-core/src/server/maintenance.ts
+index 25183bcf..8621d201 100644
+--- a/packages/provider-core/src/server/maintenance.ts
++++ b/packages/provider-core/src/server/maintenance.ts
+@@ -3,6 +3,7 @@ import type * as Effect from "effect/Effect";
+
+ export interface ProviderMaintenanceCapabilities {
+   readonly provider: ProviderDriverKind;
++  readonly catchMaintenance?: true;
+   readonly packageName: string | null;
+   readonly update: ProviderMaintenanceCommandAction | null;
+   /** undefined defers to npm; null means the installer could not determine the latest version. */
+diff --git a/packages/provider-core/src/server/maintenanceResolver.ts b/packages/provider-core/src/server/maintenanceResolver.ts
+index 35c20950..a90d889e 100644
+--- a/packages/provider-core/src/server/maintenanceResolver.ts
++++ b/packages/provider-core/src/server/maintenanceResolver.ts
+@@ -1390,6 +1390,56 @@ const withConfiguredNpmVersionLookup = Effect.fn("withConfiguredNpmVersionLookup
+   };
+ });
+
++// Private standalone pilot. Only offer a write when both resolvers select the same launcher.
++export function makeCatchCodexResolver(tool: string): ProviderMaintenanceCapabilitiesResolver {
++  const decode = Schema.decodeUnknownOption(
++    Schema.fromJsonString(
++      Schema.Struct({
++        executable: Schema.NullOr(Schema.String),
++        target_key: Schema.NullOr(Schema.String),
++        plan: Schema.Struct({
++          automatic: Schema.Boolean,
++          commands: Schema.Array(Schema.Struct({ method: Schema.String })),
++        }),
++      }),
++    ),
++  );
++  return {
++    resolve: Effect.fn(function* (context) {
++      const provider = ProviderDriverKind.make("codex");
++      const manual = makeManualOnlyProviderMaintenanceCapabilities({
++        provider,
++        packageName: null,
++        ...(context ? { installPath: context.resolvedCommandPath } : {}),
++      });
++      if (!context || context.binaryPath !== "codex") return manual;
++      const output = yield* runProbe(tool, ["plan", "codex"], context.env);
++      const report = output && Option.getOrNull(decode(output));
++      if (
++        !report ||
++        report.executable !== context.resolvedCommandPath ||
++        !report.plan.automatic ||
++        !report.target_key ||
++        report.plan.commands[0]?.method !== "native"
++      )
++        return manual;
++      return {
++        ...makeProviderMaintenanceCapabilities({
++          provider,
++          packageName: null,
++          updateExecutable: tool,
++          updateArgs: ["update", "codex", "--expect-target", report.target_key],
++          updateLockKey: "codex-native",
++          env: context.env,
++        }),
++        catchMaintenance: true as const,
++        requireVerifiedLatestVersion: true,
++        installPath: context.resolvedCommandPath,
++      };
++    }),
++  };
++}
++
+ export const resolveProviderMaintenanceCapabilitiesEffect = Effect.fn(
+   "resolveProviderMaintenanceCapabilitiesEffect",
+ )(

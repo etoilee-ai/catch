@@ -1,0 +1,81 @@
+.library-code {
+  margin-block: var(--space-3);
+  min-width: 0;
+  background: var(--color-card);
+  border: 1px solid var(--color-board-line);
+  border-radius: var(--radius-row);
+}
+.library-code > div[data-code-tools] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-board-line);
+}
+.library-code > div[data-code-tools] > span {
+  flex: 1;
+  padding-inline-start: var(--space-1);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--weight-medium);
+}
+.library-code button[aria-pressed="true"] {
+  background: var(--color-selected);
+  color: var(--color-focus);
+}
+.library-code[data-wrap] pre:only-of-type,
+.library-code[data-wrap] > [data-code-preview] {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-said);
+}
+.library-code[data-wrap="true"] > [data-code-preview],
+.library-code[data-wrap="true"] pre,
+.library-code[data-wrap="true"] pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.library-code > [data-code-preview] {
+  display: block;
+  white-space: pre;
+  overflow-x: auto;
+}
+.library-code:has(> details[open]) > [data-code-preview],
+.library-code details[open] > summary > span:first-of-type,
+.library-code details:not([open]) > summary > span:last-of-type {
+  display: none;
+}
+.library-code summary::-webkit-details-marker {
+  display: none;
+}
+.library-code details[open] > summary > svg {
+  transform: rotate(180deg);
+}
+.library-code summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  cursor: pointer;
+  color: var(--color-focus);
+  background: var(--color-selected);
+  border-radius: 0 0 var(--radius-row) var(--radius-row);
+  font-size: var(--text-sm);
+  list-style: none;
+  user-select: none;
+}
+.library-code summary:hover {
+  text-decoration: underline;
+}
+.library-code summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}

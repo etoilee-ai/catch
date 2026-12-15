@@ -1,0 +1,49 @@
+# Rust
+/target/
+**/target/
+
+# Node / frontend
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local env and data
+.env
+.env.*
+*.log
+*.sqlite*
+
+# Desktop UI builds and browser test output
+dist-mock/
+dist-engine/
+test-results/
+playwright-report/
+# Screens of the mock build (`pnpm --filter @catch/desktop-ui screens`), compared locally.
+/apps/desktop/ui/screens/
+
+/apps/desktop/src-tauri/resources/agents/*
+!/apps/desktop/src-tauri/resources/agents/.gitkeep
+/apps/desktop/src-tauri/resources/bin/*
+!/apps/desktop/src-tauri/resources/bin/.gitkeep
+
+# Website build cache and local deployment link
+/apps/website/.astro/
+/apps/website/.vercel/
+
+/apps/desktop/src-tauri/resources/background/*
+!/apps/desktop/src-tauri/resources/background/.gitkeep
+
+# Publish only the synthetic pilot, method and aggregate reports. Historical runs stay local.
+/fixtures/retrieval-eval/*
+!/fixtures/retrieval-eval/README.md
+!/fixtures/retrieval-eval/summary.md
+!/fixtures/retrieval-eval/desktop-scale.md
+!/fixtures/retrieval-eval/pilot.json
+!/fixtures/retrieval-eval/pilot-results.json
+!/fixtures/retrieval-eval/pilot-candidates.md
+!/fixtures/retrieval-eval/pilot-markdown.md

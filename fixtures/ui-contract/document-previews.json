@@ -1,0 +1,52 @@
+[
+  {
+    "name": "sample.docx",
+    "preview": {
+      "kind": "document",
+      "text": "# 中文资料预览：方案与验收\n\n第一段：只读预览，不执行链接和脚本。\n\n| 项目 | 结果 |\n| --- | --- |\n| 中文 | 通过 |\n",
+      "truncated": false
+    }
+  },
+  {
+    "name": "sample.xlsx",
+    "preview": {
+      "kind": "document",
+      "text": "## 销售汇总\n\n|  |  |  |\n| --- | --- | --- |\n| 合并标题 |  | 备注 |\n| 项目 | 数量 | 公式无缓存 |\n| 中文商品 | 12 |  |\n| \\<script>alert(1)\\</script> | 3 |  |\n\n## 第二张表\n\n|  |  |\n| --- | --- |\n| 第二工作表 | 独立内容 |\n",
+      "truncated": false
+    }
+  },
+  {
+    "name": "sample.pptx",
+    "preview": {
+      "kind": "document",
+      "text": "## 中文资料预览：方案与验收\n\n- 第一张幻灯片\n\n## 第二页\n\n- 第二张幻灯片中文正文\n",
+      "truncated": false
+    }
+  },
+  {
+    "name": "sample.pdf",
+    "preview": {
+      "kind": "document",
+      "text": "中文资料预览：方案与验收\n\n## 第 1 页：中文文本内容\n\n中文资料预览：方案与验收\n\n## 第 2 页：中文文本内容\n",
+      "truncated": false
+    }
+  },
+  {
+    "name": "encrypted.pdf",
+    "preview": {
+      "kind": "document_unavailable",
+      "modified_at": 1700000000000,
+      "reason": "encrypted",
+      "size_bytes": 14425
+    }
+  },
+  {
+    "name": "scanned.pdf",
+    "preview": {
+      "kind": "document_unavailable",
+      "modified_at": 1700000000000,
+      "reason": "needs_ocr",
+      "size_bytes": 2848
+    }
+  }
+]

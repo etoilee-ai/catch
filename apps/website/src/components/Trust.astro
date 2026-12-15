@@ -1,0 +1,8 @@
+---
+import { messages } from "../i18n/messages";
+import type { Locale } from "../i18n/locale";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<section class="trust-section section-wrap reveal" id="privacy"><div class="trust-heading"><span class="feature-label">{t.trustLabel}</span><h2>{t.trustFirst}<br>{t.trustSecond}</h2></div><div class="trust-points"><article><span class="trust-icon">⌂</span><h3>{t.localTitle}</h3><p>{t.localBody}</p></article><article><span class="trust-icon">◈</span><h3>{t.readonlyTitle}</h3><p>{t.readonlyBody}</p></article><article><span class="trust-icon">⌘</span><h3>{t.familiarTitle}</h3><p>{t.familiarBody}</p></article></div><p class="diagnostic-note">{t.diagnosticNote}</p></section>

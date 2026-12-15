@@ -1,0 +1,206 @@
+.artifact-change-list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4-5);
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+  scrollbar-width: thin;
+}
+.artifact-change {
+  overflow-wrap: anywhere;
+}
+.artifact-change-title {
+  display: block;
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-2);
+}
+.artifact-change + .artifact-change :is(.artifact-change-title, .artifact-change-request) {
+  margin-top: var(--space-3);
+}
+.artifact-change-request {
+  border-inline-start: 2px solid var(--color-selected-border);
+  padding-inline-start: var(--space-2-5);
+  font-size: var(--text-control);
+  white-space: pre-wrap;
+  line-height: var(--line-height-said);
+}
+.artifact-change-request span,
+.artifact-change-day,
+.artifact-kind,
+.artifact-change-note {
+  font-size: var(--text-meta);
+  color: var(--color-text-muted);
+}
+.artifact-change-request span {
+  display: block;
+  margin-bottom: var(--space-0-75);
+}
+.artifact-change-day {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  font-weight: var(--weight-medium);
+  margin-bottom: var(--space-1);
+}
+.artifact-change + .artifact-change .artifact-change-day,
+.artifact-change-request + .artifact-change-day {
+  margin-top: var(--space-5);
+}
+.artifact-change-day::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-divider);
+}
+.artifact-change-bar,
+.artifact-change-counts,
+.artifact-history-source,
+.artifact-diff-source,
+.artifact-change-error {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+.artifact-change-bar {
+  margin-inline: calc(-1 * var(--space-1-5));
+  border-radius: var(--radius-row);
+  align-items: stretch;
+  gap: 0;
+}
+.artifact-change-bar:has(button:hover),
+.artifact-change-bar:focus-within {
+  background: var(--color-content-subtle);
+}
+.artifact-change-toggle,
+.artifact-history-source,
+.artifact-diff-source {
+  border: 0;
+  border-radius: var(--radius-row);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  text-align: start;
+}
+.artifact-change button {
+  cursor: pointer;
+}
+.artifact-change-toggle {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: var(--space-3-5) max-content minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: var(--space-3-5) var(--space-1);
+  overflow-wrap: anywhere;
+}
+.artifact-chevron {
+  display: flex;
+  align-self: start;
+  align-items: center;
+  height: var(--space-5);
+  color: var(--color-text-muted);
+}
+.artifact-clock,
+.artifact-change-counts {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.artifact-kind {
+  margin-inline-end: var(--space-1-5);
+}
+.artifact-change-visited {
+  margin-inline-start: var(--space-2);
+  font-size: var(--text-meta);
+  color: var(--color-link);
+}
+.artifact-change-counts {
+  font-weight: var(--weight-medium);
+}
+.artifact-change [data-sign="+"] {
+  color: var(--color-diff-added);
+}
+.artifact-change [data-sign="-"] {
+  color: var(--color-danger);
+}
+.artifact-history-source {
+  color: var(--color-text-muted);
+  justify-content: center;
+  width: var(--control-height);
+  flex: none;
+}
+.artifact-change-bar:hover .artifact-history-source,
+.artifact-history-source:focus-visible {
+  color: var(--color-link);
+}
+.artifact-history-source:hover {
+  background: var(--color-hover);
+}
+.artifact-diff-source {
+  font-size: var(--text-sm);
+  color: var(--color-link);
+  margin: var(--space-2) 0 var(--space-2) auto;
+}
+.artifact-diff-source:hover {
+  text-decoration: underline;
+}
+.artifact-change button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.artifact-diff {
+  margin-inline-start: var(--space-5);
+}
+@container (max-width: 433px) {
+  .artifact-change-toggle {
+    grid-template-columns: var(--space-3-5) minmax(0, 1fr) auto;
+    row-gap: var(--space-1);
+  }
+  .artifact-summary {
+    grid-column: 2/-1;
+    grid-row: 2;
+  }
+  .artifact-change-counts {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .artifact-history-source {
+    align-self: start;
+    height: var(--space-10);
+    margin-top: var(--space-1);
+  }
+  .artifact-diff {
+    margin-inline-start: 0;
+  }
+}
+.artifact-diff-hunk {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-row);
+  overflow: hidden;
+  font: var(--text-sm) / var(--line-height) var(--font-mono);
+}
+
+.artifact-diff-hunk > div {
+  display: grid;
+  grid-template-columns: var(--space-4) minmax(0, 1fr);
+  padding: var(--space-0-5) var(--space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.artifact-diff-hunk bdi {
+  color: var(--color-text);
+}
+
+.artifact-diff-hunk [data-sign="+"] {
+  background: var(--color-diff-added-line);
+}
+
+.artifact-diff-hunk [data-sign="-"] {
+  background: var(--color-diff-removed-line);
+}

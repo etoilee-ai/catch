@@ -1,0 +1,91 @@
+.chat-queue {
+  display: grid;
+  flex-shrink: 0;
+  gap: var(--space-2);
+  max-height: min(var(--chat-output-height), 25vh);
+  margin: 0;
+  padding: 0 var(--space-4-5) var(--space-2);
+  overflow: auto;
+  list-style: none;
+}
+
+.chat-queued,
+.turn-changes {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+  color: var(--color-text-control);
+  font-size: var(--text-control);
+}
+
+.chat-queued > small {
+  color: var(--color-focus);
+  font-size: var(--text-meta);
+}
+
+.chat-queue-line,
+.chat-queue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chat-queue-line > p {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-queued form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.chat-queued textarea {
+  min-height: var(--space-12);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.chat-queued .chat-queue-actions {
+  justify-content: flex-end;
+}
+
+.turn-changes {
+  margin: var(--space-2) 0;
+}
+
+.turn-changes summary {
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.turn-file {
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--color-card-divider);
+}
+
+.turn-file > summary {
+  padding: var(--space-1-5) 0;
+  overflow-wrap: anywhere;
+}
+
+.turn-file-count {
+  float: inline-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.turn-file [data-edit="added"] {
+  color: var(--color-diff-added);
+}
+
+.turn-file [data-edit="removed"] {
+  color: var(--color-danger);
+}

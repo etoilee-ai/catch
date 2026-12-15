@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "params": {
+      "clientCapabilities": {
+        "elicitation": {
+          "form": {}
+        }
+      },
+      "clientInfo": {
+        "name": "catch-content-consistency-native-capture",
+        "version": "1"
+      },
+      "protocolVersion": 1
+    }
+  },
+  {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "method": "session/load",
+    "params": {
+      "cwd": "/example/content",
+      "mcpServers": [],
+      "sessionId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "method": "session/prompt",
+    "params": {
+      "prompt": [
+        {
+          "text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+          "type": "text"
+        }
+      ],
+      "sessionId": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  {
+    "id": 0,
+    "jsonrpc": "2.0",
+    "result": {
+      "outcome": {
+        "optionId": "allow-once",
+        "outcome": "selected"
+      }
+    }
+  }
+]

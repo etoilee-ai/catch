@@ -1,0 +1,103 @@
+.split-button {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.split-button-pill {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--split-height);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+  color: var(--color-on-accent);
+}
+
+.split-button-main,
+.split-button-more {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.split-button-main {
+  padding: 0 var(--space-2-25) 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.split-button-main:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.split-button[data-subdued] .split-button-pill {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.split-button[data-subdued] .split-button-more {
+  border-left-color: var(--color-border);
+}
+
+.split-button-main:hover:not(:disabled),
+.split-button-more:hover {
+  background: var(--color-action-hover);
+}
+
+.split-button-more {
+  display: grid;
+  place-items: center;
+  width: var(--split-more-width);
+  padding: 0;
+  border-left: 1px solid var(--color-on-accent-divider);
+}
+
+.split-button-main:focus-visible,
+.split-button-more:focus-visible,
+.split-button-option:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.split-button-menu {
+  position: absolute;
+  top: calc(var(--split-height) + var(--space-1));
+  right: 0;
+  z-index: 10;
+  min-width: var(--menu-width);
+  padding: var(--space-1-5);
+  border: 1px solid var(--color-menu-border);
+  border-radius: var(--radius-menu);
+  background: var(--color-menu);
+  box-shadow: var(--shadow-menu);
+}
+
+.split-button-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-row);
+  background: transparent;
+  color: var(--color-text-control);
+  font: inherit;
+  font-size: var(--text-control);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.split-button-option:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.split-button-option:disabled {
+  cursor: default;
+  color: var(--color-text-disabled);
+}

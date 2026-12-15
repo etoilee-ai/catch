@@ -1,0 +1,145 @@
+{
+  "raw": {
+    "frames": [
+      {
+        "cursor": 1,
+        "reset": true,
+        "snapshot": {
+          "runtime_id": "runtime-1",
+          "agent": "claude-code",
+          "session_id": "session",
+          "cwd": "/worktree/exact",
+          "phase": "connecting",
+          "turn": 0,
+          "can_steer": false,
+          "streaming_entry_id": null,
+          "entries": [
+            {
+              "id": "tool-budget",
+              "kind": "tool",
+              "title": "",
+              "text": "A",
+              "status": "failed",
+              "detail_bytes": 1,
+              "preview_truncated": false,
+              "detail_revision": "1",
+              "detail_format": "text",
+              "has_file_diff": false,
+              "tool": {
+                "kind": "other"
+              },
+              "unavailable_bytes": 0,
+              "paths": [],
+              "at": null
+            }
+          ],
+          "requests": [],
+          "error": null,
+          "auth_required": false,
+          "stop_reason": null
+        },
+        "changes": []
+      },
+      {
+        "cursor": 1,
+        "reset": false,
+        "snapshot": {
+          "runtime_id": "runtime-1",
+          "agent": "claude-code",
+          "session_id": "session",
+          "cwd": "/worktree/exact",
+          "phase": "failed",
+          "turn": 0,
+          "can_steer": false,
+          "streaming_entry_id": null,
+          "entries": [],
+          "requests": [],
+          "error": {
+            "kind": "chat_issue",
+            "reason": {
+              "code": "memory_limit"
+            }
+          },
+          "auth_required": false,
+          "stop_reason": null
+        },
+        "changes": []
+      }
+    ],
+    "detail": "A",
+    "retained_revision": "1"
+  },
+  "terminal": {
+    "frames": [
+      {
+        "cursor": 1,
+        "reset": true,
+        "snapshot": {
+          "runtime_id": "runtime-1",
+          "agent": "claude-code",
+          "session_id": "session",
+          "cwd": "/worktree/exact",
+          "phase": "connecting",
+          "turn": 0,
+          "can_steer": false,
+          "streaming_entry_id": null,
+          "entries": [
+            {
+              "id": "tool-budget",
+              "kind": "tool",
+              "title": "",
+              "text": "stdout",
+              "status": "failed",
+              "detail_bytes": 6,
+              "preview_truncated": false,
+              "detail_revision": "1",
+              "detail_format": "text",
+              "terminal": {
+                "output_utf16": 6
+              },
+              "has_file_diff": false,
+              "tool": {
+                "kind": "other"
+              },
+              "unavailable_bytes": 0,
+              "paths": [],
+              "at": null
+            }
+          ],
+          "requests": [],
+          "error": null,
+          "auth_required": false,
+          "stop_reason": null
+        },
+        "changes": []
+      },
+      {
+        "cursor": 1,
+        "reset": false,
+        "snapshot": {
+          "runtime_id": "runtime-1",
+          "agent": "claude-code",
+          "session_id": "session",
+          "cwd": "/worktree/exact",
+          "phase": "failed",
+          "turn": 0,
+          "can_steer": false,
+          "streaming_entry_id": null,
+          "entries": [],
+          "requests": [],
+          "error": {
+            "kind": "chat_issue",
+            "reason": {
+              "code": "memory_limit"
+            }
+          },
+          "auth_required": false,
+          "stop_reason": null
+        },
+        "changes": []
+      }
+    ],
+    "detail": "stdout",
+    "retained_revision": "1"
+  }
+}

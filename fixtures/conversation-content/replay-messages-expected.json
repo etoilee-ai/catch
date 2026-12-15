@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "entry": {
+        "at": null,
+        "kind": "user",
+        "title": "",
+        "text": "Check `file.ts:3`.",
+        "status": "",
+        "detail_bytes": 0,
+        "unavailable_bytes": 0,
+        "paths": []
+      },
+      "detail": null,
+      "copy_text": "Check `file.ts:3`."
+    },
+    {
+      "entry": {
+        "at": null,
+        "message_id": "message-one",
+        "kind": "assistant",
+        "title": "",
+        "text": "First **progress**.",
+        "status": "",
+        "detail_bytes": 0,
+        "unavailable_bytes": 0,
+        "paths": []
+      },
+      "detail": null,
+      "copy_text": "First **progress**."
+    },
+    {
+      "entry": {
+        "at": null,
+        "kind": "tool",
+        "title": "Run check",
+        "text": "done",
+        "status": "completed",
+        "detail_bytes": 4,
+        "preview_truncated": false,
+        "detail_revision": "1",
+        "detail_format": "text",
+        "has_file_diff": false,
+        "tool": {
+          "kind": "execute"
+        },
+        "unavailable_bytes": 0,
+        "paths": []
+      },
+      "detail": {
+        "raw": "done",
+        "view": {
+          "kind": "text",
+          "text": {
+            "kind": "raw"
+          },
+          "terminal": null
+        },
+        "copy": {
+          "kind": "raw"
+        }
+      },
+      "copy_text": "done"
+    },
+    {
+      "entry": {
+        "at": null,
+        "message_id": "message-two",
+        "kind": "assistant",
+        "title": "",
+        "text": "Final `file.ts:3`.\n",
+        "status": "",
+        "detail_bytes": 0,
+        "reply_stage": "final",
+        "unavailable_bytes": 0,
+        "paths": []
+      },
+      "detail": null,
+      "copy_text": "Final `file.ts:3`.\n"
+    }
+  ]
+}

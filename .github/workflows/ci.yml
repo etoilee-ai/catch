@@ -1,0 +1,456 @@
+name: CI
+
+# Every pull request runs this workflow; `CI ok` is the only required check. Jobs decide inside the
+# workflow whether they apply, so a skipped job never leaves a required check waiting.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  # A new branch or replacement root has no comparable predecessor. For a forced
+  # update the baseline step verifies the root before allowing a full run without a base.
+  BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event_name == 'merge_group' && github.event.merge_group.base_sha || !github.event.created && !github.event.forced && github.event.before || '' }}
+  # What Tauri needs to compile on Linux.
+  TAURI_LINUX_DEPS: libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    outputs:
+      validated-base: ${{ steps.baseline.outputs.base }}
+      website: ${{ steps.paths.outputs.website }}
+      profile: ${{ steps.paths.outputs.profile }}
+      ui: ${{ steps.paths.outputs.ui }}
+      formats: ${{ steps.paths.outputs.formats }}
+      macos: ${{ steps.paths.outputs.macos }}
+      full-webkit: ${{ steps.paths.outputs.full-webkit }}
+      macos-package-smoke: ${{ steps.paths.outputs.macos-package-smoke }}
+      verified-pr-run: ${{ steps.verify-pr.outputs.macos }}
+      verified-formats-run: ${{ steps.verify-pr.outputs.formats }}
+      verified-ui-run: ${{ steps.verify-pr.outputs.ui }}
+      verified-webkit-run: ${{ steps.verify-pr.outputs.webkit }}
+      e2e-matrix: ${{ steps.e2e.outputs.matrix }}
+      webkit: ${{ steps.e2e.outputs.webkit }}
+      chromium-full: ${{ steps.e2e.outputs.chromium-full }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: baseline
+        name: Include pending main changes in path selection and check reuse
+        if: github.event_name == 'push' && !github.event.created
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATCH_CI_CHECKPOINT: ${{ vars.CATCH_CI_CHECKPOINT }}
+        run: |
+          base=$(timeout 30s bash .github/scripts/main-ci-base.sh) || {
+            if [[ $? == 2 ]]; then exit 1; fi
+            sleep 2
+            base=$(timeout 30s bash .github/scripts/main-ci-base.sh) || {
+              echo "::error::Cannot verify main history. See docs/testing.md#missing-main-history."
+              exit 1
+            }
+          }
+          echo "BASE_REF=$base" >> "$GITHUB_ENV"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - id: paths
+        name: Classify changed paths
+        run: bash .github/scripts/classify-ci-paths.sh
+      - id: verify-pr
+        name: Look for completed PR checks for this merge
+        if: github.event_name == 'push' && steps.paths.outputs.profile == 'full'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MACOS_PACKAGE_SMOKE: ${{ steps.paths.outputs.macos-package-smoke }}
+        run: |
+          if verified=$(timeout 25s bash .github/scripts/find-verified-pr-run.sh); then
+            echo "$verified" >> "$GITHUB_OUTPUT"
+            while IFS='=' read -r check run_id; do
+              case "$check" in
+                ui) check="UI checks and all three Chromium shards" ;;
+                webkit) check="both WebKit shards" ;;
+                macos) check="the selected macOS checks" ;;
+                formats) check="reviewed agent formats" ;;
+              esac
+              printf 'Reused %s from the [verified PR run](%s/%s/actions/runs/%s).\n' \
+                "$check" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$run_id" >> "$GITHUB_STEP_SUMMARY"
+            done <<< "$verified"
+          fi
+      # The UI checks and Chromium share a marker. WebKit and native macOS tests are
+      # selected independently, so a verified UI change can still need both on main.
+      - id: e2e
+        name: Choose the browser flows (${{ steps.paths.outputs.profile }})
+        env:
+          PROFILE: ${{ steps.paths.outputs.profile }}
+          FULL_WEBKIT: ${{ steps.paths.outputs.full-webkit }}
+          UI_VERIFIED: ${{ steps.verify-pr.outputs.ui }}
+          WEBKIT_VERIFIED: ${{ steps.verify-pr.outputs.webkit }}
+        run: |
+          browsers='[]'
+          chromium_full=false
+          if [[ $GITHUB_EVENT_NAME == pull_request && $FULL_WEBKIT == false && $PROFILE =~ ^(linux|ui)$ ]]; then
+            browsers='[{"browser":"chromium","os":"ubuntu-24.04","shards":1}]'
+          elif [[ -z $UI_VERIFIED && $PROFILE =~ ^(linux|ui|full)$ ]]; then
+            chromium_full=true
+            browsers='[{"browser":"chromium","os":"ubuntu-24.04","shards":3}]'
+          fi
+          echo "chromium-full=$chromium_full" >> "$GITHUB_OUTPUT"
+          webkit=false
+          if [[ $FULL_WEBKIT == true && -z $WEBKIT_VERIFIED ]]; then
+            webkit=true
+            browsers=$(jq -c '. + [{"browser":"webkit","os":"macos-latest","shards":2}]' <<< "$browsers")
+          fi
+          matrix=$(jq -c '[.[] | .shards as $n | range(1; $n + 1) as $i
+            | del(.shards) + {"shard":"\($i)/\($n)"}]' <<< "$browsers")
+          printf 'matrix=%s\nwebkit=%s\n' "$matrix" "$webkit" >> "$GITHUB_OUTPUT"
+
+  repository:
+    name: lightweight repository checks (Linux)
+    needs: changes
+    if: contains(fromJSON('["docs","ui","website","tools"]'), needs.changes.outputs.profile)
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: linux-check
+          save-if: "false"
+      - run: cargo xtask check --only guidance
+        if: needs.changes.outputs.profile == 'docs'
+      - run: cargo xtask check --base "$BASE_REF" --only guidance --only lines --only agent-ids --only npm-pins
+        if: needs.changes.outputs.profile != 'docs'
+
+  website:
+    needs: changes
+    if: needs.changes.outputs.website == 'true'
+    uses: ./.github/workflows/website.yml
+    with:
+      browsers: ${{ github.event_name != 'pull_request' || needs.changes.outputs.profile == 'full' }}
+
+  check:
+    name: cargo xtask check (Linux)
+    needs: changes
+    if: needs.changes.outputs.profile == 'linux' || needs.changes.outputs.profile == 'full'
+    runs-on: ubuntu-24.04
+    env:
+      # Keep Linux check artifacts small for cache restores.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Tauri system libraries
+        run: |
+          read -ra deps <<< "$TAURI_LINUX_DEPS"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends "${deps[@]}"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: linux-check
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-deny,cargo-nextest,cargo-shear@1.11.0
+      - name: Check the workspace and pending main changes
+        env:
+          VALIDATED_BASE: ${{ needs.changes.outputs.validated-base }}
+        run: bash .github/scripts/check-workspace.sh
+
+  core-tests:
+    name: core tests (macos-latest)
+    needs: changes
+    if: needs.changes.outputs.macos == 'true' && needs.changes.outputs.verified-pr-run == ''
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-nextest
+      # The desktop shell has its own job; core changes are tested without building it.
+      - run: cargo nextest run --workspace --exclude catch-desktop --locked
+
+  desktop:
+    needs: changes
+    if: needs.changes.outputs.macos == 'true' && needs.changes.outputs.verified-pr-run == ''
+    uses: ./.github/workflows/macos-package-smoke.yml
+    with:
+      package-smoke: ${{ needs.changes.outputs.macos-package-smoke == 'true' }}
+
+  windows-agents:
+    name: Packaged ACP startup (Windows)
+    needs: changes
+    if: needs.changes.outputs.macos-package-smoke == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node scripts/bundle-agents.ts
+      - name: Initialize both pinned adapters without a login or model work
+        env:
+          CATCH_SMOKE_AGENTS: apps/desktop/src-tauri/resources/agents
+        run: node --test scripts/release-smoke/agents.test.ts scripts/release-smoke/agent-package.test.ts
+
+  ui:
+    name: UI checks (${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [static, tests]
+    needs: changes
+    if: needs.changes.outputs.ui == 'true' && needs.changes.outputs.verified-ui-run == ''
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+      - run: node --test scripts/build-channel.test.mjs scripts/dev-launch.test.mjs scripts/download.test.ts scripts/windows-rust-cache.test.ts scripts/release-smoke/*.test.ts scripts/release-promotion/*.test.ts scripts/retrieval-eval/*.test.ts
+        if: matrix.part == 'static'
+      - run: pnpm --filter @catch/desktop-ui typecheck
+        if: matrix.part == 'static'
+      - run: pnpm --filter @catch/desktop-ui deps
+        if: matrix.part == 'static'
+      - run: pnpm --filter @catch/desktop-ui build
+        if: matrix.part == 'static'
+      - run: pnpm --filter @catch/desktop-ui test
+        if: matrix.part == 'tests'
+
+  # Lint, format and script types take seconds, so they run on every change instead of behind a
+  # path filter that a new script could fall outside of.
+  lint:
+    name: lint, format and script types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm fmt:check
+      - run: pnpm exec tsc -p scripts
+
+  e2e-engine:
+    needs: changes
+    if: needs.changes.outputs.e2e-matrix != '[]'
+    uses: ./.github/workflows/engine-flows.yml
+    with:
+      shards: ${{ needs.changes.outputs.e2e-matrix }}
+
+  fixtures-secrets:
+    name: secrets in source and fixtures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Keep local retrieval datasets out of the checkout
+        run: bash .github/scripts/check-retrieval-fixtures.sh
+      - name: gitleaks
+        run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.0 dir /repo --config /repo/.gitleaks.toml --no-banner --redact --verbose
+
+  # Release jobs hold signing keys, so every workflow change is linted and audited: third-party
+  # actions stay pinned to a commit, checkouts keep no token, and expressions are not injected.
+  workflows:
+    name: workflow lint and audit
+    needs: changes
+    if: needs.changes.outputs.profile == 'full'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Test CI path classification
+        run: bash .github/scripts/test-classify-ci-paths.sh
+      - name: Test main baseline and developer commands
+        run: bash .github/scripts/test-ci-scope.sh
+      - name: Test required website, format and browser checks
+        run: bash .github/scripts/test-ci-gate.sh
+      - name: Test Playwright retry reporting
+        run: bash .github/scripts/test-ci-retries.sh
+      - name: Test PR check reuse
+        run: bash .github/scripts/test-find-verified-pr-run.sh
+      - name: Test nightly drift reporting
+        run: bash .github/scripts/test-report-format-drift.sh
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color
+      - name: zizmor
+        run: pipx run zizmor==1.33.1 --offline .github
+
+  agent-format:
+    needs: changes
+    if: needs.changes.outputs.formats == 'true' && needs.changes.outputs.verified-formats-run == ''
+    uses: ./.github/workflows/agent-format-drift.yml
+    with:
+      mode: reviewed
+
+  ci-ok:
+    name: CI ok
+    if: always()
+    needs:
+      [
+        changes,
+        repository,
+        website,
+        check,
+        core-tests,
+        desktop,
+        windows-agents,
+        ui,
+        lint,
+        e2e-engine,
+        fixtures-secrets,
+        workflows,
+        agent-format,
+      ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the selected checks to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+          PROFILE: ${{ needs.changes.outputs.profile }}
+          WEBSITE: ${{ needs.changes.outputs.website }}
+          UI: ${{ needs.changes.outputs.ui }}
+          FORMATS: ${{ needs.changes.outputs.formats }}
+          MACOS: ${{ needs.changes.outputs.macos }}
+          FULL_WEBKIT: ${{ needs.changes.outputs.full-webkit }}
+          MACOS_PACKAGE_SMOKE: ${{ needs.changes.outputs.macos-package-smoke }}
+          PACKAGE_SMOKE_RESULT: ${{ needs.desktop.outputs.package-smoke }}
+          VERIFIED_PR_RUN: ${{ needs.changes.outputs.verified-pr-run }}
+          FORMATS_VERIFIED: ${{ needs.changes.outputs.verified-formats-run }}
+          UI_VERIFIED: ${{ needs.changes.outputs.verified-ui-run }}
+          WEBKIT_VERIFIED: ${{ needs.changes.outputs.verified-webkit-run }}
+        run: |
+          jq 'map_values(.result)' <<< "$RESULTS"
+          if [[ $GITHUB_RUN_ATTEMPT == 1 ]] && jq -e '
+            any(.[]; .result == "failure") and all(.[]; .result != "cancelled")
+          ' <<< "$RESULTS" > /dev/null; then
+            {
+              echo 'Check the logs first. For a transient failure on the current commit, choose **Re-run failed jobs** or use this command.'
+              echo '```sh'
+              printf 'gh run rerun %s --failed --repo %s\n' "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY"
+              echo '```'
+              echo 'GitHub also reruns dependent jobs, including **CI ok**. If the failure repeats, investigate it before retrying.'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [[ ! "$WEBSITE" =~ ^(true|false)$ || ! "$FORMATS" =~ ^(true|false)$ ]]; then
+            echo "::error::Missing or invalid website or agent format selection"
+            exit 1
+          fi
+          if [[ ! "$MACOS" =~ ^(true|false)$ || ! "$FULL_WEBKIT" =~ ^(true|false)$ ]]; then
+            echo "::error::Missing or invalid macOS or WebKit selection"
+            exit 1
+          fi
+          case "$MACOS_PACKAGE_SMOKE:$MACOS" in
+            false:*|true:true) ;;
+            *) echo "::error::Missing or invalid macOS package smoke selection"; exit 1 ;;
+          esac
+          if [[ -z "$VERIFIED_PR_RUN" && "$MACOS_PACKAGE_SMOKE" == true && "$PACKAGE_SMOKE_RESULT" != success ]]; then
+            echo "::error::The selected macOS package smoke did not succeed"
+            exit 1
+          fi
+          required=(changes lint fixtures-secrets)
+          if [[ "$WEBSITE" == true ]]; then required+=(website); fi
+          if [[ "$MACOS_PACKAGE_SMOKE" == true ]]; then required+=(windows-agents); fi
+          case "$PROFILE" in
+            docs|website|tools) required+=(repository) ;;
+            ui) required+=(repository ui e2e-engine) ;;
+            linux)
+              required+=(check e2e-engine)
+              if [[ "$UI" == true ]]; then required+=(ui); fi
+              ;;
+            full)
+              required+=(check workflows)
+              if [[ -z $UI_VERIFIED ]]; then
+                required+=(ui e2e-engine)
+              elif [[ $GITHUB_EVENT_NAME != push || $GITHUB_REF != refs/heads/main ]]; then
+                echo "::error::Only main pushes may reuse UI checks"
+                exit 1
+              elif [[ ! $UI_VERIFIED =~ ^[1-9][0-9]*$ ]]; then
+                echo "::error::Invalid UI run ID"
+                exit 1
+              elif [[ $FULL_WEBKIT == true && $WEBKIT_VERIFIED != "$UI_VERIFIED" ]]; then
+                required+=(e2e-engine)
+              fi
+              ;;
+            *) echo "::error::Missing or unknown CI profile"; exit 1 ;;
+          esac
+          if [[ -z "$VERIFIED_PR_RUN" && "$MACOS" == true ]]; then required+=(core-tests desktop); fi
+          if [[ -n $FORMATS_VERIFIED ]]; then
+            if [[ $GITHUB_EVENT_NAME != push || $GITHUB_REF != refs/heads/main || ! $FORMATS_VERIFIED =~ ^[1-9][0-9]*$ ]]; then
+              echo "::error::Invalid reviewed agent format reuse"
+              exit 1
+            fi
+          elif [[ $FORMATS == true ]]; then
+            required+=(agent-format)
+          fi
+          for job in "${required[@]}"; do
+            if ! jq -e --arg job "$job" '.[$job].result == "success"' <<< "$RESULTS" > /dev/null; then
+              echo "::error::Required job $job did not succeed"
+              exit 1
+            fi
+          done
+          jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<< "$RESULTS"
+      # The run head is the branch tip. Record the tested synthetic merge for each set of checks.
+      - name: "Verified reviewed agent formats PR #${{ github.event.pull_request.number }} merge ${{ github.sha }}"
+        if: >-
+          github.event_name == 'pull_request' && github.base_ref == 'main' &&
+          needs.changes.outputs.formats == 'true' && needs.agent-format.result == 'success'
+        run: ":"
+      - name: "Verified UI and Chromium PR #${{ github.event.pull_request.number }} merge ${{ github.sha }}"
+        if: >-
+          github.event_name == 'pull_request' && github.base_ref == 'main' &&
+          needs.changes.outputs.chromium-full == 'true' &&
+          needs.ui.result == 'success' && needs.e2e-engine.result == 'success'
+        run: ":"
+      - name: "Verified macOS and browser PR #${{ github.event.pull_request.number }} (package smoke: ${{ needs.changes.outputs.macos-package-smoke }}) merge ${{ github.sha }}"
+        if: >-
+          github.event_name == 'pull_request' && github.base_ref == 'main' &&
+          needs.changes.outputs.macos == 'true'
+        run: ":"
+      - name: "Verified WebKit PR #${{ github.event.pull_request.number }} merge ${{ github.sha }}"
+        if: >-
+          github.event_name == 'pull_request' && github.base_ref == 'main' &&
+          needs.changes.outputs.webkit == 'true' && needs.e2e-engine.result == 'success'
+        run: ":"

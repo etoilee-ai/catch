@@ -1,0 +1,228 @@
+{
+  "home": [
+    { "from": "../engine-preview/design/home/.claude", "to": ".claude", "replace": { "/Users/me": "{home}" } },
+    { "from": "../engine-preview/design/home/.codex", "to": ".codex", "replace": { "/Users/me": "{home}" } },
+    { "from": "../engine-preview/design/home/Downloads", "to": "Downloads" },
+    { "from": "../engine-preview/design/home/catch", "to": "catch" },
+    { "from": "../engine-preview/design/home/notes", "to": "notes" }
+  ],
+  "tasks": [
+    {
+      "id": "pilot-01",
+      "split": "dev",
+      "kind": "exact",
+      "language": "zh",
+      "question": "我之前让 agent 把 Codex 适配器改成流式读取，是哪次对话？",
+      "queries": ["流式读取", "Codex 适配器"],
+      "evidence": [
+        [{ "agent": "codex", "session": "01a1e883-3b88-7e84-808c-4b1094a939fa", "in": "prompt", "quote": "把 Codex 适配器改成流式读取" }]
+      ],
+      "answer": "catch-playground 项目里的 Codex 会话 01a1e883-3b88-7e84-808c-4b1094a939fa，方案写在 docs/adapter-streaming.md。"
+    },
+    {
+      "id": "pilot-02",
+      "split": "dev",
+      "kind": "exact",
+      "language": "mixed",
+      "question": "nginx 一直 502 的那次排查在哪个对话？",
+      "queries": ["nginx 502"],
+      "evidence": [
+        [{ "agent": "codex", "session": "01a1e47a-8488-72c8-8b8f-ac3e730dafff", "in": "prompt", "quote": "nginx 配置为什么一直 502" }]
+      ],
+      "answer": "Codex 会话 01a1e47a-8488-72c8-8b8f-ac3e730dafff，在主目录下运行，不属于任何项目。"
+    },
+    {
+      "id": "pilot-03",
+      "split": "dev",
+      "kind": "decision",
+      "language": "mixed",
+      "question": "nginx 502 最后查出来是什么原因？",
+      "queries": ["nginx 502", "502 原因", "upstream 端口"],
+      "evidence": [
+        [{ "agent": "codex", "session": "01a1e47a-8488-72c8-8b8f-ac3e730dafff", "in": "reply", "quote": "服务实际监听 3001" }]
+      ],
+      "answer": "upstream 指向 127.0.0.1:3000，服务实际监听 3001；改完用 nginx -t 检查后 reload。"
+    },
+    {
+      "id": "pilot-04",
+      "split": "dev",
+      "kind": "fuzzy",
+      "language": "zh",
+      "question": "有一次让 agent 写脚本给桌面截图改名字，是哪个对话？",
+      "queries": ["截图 改名", "截图 重命名"],
+      "evidence": [
+        [{ "agent": "claude-code", "session": "43374600-35bb-5257-b07a-2492d6972d55", "in": "prompt", "quote": "把桌面上的截图按拍摄日期重命名" }]
+      ],
+      "answer": "Claude Code 会话 43374600-35bb-5257-b07a-2492d6972d55，脚本在 ~/rename-shots.sh，只处理 png。"
+    },
+    {
+      "id": "pilot-05",
+      "split": "dev",
+      "kind": "fuzzy",
+      "language": "en",
+      "question": "Which conversation wrote a script that renames my desktop screenshots?",
+      "queries": ["screenshot rename", "rename-shots"],
+      "evidence": [
+        [
+          { "agent": "claude-code", "session": "43374600-35bb-5257-b07a-2492d6972d55", "in": "prompt", "quote": "把桌面上的截图按拍摄日期重命名" },
+          { "agent": "claude-code", "session": "43374600-35bb-5257-b07a-2492d6972d55", "in": "reply", "quote": "~/rename-shots.sh" }
+        ]
+      ],
+      "answer": "Claude Code conversation 43374600-35bb-5257-b07a-2492d6972d55; the script is ~/rename-shots.sh and only matches .png files."
+    },
+    {
+      "id": "pilot-06",
+      "split": "dev",
+      "kind": "decision",
+      "language": "mixed",
+      "question": "Windows 打包失败是什么原因？",
+      "queries": ["Windows 打包 失败", "打包 原因"],
+      "evidence": [
+        [{ "agent": "codex", "session": "01a1e844-fa08-7226-8c1d-15116026aa3d", "in": "reply", "quote": "缓存覆盖了新装的依赖" }]
+      ],
+      "answer": "合并步骤时可能把 npm ci 移到了缓存恢复之前，缓存覆盖了新装的依赖，打包时找不到 electron-builder 的 nsis 模块；agent 说的是“可能”，没有确认。"
+    },
+    {
+      "id": "pilot-07",
+      "split": "dev",
+      "kind": "cross_session",
+      "language": "mixed",
+      "question": "关于 Windows 打包的对话有哪几次？",
+      "queries": ["Windows 打包"],
+      "evidence": [
+        [{ "agent": "codex", "session": "01a1e844-fa08-7226-8c1d-15116026aa3d", "in": "prompt", "quote": "Windows 打包脚本里有重复步骤" }],
+        [{ "agent": "codex", "session": "01a1e371-03c8-72fa-84ad-cbe4760f6c0d", "in": "prompt", "quote": "Windows 打包这周失败了好几次" }]
+      ],
+      "answer": "两次，都在 catch 项目：01a1e371-03c8-72fa-84ad-cbe4760f6c0d 整理失败原因出 HTML 报告；01a1e844-fa08-7226-8c1d-15116026aa3d 合并打包脚本的重复步骤并试打包。"
+    },
+    {
+      "id": "pilot-08",
+      "split": "dev",
+      "kind": "artifact",
+      "language": "mixed",
+      "question": "竞品用户 issue 的五条归纳写在哪个文件？",
+      "queries": ["竞品 issue", "竞品 归纳", "competitors.md"],
+      "evidence": [
+        [
+          { "agent": "claude-code", "session": "2435fc86-aa43-5cc3-8978-2014956ad526", "in": "prompt", "quote": "分析两个竞品的用户 issue" },
+          { "agent": "claude-code", "session": "2435fc86-aa43-5cc3-8978-2014956ad526", "in": "file", "path": "notes/research/competitors.md", "quote": "竞品用户 issue：最常见的五个问题" }
+        ]
+      ],
+      "answer": "notes/research/competitors.md；原始 issue 导出在同目录的 data/issues.csv。"
+    },
+    {
+      "id": "pilot-09",
+      "split": "dev",
+      "kind": "exact",
+      "language": "mixed",
+      "question": "登录页改成只用 Google 登录，是在哪个项目里做的？",
+      "queries": ["Google 登录", "邀请码"],
+      "evidence": [
+        [
+          { "agent": "claude-code", "session": "0cd1b0fd-dc72-574f-9769-9894a7ccca68", "in": "prompt", "quote": "登录页只保留“使用 Google 继续”" },
+          { "agent": "claude-code", "session": "0cd1b0fd-dc72-574f-9769-9894a7ccca68", "in": "title", "quote": "登录页只留 Google 登录" }
+        ]
+      ],
+      "answer": "catch 项目（不是 catch-playground），Claude Code 会话 0cd1b0fd-dc72-574f-9769-9894a7ccca68，同时去掉了邀请码输入框。"
+    },
+    {
+      "id": "pilot-10",
+      "split": "dev",
+      "kind": "decision",
+      "language": "mixed",
+      "question": "PRD 里的数据源最后定成什么？",
+      "queries": ["PRD 数据源", "数据源"],
+      "evidence": [
+        [{ "agent": "claude-code", "session": "50795539-5898-55f0-a0b9-a8bc9c7feb88", "in": "reply", "quote": "数据源改为可扩展的适配器列表" }]
+      ],
+      "answer": "初稿只写了 Claude Code 和 Codex；用户指出还可能有其他 agent 后，改为可扩展的适配器列表。"
+    },
+    {
+      "id": "pilot-11",
+      "split": "dev",
+      "kind": "decision",
+      "language": "mixed",
+      "question": "save_note 的幂等方案里，并发写入以哪次为准？",
+      "queries": ["save_note 并发", "幂等"],
+      "evidence": [
+        [{ "agent": "claude-code", "session": "9f1ad1f4-ed0d-56d7-a78c-96cfdb854cdf", "in": "file", "path": "notes/research/save-note.md", "quote": "并发写入以先到的为准" }]
+      ],
+      "answer": "以先到的为准；重复用 note_id 加内容哈希判断，外部编辑冲突时保留两份并提示。方案在 notes/research/save-note.md。"
+    },
+    {
+      "id": "pilot-12",
+      "split": "dev",
+      "kind": "cut",
+      "language": "mixed",
+      "question": "给 Codex 适配器加会话样本那次，测试一共通过了多少个？",
+      "queries": ["Codex 样本", "会话样本"],
+      "evidence": [
+        [{ "agent": "codex", "session": "01a1e70d-b288-79e0-8d24-e569666aad60", "in": "tool_output", "quote": "# pass 44" }]
+      ],
+      "answer": "44 个通过、0 个失败。数字只在 npm test 的输出里，Catch 的归档不保留工具输出；回复里只说“测试全部通过”。"
+    },
+    {
+      "id": "pilot-13",
+      "split": "dev",
+      "kind": "fuzzy",
+      "language": "zh",
+      "question": "之前修过一个时区的问题，在哪个对话？",
+      "queries": ["时区", "时间 8 小时"],
+      "evidence": [
+        [
+          { "agent": "codex", "session": "01a1e760-1848-7dd7-833c-99f477009a3d", "in": "prompt", "quote": "会话时间差了 8 小时" },
+          { "agent": "codex", "session": "01a1e760-1848-7dd7-833c-99f477009a3d", "in": "reply", "quote": "没有转本地时区" }
+        ]
+      ],
+      "answer": "catch-playground 项目里的 Codex 会话 01a1e760-1848-7dd7-833c-99f477009a3d：时间戳按 UTC 解析后没有转本地时区，补了跨天和夏令时用例。"
+    },
+    {
+      "id": "pilot-14",
+      "split": "dev",
+      "kind": "no_answer",
+      "language": "mixed",
+      "question": "我们讨论过 Kubernetes 部署吗？",
+      "queries": ["Kubernetes", "k8s 部署"],
+      "evidence": [],
+      "answer": "没有找到相关对话；只能说明已同步的记录里没有，不能断言从未讨论过。"
+    },
+    {
+      "id": "pilot-15",
+      "split": "dev",
+      "kind": "no_answer",
+      "language": "zh",
+      "question": "我们讨论过登录页加手机号验证码登录吗？",
+      "queries": ["手机号 验证码", "登录页"],
+      "evidence": [],
+      "answer": "没有。登录页的对话只保留了 Google 登录并去掉邀请码，没有提到手机号验证码。"
+    },
+    {
+      "id": "pilot-16",
+      "split": "dev",
+      "kind": "fuzzy",
+      "language": "en",
+      "question": "Find the conversation where the main window became three columns.",
+      "queries": ["three column layout", "main window"],
+      "evidence": [
+        [
+          { "agent": "claude-code", "session": "fbd70e68-2fd8-5a74-8817-cfdca4aafaf9", "in": "prompt", "quote": "主窗口改成三栏" },
+          { "agent": "claude-code", "session": "fbd70e68-2fd8-5a74-8817-cfdca4aafaf9", "in": "title", "quote": "主窗口改三栏布局" }
+        ]
+      ],
+      "answer": "Claude Code conversation fbd70e68-2fd8-5a74-8817-cfdca4aafaf9 in catch-playground: navigation, conversation list and details, with the details over the list below 960px."
+    },
+    {
+      "id": "pilot-17",
+      "split": "dev",
+      "kind": "cross_session",
+      "language": "mixed",
+      "question": "Codex 适配器先后做过哪些改动？",
+      "queries": ["Codex 适配器"],
+      "evidence": [
+        [{ "agent": "codex", "session": "01a1e70d-b288-79e0-8d24-e569666aad60", "in": "prompt", "quote": "给 Codex 适配器加几份不同版本的会话样本" }],
+        [{ "agent": "codex", "session": "01a1e883-3b88-7e84-808c-4b1094a939fa", "in": "prompt", "quote": "把 Codex 适配器改成流式读取" }]
+      ],
+      "answer": "先加了三份不同版本的会话样本（01a1e70d-b288-79e0-8d24-e569666aad60），后来改成流式读取（01a1e883-3b88-7e84-808c-4b1094a939fa），旧格式仍一次性解析。"
+    }
+  ]
+}

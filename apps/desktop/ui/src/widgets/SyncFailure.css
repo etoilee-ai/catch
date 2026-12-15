@@ -1,0 +1,82 @@
+.sync-recovery-details {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.sync-recovery-details summary {
+  cursor: pointer;
+}
+
+.sync-recovery-details p {
+  margin: var(--space-1) 0 0;
+}
+
+.sync-recovery-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.sync-recovery-inline .state-title {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.sync-recovery-inline .state-body {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.sync-recovery-inline .sync-recovery-details {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* Opened from a control that stands in for 「详情」: the sentence with its retry, and under it the
+   system's words, as wide as they need. */
+.sync-recovery-opened {
+  display: grid;
+  justify-items: start;
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.sync-recovery-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.sync-recovery-dropped-note {
+  margin-block-end: var(--space-1);
+}
+
+.sync-recovery-dropped {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.sync-recovery-dropped li + li {
+  margin-block-start: var(--space-1);
+}
+
+.sync-recovery-inline .sync-recovery-dropped {
+  margin: 0;
+}
+
+.after-sync {
+  margin: var(--space-1-5) 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

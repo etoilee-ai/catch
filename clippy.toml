@@ -1,0 +1,59 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+# Function complexity limit for the workspace lint `cognitive_complexity`.
+cognitive-complexity-threshold = 25
+
+# Used only by crates that opt in at their root (see Cargo.toml [workspace.lints.clippy]).
+# catch-desktop forwards to the core; it never reads files, starts processes or runs a loop of
+# its own.
+disallowed-types = [
+  { path = "std::fs::File", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::OpenOptions", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::DirBuilder", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::process::Command", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+]
+disallowed-methods = [
+  # The writer's loop, its queue and its timers live in catch_engine::writer; the shell composes it.
+  { path = "std::thread::spawn", reason = "the shell runs no thread of its own; background work belongs in the core (catch_engine::writer, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::thread::Builder::spawn", reason = "the shell runs no thread of its own; background work belongs in the core; see docs/ARCHITECTURE.md#apps" },
+  { path = "std::thread::Scope::spawn", reason = "the shell runs no scoped threads; background work belongs in the core; see docs/ARCHITECTURE.md#apps" },
+  { path = "std::thread::Builder::spawn_scoped", reason = "the shell runs no scoped threads; background work belongs in the core; see docs/ARCHITECTURE.md#apps" },
+  { path = "std::thread::sleep", reason = "shell timers require a documented exception; see docs/ARCHITECTURE.md#apps" },
+  { path = "std::sync::mpsc::channel", reason = "the shell keeps no queue of its own; the writer's queue is catch_engine::writer; see docs/ARCHITECTURE.md#apps" },
+  { path = "std::sync::mpsc::sync_channel", reason = "the shell keeps no queue of its own; the writer's queue is catch_engine::writer; see docs/ARCHITECTURE.md#apps" },
+  { path = "tauri::async_runtime::spawn", reason = "background tasks belong in the core; see docs/ARCHITECTURE.md#apps" },
+  { path = "tauri::async_runtime::spawn_blocking", reason = "commands use the blocking helper; shell lifecycle work requires a documented exception; see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::read", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::read_to_string", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::read_dir", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::read_link", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::write", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::metadata", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::symlink_metadata", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::exists", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::canonicalize", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::create_dir", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::create_dir_all", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::remove_file", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::remove_dir", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::remove_dir_all", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::rename", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::copy", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::hard_link", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::set_permissions", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::exists", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::try_exists", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::is_file", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::is_dir", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::is_symlink", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::metadata", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::symlink_metadata", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::canonicalize", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::read_dir", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::path::Path::read_link", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  { path = "std::fs::soft_link", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps" },
+  # Platform-specific: each path exists on one target only, hence allow-invalid.
+  { path = "std::os::unix::fs::symlink", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps", allow-invalid = true },
+  { path = "std::os::windows::fs::symlink_file", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps", allow-invalid = true },
+  { path = "std::os::windows::fs::symlink_dir", reason = "desktop commands forward to the core (catch-engine, catch-chat); see docs/ARCHITECTURE.md#apps", allow-invalid = true },
+]

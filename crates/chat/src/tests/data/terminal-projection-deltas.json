@@ -1,0 +1,185 @@
+[
+  {
+    "cursor": 1,
+    "reset": true,
+    "snapshot": {
+      "runtime_id": "runtime-1",
+      "agent": "claude-code",
+      "session_id": "session",
+      "cwd": "/worktree/exact",
+      "phase": "running",
+      "turn": 0,
+      "can_steer": false,
+      "streaming_entry_id": null,
+      "entries": [
+        {
+          "id": "tool-projection",
+          "kind": "tool",
+          "title": "",
+          "text": "A\nB\n",
+          "status": "",
+          "detail_bytes": 4,
+          "preview_truncated": false,
+          "detail_revision": "1",
+          "detail_format": "text",
+          "terminal": {
+            "output_utf16": 4
+          },
+          "has_file_diff": false,
+          "tool": {
+            "kind": "other"
+          },
+          "unavailable_bytes": 0,
+          "paths": [],
+          "at": null
+        }
+      ],
+      "requests": [],
+      "error": null,
+      "auth_required": false,
+      "stop_reason": null
+    },
+    "changes": []
+  },
+  {
+    "cursor": 2,
+    "reset": false,
+    "snapshot": {
+      "runtime_id": "runtime-1",
+      "agent": "claude-code",
+      "session_id": "session",
+      "cwd": "/worktree/exact",
+      "phase": "running",
+      "turn": 0,
+      "can_steer": false,
+      "streaming_entry_id": null,
+      "entries": [],
+      "requests": [],
+      "error": null,
+      "auth_required": false,
+      "stop_reason": null
+    },
+    "changes": [
+      {
+        "kind": "replace",
+        "index": 0,
+        "entry": {
+          "id": "tool-projection",
+          "kind": "tool",
+          "title": "",
+          "text": "A\nB\n",
+          "status": "failed",
+          "detail_bytes": 35,
+          "preview_truncated": false,
+          "detail_revision": "2",
+          "detail_format": "text",
+          "terminal": {
+            "output_utf16": 4,
+            "exit_code": 7
+          },
+          "has_file_diff": false,
+          "tool": {
+            "kind": "other"
+          },
+          "unavailable_bytes": 0,
+          "paths": [],
+          "at": null
+        }
+      }
+    ]
+  },
+  {
+    "cursor": 3,
+    "reset": false,
+    "snapshot": {
+      "runtime_id": "runtime-1",
+      "agent": "claude-code",
+      "session_id": "session",
+      "cwd": "/worktree/exact",
+      "phase": "running",
+      "turn": 0,
+      "can_steer": false,
+      "streaming_entry_id": null,
+      "entries": [],
+      "requests": [],
+      "error": null,
+      "auth_required": false,
+      "stop_reason": null
+    },
+    "changes": [
+      {
+        "kind": "replace",
+        "index": 0,
+        "entry": {
+          "id": "tool-projection",
+          "kind": "tool",
+          "title": "",
+          "text": "A\nB\n🌿\r\n{\"exit_code\":7,\"signal\":null}",
+          "status": "failed",
+          "detail_bytes": 70,
+          "preview_truncated": false,
+          "detail_revision": "3",
+          "detail_format": "text",
+          "terminal": {
+            "output_utf16": 37,
+            "exit_code": 7
+          },
+          "has_file_diff": false,
+          "tool": {
+            "kind": "other"
+          },
+          "unavailable_bytes": 0,
+          "paths": [],
+          "at": null
+        }
+      }
+    ]
+  },
+  {
+    "cursor": 4,
+    "reset": false,
+    "snapshot": {
+      "runtime_id": "runtime-1",
+      "agent": "claude-code",
+      "session_id": "session",
+      "cwd": "/worktree/exact",
+      "phase": "running",
+      "turn": 0,
+      "can_steer": false,
+      "streaming_entry_id": null,
+      "entries": [],
+      "requests": [],
+      "error": null,
+      "auth_required": false,
+      "stop_reason": null
+    },
+    "changes": [
+      {
+        "kind": "replace",
+        "index": 0,
+        "entry": {
+          "id": "tool-projection",
+          "kind": "tool",
+          "title": "",
+          "text": "A\nB\n🌿\r\n{\"exit_code\":7,\"signal\":null}",
+          "status": "failed",
+          "detail_bytes": 75,
+          "preview_truncated": false,
+          "detail_revision": "4",
+          "detail_format": "text",
+          "terminal": {
+            "output_utf16": 37,
+            "signal": "TERM"
+          },
+          "has_file_diff": false,
+          "tool": {
+            "kind": "other"
+          },
+          "unavailable_bytes": 0,
+          "paths": [],
+          "at": null
+        }
+      }
+    ]
+  }
+]

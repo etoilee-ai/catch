@@ -1,0 +1,15 @@
+{
+  "at": null,
+  "detail_bytes": 0,
+  "id": "1/1",
+  "kind": "notice",
+  "notice": {
+    "bytes": 68157441,
+    "kind": "record_too_large"
+  },
+  "paths": [],
+  "status": "",
+  "text": "",
+  "title": "",
+  "unavailable_bytes": 0
+}

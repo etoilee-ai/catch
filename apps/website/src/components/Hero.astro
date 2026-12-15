@@ -1,0 +1,48 @@
+---
+import DownloadButton from "./DownloadButton.astro";
+import { release, repository } from "../downloads/release";
+import { messages } from "../i18n/messages";
+import type { Locale } from "../i18n/locale";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<section class="hero" aria-labelledby="headline" data-messages={JSON.stringify(t)} data-locale={locale}>
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="tiny-orbit" aria-hidden="true">✳</span> {t.eyebrow}</div>
+        <h1 id="headline">{t.headlineFirst}<br>{t.headlineMiddle}<span class="serif-accent">{t.headlineAccent}</span></h1>
+        <p class="intro">{t.introFirst}<br>{t.introSecond}</p>
+        <div class="hero-actions"><DownloadButton locale={locale} icon /></div>
+        {release && <p class="download-meta">v{release.version} · {t.stableRelease}</p>}
+        <a class="other-versions" href={release ? "#downloads" : repository + "/releases"}>{release ? t.otherVersions : t.releases}</a>
+        <div class="compatibility"><span>macOS · Windows</span><i></i><span>{t.localArchive}</span><i></i><span>{t.openSource}</span></div>
+      </div>
+      <div class="demo-shell" id="demo">
+        <div class="desktop-toolbar"><span>Catch</span><span class="demo-label">{t.demoLabel}</span><span class="desktop-clock">09:41</span></div>
+        <div class="wallpaper-orbit orbit-one"></div><div class="wallpaper-orbit orbit-two"></div>
+        <div class="demo-window">
+          <aside class="sidebar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="app-brand"><img src="/catch.png" alt="" width="25" height="25">Catch</div>
+            <button class="side-search" id="focus-search"><span>⌕</span> {t.search} <kbd>⌘ K</kbd></button>
+            <div class="side-item">⌂ <span>{t.home}</span></div>
+            <div class="side-label">{t.projects}</div>
+            <div class="side-item chosen"><b class="project-dot"></b><span>{t.projectName}</span></div>
+            <div class="side-item"><b class="project-dot coral"></b><span>{t.research}</span></div>
+            <div class="side-item"><b class="project-dot green"></b><span>{t.life}</span></div>
+            <div class="side-bottom"><div class="side-item">▤ <span>{t.files}</span></div><div class="side-item">▱ <span>{t.prompts}</span></div></div>
+            <div class="agent-logos"><span class="warm-mark">✳</span><span class="cool-mark">◎</span><span>{t.agentCount}</span></div>
+          </aside>
+          <div class="demo-main">
+            <div class="project-head"><div><h2><b class="project-dot"></b>{t.projectName}</h2><p>{t.projectDescription}</p></div><span class="project-icon" aria-hidden="true">◫</span></div>
+            <form class="search-form" id="search-form"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="demo-query" aria-label={t.searchLabel} placeholder={t.searchPlaceholder} autocomplete="off"><button type="submit">{t.search}</button></form>
+            <div class="result-heading"><span id="results-title">{t.recent}</span><span id="results-meta">{t.grouped}</span></div>
+            <div id="demo-results" role="tabpanel" tabindex="0" class="conversation-list" aria-live="polite"></div>
+            <div class="demo-tip"><span class="sparkle">✧</span><span id="demo-tip">{t.defaultTip}</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-controls" role="tablist" aria-label={t.demoTabs}><button role="tab" aria-controls="demo-results" aria-selected="true" id="tab-all" data-mode="all">{t.groupTab}</button><button role="tab" aria-controls="demo-results" aria-selected="false" id="tab-search" data-mode="search">{t.searchTab}</button><button role="tab" aria-controls="demo-results" aria-selected="false" id="tab-files" data-mode="files">{t.filesTab}</button><button role="tab" aria-controls="demo-results" aria-selected="false" id="tab-prompts" data-mode="prompts">{t.promptsTab}</button></div>
+      <div class="supported"><span>{t.supported}</span><strong><b class="warm-mark">✳</b> Claude Code</strong><strong><b class="cool-mark">◎</b> Codex</strong></div>
+    </section>

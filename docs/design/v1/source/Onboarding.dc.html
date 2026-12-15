@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>首次启动引导</title>
+<style>html,body{margin:0;padding:0;overflow:hidden}</style>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#91b5ff}a:hover{color:#b9cfff}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 30% 20%, #1f2638 0%, #131315 55%), #131315; color: #eeeef0; border: 1px solid #353538; border-radius: 12px; font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif; font-size: 13px; line-height: 1.6; -webkit-font-smoothing: antialiased;">
+<div style="position: absolute; top: 14px; left: 16px; display: flex; gap: 8px;">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57;"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e;"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #28c840;"></span>
+</div>
+
+<div style="width: 560px;">
+<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="og" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#67D7C0"></stop><stop offset=".22" stop-color="#57B3EE"></stop><stop offset=".44" stop-color="#8C81F0"></stop><stop offset=".63" stop-color="#CB83DB"></stop><stop offset=".82" stop-color="#F4AAAC"></stop><stop offset="1" stop-color="#F4D48A"></stop></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="20" fill="#fff"></rect><path d="M32 8C37 8 37 20 41 23C45 27 56 27 56 32C56 37 45 37 41 41C37 45 37 56 32 56C27 56 27 45 23 41C19 37 8 37 8 32C8 27 20 27 23 23C27 20 27 8 32 8Z" fill="url(#og)"></path><circle cx="48.5" cy="14.5" r="4.5" fill="#EAB3CB"></circle></svg>
+<h1 style="margin: 18px 0 6px; font-size: 30px; font-weight: 600; letter-spacing: -1.2px; line-height: 1.25;">找到了你的 <span style="background: linear-gradient(110deg, #467ff0 0%, #8b70d0 52%, #cc657e 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">3 个项目</span></h1>
+<div style="font-size: 13.5px; color: #a7a8b0;">从本机 AI Agent 的记录里找到，按项目目录归到了一起</div>
+
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #19191c; border: 1px solid #2a2a2e;">
+<span style="width: 10px; height: 10px; border-radius: 3px; background: #8b70d0;"></span>
+<span style="flex: 1; font-weight: 550;">catch-playground</span>
+<span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #8d8e96;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #f0a58a;"></span>3<span style="width: 6px; height: 6px; border-radius: 50%; background: #7fd1c0; margin-left: 6px;"></span>2</span>
+<span style="width: 70px; text-align: right; font-size: 12px; color: #6f7078;">2 小时前</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #19191c; border: 1px solid #2a2a2e;">
+<span style="width: 10px; height: 10px; border-radius: 3px; background: #467ff0;"></span>
+<span style="flex: 1; font-weight: 550;">catch</span>
+<span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #8d8e96;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #f0a58a;"></span>41<span style="width: 6px; height: 6px; border-radius: 50%; background: #7fd1c0; margin-left: 6px;"></span>18</span>
+<span style="width: 70px; text-align: right; font-size: 12px; color: #6f7078;">1 小时前</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #19191c; border: 1px solid #2a2a2e; opacity: 0.6;">
+<span style="width: 10px; height: 10px; border-radius: 3px; background: #cc657e;"></span>
+<span style="flex: 1; font-weight: 550;">research</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #8d8e96;"><span style="width: 60px; height: 4px; border-radius: 99px; background: #2c2d33; overflow: hidden;"><span style="display: block; width: 55%; height: 100%; background: linear-gradient(110deg, #467ff0 0%, #8b70d0 52%, #cc657e 100%);"></span></span>读取中</span>
+<span style="width: 70px;"></span>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 26px;">
+<span style="font-size: 13px; color: #a7a8b0;">接着做时打开</span>
+<div role="radiogroup" aria-label="终端" style="display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: #19191c; border: 1px solid #2a2a2e;">
+<button type="button" role="radio" aria-checked="true" style="height: 26px; padding: 0 12px; border-radius: 7px; border: 0; background: #2b303a; color: #eeeef0; font-size: 12.5px; font-weight: 550;">Terminal</button>
+<button type="button" role="radio" aria-checked="false" style="height: 26px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #a7a8b0; font-size: 12.5px;">iTerm2</button>
+<button type="button" role="radio" aria-checked="false" style="height: 26px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #a7a8b0; font-size: 12.5px;">Warp</button>
+<button type="button" role="radio" aria-checked="false" style="height: 26px; padding: 0 12px; border-radius: 7px; border: 0; background: transparent; color: #a7a8b0; font-size: 12.5px;">Ghostty</button>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 30px;">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6f7078;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>只读取本机记录，不上传</span>
+<a href="Main.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; height: 38px; padding: 0 22px; border-radius: 24px; background: linear-gradient(110deg, #467ff0 0%, #8b70d0 52%, #cc657e 100%); color: #fff; font-size: 13.5px; font-weight: 600; text-decoration: none;">进入 Catch</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

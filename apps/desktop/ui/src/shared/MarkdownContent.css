@@ -1,0 +1,110 @@
+.markdown-content {
+  overflow-wrap: anywhere;
+}
+
+.markdown-content code {
+  font-family: var(--font-mono);
+}
+
+.markdown-link {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.markdown-file-reference {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.markdown-file-reference:hover {
+  color: var(--color-link-hover);
+}
+
+.markdown-file-reference:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.markdown-link:hover {
+  color: var(--color-link-hover);
+}
+
+.markdown-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.markdown-table {
+  overflow-x: auto;
+}
+
+.markdown-table table {
+  min-width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+}
+
+.markdown-table th {
+  white-space: nowrap;
+}
+
+.markdown-table :is(th, td) {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-divider-strong);
+}
+
+.markdown-content[data-preview]
+  :is(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, li, table, thead, tbody, tr, th, td, section) {
+  display: inline;
+  padding: 0;
+  font: inherit;
+}
+
+.markdown-content[data-preview] hr {
+  display: none;
+}
+
+:where(.markdown-content:not([data-preview])) {
+  & :is(p, h1, h2, h3, h4, h5, h6, ul, ol, blockquote, pre, .markdown-table, [data-footnotes]) {
+    margin: var(--space-2) 0;
+  }
+
+  &[data-preserve-source] p {
+    white-space: pre-wrap;
+  }
+
+  & :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: var(--weight-semibold);
+  }
+
+  & :is(ul, ol, blockquote) {
+    padding-inline-start: var(--space-4);
+  }
+
+  & blockquote {
+    border-inline-start: 2px solid var(--color-divider-strong);
+  }
+
+  & pre {
+    overflow: auto;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-card);
+  }
+
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
+  }
+}

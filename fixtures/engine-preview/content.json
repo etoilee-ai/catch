@@ -1,0 +1,100 @@
+{
+  "agent_home": [
+    {
+      "from": "content/home/.claude",
+      "to": ".claude",
+      "replace": {
+        "/Users/me": "{home}",
+        "/scratchpad-of-k-scratchpad": "{scratchpad:ae611b2c-55e5-5b8f-846b-b57603450085}"
+      }
+    },
+    {
+      "from": "content/home/.codex",
+      "to": ".codex",
+      "replace": {
+        "/Users/me": "{home}"
+      }
+    },
+    {
+      "from": "content/home/catch",
+      "to": "catch"
+    },
+    {
+      "from": "content/home/notes",
+      "to": "notes"
+    },
+    {
+      "from": "content/home/work",
+      "to": "work"
+    },
+    {
+      "from": "../document-preview/sample.docx",
+      "to": "work/reports/adapter-streaming.docx",
+      "modified": "2026-11-17T11:39:00+08:00"
+    },
+    {
+      "from": "../document-preview/sample.xlsx",
+      "to": "work/reports/adapter-streaming.xlsx",
+      "modified": "2026-11-17T11:39:00+08:00"
+    },
+    {
+      "from": "../document-preview/sample.pptx",
+      "to": "work/reports/adapter-streaming.pptx",
+      "modified": "2026-11-17T11:39:00+08:00"
+    },
+    {
+      "from": "../document-preview/sample.pdf",
+      "to": "work/reports/adapter-streaming.pdf",
+      "modified": "2026-11-17T11:39:00+08:00"
+    },
+    {
+      "from": "../document-preview/encrypted.pdf",
+      "to": "work/reports/encrypted.pdf",
+      "modified": "2026-11-17T11:39:00+08:00"
+    },
+    {
+      "from": "../document-preview/scanned.pdf",
+      "to": "work/reports/scanned.pdf",
+      "modified": "2026-11-17T11:39:00+08:00"
+    },
+    {
+      "from": "../document-preview/README.md",
+      "to": "work/reports/broken.docx",
+      "modified": "2026-11-17T11:39:00+08:00"
+    }
+  ],
+  "temporary_images": [
+    {
+      "agent": "claude-code",
+      "cwd": "work/adapter",
+      "session": "ae611b2c-55e5-5b8f-846b-b57603450085",
+      "from": "content/scratchpad/home.png",
+      "name": "home.png"
+    },
+    {
+      "agent": "claude-code",
+      "cwd": "work/adapter",
+      "session": "ae611b2c-55e5-5b8f-846b-b57603450085",
+      "from": "content/scratchpad/broken.png",
+      "name": "broken.png"
+    }
+  ],
+  "generated": [
+    {
+      "to": "work/large/codex.mjs",
+      "line": "方案",
+      "count": 80000
+    },
+    {
+      "to": "work/large/docs/plan.html",
+      "line": "方案",
+      "count": 400
+    },
+    {
+      "to": "work/adapter/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/adapter-streaming/codex.mjs",
+      "line": "const records = readFileSync(path, \"utf8\").split(\"\\n\"); const records = readFileSync(path, \"utf8\").split(\"\\n\"); const records = readFileSync(path, \"utf8\").split(\"\\n\"); const records = readFileSync(path, \"utf8\").split(\"\\n\"); const records = readFileSync(path, \"utf8\").split(\"\\n\"); const records = readFileSync(path, \"utf8\").split(\"\\n\"); const records = readFileSync(path, \"utf8\").split(\"\\n\"); const records = readFileSync(path, \"utf8\").split(\"\\n\");",
+      "count": 2
+    }
+  ],
+  "first_run_done": true
+}

@@ -1,0 +1,15 @@
+.artifact-said {
+  margin-top: var(--space-1-25);
+  padding: 1px 0 1px var(--space-2-5);
+  border-left: 2px solid var(--project-color);
+  color: var(--color-quote);
+  font-size: var(--text-control);
+  line-height: 1.65;
+}
+
+.artifact-said > .markdown-content {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}

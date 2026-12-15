@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Catch 资料</title>
+<style>html,body{margin:0;padding:0;overflow:hidden}</style>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#91b5ff}a:hover{color:#b9cfff}
+input::placeholder{color:#6f7078}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; display: flex; position: relative; overflow: hidden; background: #131315; color: #eeeef0; border: 1px solid #353538; border-radius: 12px; font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif; font-size: 13px; line-height: 1.6; -webkit-font-smoothing: antialiased;">
+
+<aside style="width: 210px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 10px 12px; border-right: 1px solid #252528; background: #111113;">
+<div style="display: flex; gap: 8px; align-items: center; height: 44px; padding-left: 6px;">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57;"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e;"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #28c840;"></span>
+</div>
+<div style="display: flex; align-items: center; gap: 9px; padding: 0 8px 16px;">
+<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#67D7C0"></stop><stop offset=".22" stop-color="#57B3EE"></stop><stop offset=".44" stop-color="#8C81F0"></stop><stop offset=".63" stop-color="#CB83DB"></stop><stop offset=".82" stop-color="#F4AAAC"></stop><stop offset="1" stop-color="#F4D48A"></stop></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="20" fill="#fff"></rect><path d="M32 8C37 8 37 20 41 23C45 27 56 27 56 32C56 37 45 37 41 41C37 45 37 56 32 56C27 56 27 45 23 41C19 37 8 37 8 32C8 27 20 27 23 23C27 20 27 8 32 8Z" fill="url(#lg)"></path><circle cx="48.5" cy="14.5" r="4.5" fill="#EAB3CB"></circle></svg>
+<span style="font-size: 19px; font-weight: 600; letter-spacing: -1px;">Catch</span>
+</div>
+
+<button type="button" onClick="{{onSearchOpen}}" style="display: flex; align-items: center; gap: 8px; height: 32px; margin: 0 2px 14px; padding: 0 10px; border: 1px solid #2a2a2e; border-radius: 9px; background: #18181b; color: #6f7078; font-family: inherit; font-size: 12.5px; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="flex: 1; text-align: left;">搜索</span><kbd style="font-family: inherit; font-size: 10.5px; padding: 0 5px; border-radius: 4px; border: 1px solid #36363a;">⌘K</kbd></button>
+
+<button type="button" onClick="{{nav.home.go}}" style="{{nav.home.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8H4z"></path></svg><span style="flex: 1;">首页</span></button>
+
+<div style="height: 1px; margin: 14px 8px 10px; background: #222225;"></div>
+<div style="display: flex; align-items: center; margin: 4px 8px 6px; font-size: 11px; color: #6f7078;">项目</div>
+<a href="Conversations.dc.html" style="display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 4px 8px; margin-bottom: 1px; border-radius: 7px; font-size: 13px; color: #a7a8b0; text-decoration: none; box-sizing: border-box;"><span style="width: 8px; height: 8px; flex-shrink: 0; box-sizing: border-box; border-radius: 2px; border: 1px solid #6f7078;"></span>全部项目</a>
+<sc-for list="{{navProjects}}" as="np" hint-placeholder-count="3">
+<a href="Project.dc.html" style="{{np.style}} text-decoration: none;"><span style="{{np.dot}}"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{np.name}}</span></a>
+</sc-for>
+
+<div style="height: 1px; margin: 14px 8px 10px; background: #222225;"></div>
+<button type="button" onClick="{{nav.artifacts.go}}" style="{{nav.artifacts.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"></path></svg><span style="flex: 1;">资料</span></button>
+<button type="button" onClick="{{nav.prompts.go}}" style="{{nav.prompts.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"></path></svg><span style="flex: 1;">我的提示词</span></button>
+
+<div style="margin-top: auto; display: flex; flex-direction: column;">
+<div style="position: relative; display: flex; align-items: center; gap: 6px; padding: 8px 4px 0;">
+<a href="Settings.dc.html" aria-label="设置" title="设置" style="width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; color: #a7a8b0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></a>
+<a href="Settings.dc.html" onMouseEnter="{{agentIn}}" onMouseLeave="{{agentOut}}" onFocus="{{agentIn}}" onBlur="{{agentOut}}" aria-label="{{agentAria}}" style="{{agentChipStyle}}"><span style="display: inline-flex; align-items: center; padding-left: 3px;"><sc-for list="{{agentDots}}" as="ad" hint-placeholder-count="3"><span style="{{ad.style}}"></span></sc-for></span><sc-if value="{{agentHasMore}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; color: #8d8e96;">{{agentMore}}</span></sc-if><span>{{agentLabel}}</span><span style="{{agentStatusDot}}"></span></a>
+<sc-if value="{{agentTip}}" hint-placeholder-val="{{false}}">
+<div role="tooltip" style="position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 20; box-sizing: border-box; padding: 10px 12px 11px; border-radius: 10px; background: #252529; border: 1px solid #3a3a40; box-shadow: 0 18px 48px #000000a6, 0 2px 6px #00000066; pointer-events: none;">
+<span style="position: absolute; bottom: -6px; right: 40px; width: 10px; height: 10px; background: #252529; border-right: 1px solid #3a3a40; border-bottom: 1px solid #3a3a40; transform: rotate(45deg);"></span>
+<div style="font-size: 11px; color: #8d8e96;">读取的 Agent</div>
+<sc-for list="{{agentRows}}" as="ar" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12px; color: #dcdce0; min-width: 0;"><span style="{{ar.dot}}"></span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ar.name}}</span><span style="flex: 1;"></span><span style="{{ar.statusStyle}}">{{ar.status}}</span></div></sc-for>
+<div style="margin-top: 9px; padding-top: 8px; border-top: 1px solid #ffffff10; font-size: 11px; color: #6f7078;">点击在设置里管理</div>
+</div>
+</sc-if>
+</div>
+</div>
+</aside>
+
+<main style="flex: 1; min-width: 0; overflow: auto; background: #131315;">
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+<div style="max-width: 980px; margin: 0 auto; padding: 46px 44px 40px;">
+<div style="display: flex; align-items: flex-end; gap: 16px;">
+<div style="flex: 1;">
+<div style="font-size: 12.5px; color: #6f7078;">周二 · 11 月 17 日</div>
+<h1 style="margin: 6px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -1.2px; line-height: 1.25;">{{headline}}</h1>
+</div>
+<button type="button" onClick="{{onReport}}" style="display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border: 1px solid #353538; border-radius: 9px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 4h10v16H7zM10 9h4M10 13h4"></path></svg>复制今天的对话清单</button>
+</div>
+
+<sc-if value="{{isCards}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; gap: 10px; margin: 36px 0 6px;"><h2 style="margin: 0; font-size: 15px; font-weight: 600;">最近对话</h2><span style="flex: 1;"></span>
+<button type="button" onClick="{{stripPrev}}" aria-label="往前看" style="{{stripPrevStyle}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" onClick="{{stripNext}}" aria-label="往后看" style="{{stripNextStyle}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<div style="position: relative; z-index: 25; margin-right: -44px; overflow-x: clip; overflow-y: visible;">
+<div style="{{stripTrack}}">
+<sc-for list="{{stripCards}}" as="t" hint-placeholder-count="4">
+<div style="{{t.colStyle}}">
+<div style="position: relative; height: 26px; margin-bottom: 8px;">
+<span style="{{t.railStyle}}"></span>
+<sc-if value="{{t.hasLabel}}" hint-placeholder-val="{{false}}"><span style="{{t.labelStyle}}">{{t.label}}</span></sc-if>
+</div>
+<sc-if value="{{t.isConv}}" hint-placeholder-val="{{true}}">
+<div style="{{t.cardStyle}}">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #8d8e96; min-width: 0;"><span style="{{t.dot}}"></span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.project}}</span><span style="margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;"><span style="{{t.agentDot}}"></span>{{t.agent}}</span></div>
+<div title="{{t.full}}" style="margin-top: 10px; min-height: 44px; font-size: 14px; font-weight: 600; line-height: 1.6; letter-spacing: -0.2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;">{{t.title}}</div>
+<div style="margin-top: 6px; font-size: 12.5px; color: #a7a8b0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.sub}}</div>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 14px; min-width: 0;">
+<span style="{{t.whenStyle}}">{{t.when}}</span><span style="flex-shrink: 0; font-size: 12px; color: #6f7078;">· {{t.turns}} 轮</span>
+<span style="flex: 1;"></span>
+<div style="position: relative; flex-shrink: 0;">
+<div style="{{t.rm.wrapStyle}}"><button type="button" onClick="{{onResume}}" style="{{t.rm.mainStyle}}">接着做</button><button type="button" onClick="{{t.rm.toggle}}" aria-haspopup="menu" aria-expanded="{{t.rm.open}}" aria-label="换个 Agent 接着做或复制上下文" style="{{t.rm.caretStyle}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div>
+<sc-if value="{{t.rm.open}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 236px; padding: 6px; border-radius: 11px; background: #232326; border: 1px solid #38383d; box-shadow: 0 16px 48px #00000080; text-align: left;">
+<div style="padding: 4px 8px 4px; font-size: 11px; color: #6f7078;">换个 Agent 接着做</div>
+<sc-for list="{{t.rm.items}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><span style="{{mi.dot}}"></span>{{mi.label}}</button></sc-for>
+<div style="height: 1px; margin: 5px 4px; background: #34343a;"></div>
+<button type="button" role="menuitem" onClick="{{t.rm.copy}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>复制上下文</button>
+<div style="padding: 6px 8px 3px; font-size: 11px; line-height: 1.6; color: #6f7078;">带上你的第一句话、最近几轮和改过的文件，粘贴到任何 Agent 都能接着做。</div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{t.isAll}}" hint-placeholder-val="{{false}}">
+<a href="Conversations.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 16px; border: 1px dashed #36363b; background: transparent; color: #a7a8b0; font-family: inherit; cursor: pointer; text-decoration: none;"><span style="font-size: 14px; font-weight: 600; color: #dcdce0;">全部对话</span><span style="font-size: 12px;">{{t.allSub}} →</span></a>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<span style="position: absolute; top: 20px; right: 0; bottom: 0; width: 72px; background: linear-gradient(90deg, #13131500, #131315); pointer-events: none;"></span>
+</div>
+</sc-if>
+<sc-if value="{{isCloud}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 10px; margin: 36px 0 12px;"><h2 style="margin: 0; font-size: 15px; font-weight: 600;">最近对话</h2><span style="flex: 1;"></span><span title="每次同步到新的对话都会重新计算" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6f7078;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #78c7a0;"></span>随同步更新 · 16:32</span><span style="width: 1px; height: 12px; background: #2f2f33;"></span><a href="Conversations.dc.html" style="padding: 0; border: 0; background: transparent; color: #91b5ff; font-family: inherit; font-size: 12.5px; cursor: pointer; text-decoration: none;">全部对话 →</a></div>
+<div style="position: relative; height: 200px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 18px 30px 26px; border-radius: 16px; background: radial-gradient(ellipse at 50% 45%, #1d2130 0%, #161618 70%); border: 1px solid #26262a; overflow: hidden;">
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 18px; max-width: 780px;">
+<sc-for list="{{cloudWords}}" as="w" hint-placeholder-count="14"><button type="button" onClick="{{w.pick}}" title="{{w.tip}}" style="{{w.style}}">{{w.text}}</button></sc-for>
+</div>
+<span style="position: absolute; right: 16px; bottom: 10px; font-size: 11px; color: #6f7078;">字越大提到的对话越多 · 颜色是项目 · 点一个词看相关对话</span>
+</div>
+</sc-if>
+<div style="{{projHeadStyle}}"><h2 style="margin: 0; flex: 1; font-size: 15px; font-weight: 600;">项目</h2><div role="radiogroup" aria-label="时间范围" style="display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: #19191c; border: 1px solid #2a2a2e;"><sc-for list="{{ranges}}" as="rg" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{rg.on}}" onClick="{{rg.go}}" style="{{rg.style}}">{{rg.label}}</button></sc-for></div></div>
+<div style="border-top: 1px solid #222225;">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 240px 64px 64px 96px; column-gap: 20px; align-items: center; height: 32px; padding: 0 12px; font-size: 11.5px; color: #6f7078;"><span>项目</span><span>活动 · {{tileSpan}}</span><span style="text-align: right;">对话</span><span style="text-align: right;">资料</span><span style="text-align: right;">最近一次</span></div>
+<sc-for list="{{tiles}}" as="p" hint-placeholder-count="3">
+<a href="Project.dc.html" style="{{p.rowStyle}}">
+<span style="min-width: 0;"><span style="display: flex; align-items: center; gap: 8px; min-width: 0;"><span style="{{p.dot}}"></span><span style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{p.name}}</span></span><span style="display: block; margin: 2px 0 0 16px; font-size: 12px; color: #8d8e96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{p.purpose}}</span></span>
+<div onMouseLeave="{{chartOut}}" style="{{p.chartStyle}}">
+<sc-for list="{{p.days}}" as="d" hint-placeholder-count="14">
+<span onMouseEnter="{{d.hover}}" style="{{d.col}}"><span style="{{d.x}}"></span><span style="{{d.c}}"></span></span>
+</sc-for>
+<sc-if value="{{p.tip}}" hint-placeholder-val="{{false}}">
+<span role="tooltip" style="position: absolute; left: -6px; right: -6px; bottom: calc(100% + 10px); z-index: 20; display: block; box-sizing: border-box; padding: 10px 13px 11px; border-radius: 10px; background: #252529; border: 1px solid #3a3a40; box-shadow: 0 18px 48px #000000a6, 0 2px 6px #00000066; text-align: left; pointer-events: none;">
+<span style="{{p.tipArrow}}"></span>
+<span style="display: block; font-size: 12px; font-weight: 600; color: #e4e4e8;">{{p.tipLabel}}</span>
+<sc-for list="{{p.tipRows}}" as="r" hint-placeholder-count="2"><span style="display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 12px; color: #c9cad0;"><span style="{{r.dot}}"></span>{{r.name}}<span style="flex: 1;"></span><span style="{{r.valStyle}}">{{r.val}}</span></span></sc-for>
+</span>
+</sc-if>
+</div>
+<span style="text-align: right; font-size: 13.5px; font-weight: 550; color: #dcdce0; font-variant-numeric: tabular-nums;">{{p.sessions}}</span>
+<span style="text-align: right; font-size: 13.5px; font-weight: 550; color: #dcdce0; font-variant-numeric: tabular-nums;">{{p.artifacts}}</span>
+<span style="text-align: right; font-size: 12px; color: #8d8e96; white-space: nowrap;">{{p.last}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isProject}}" hint-placeholder-val="{{false}}">
+<div style="{{proj.band}}">
+<div style="max-width: 980px; margin: 0 auto; padding: 46px 44px 20px;">
+<div style="display: flex; align-items: center; gap: 10px;"><span style="{{proj.dotLg}}"></span><h1 style="margin: 0; flex: 1; font-size: 26px; font-weight: 600; letter-spacing: -1px;">{{proj.name}}</h1>
+<button type="button" onClick="{{onCopy}}" style="height: 30px; padding: 0 12px; border: 1px solid #ffffff1f; border-radius: 9px; background: #00000026; color: #dcdce0; font-family: inherit; font-size: 12.5px; cursor: pointer;">复制项目上下文</button></div>
+<button type="button" onClick="{{onEditPurpose}}" title="改成你自己的话" style="display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 0; border: 0; background: transparent; color: #dcdce0; font-family: inherit; font-size: 15px; text-align: left; cursor: pointer;">{{proj.purpose}}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6f7078" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+<div style="margin-top: 4px; font-size: 12px; color: #8d8e96;">{{proj.meta}}</div>
+</div>
+</div>
+
+<div style="max-width: 980px; margin: 0 auto; padding: 4px 44px 40px;">
+<section aria-label="对话">
+<div style="display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px;"><h2 style="margin: 0; font-size: 14px; font-weight: 600;">对话</h2></div>
+<div style="position: relative; padding-left: 18px;">
+<span style="position: absolute; left: 4px; top: 8px; bottom: 8px; width: 1px; background: #2c2c30;"></span>
+<sc-for list="{{progress}}" as="g" hint-placeholder-count="4">
+<sc-if value="{{g.isDay}}" hint-placeholder-val="{{false}}"><div style="position: relative; margin: 12px 0 4px; font-size: 11.5px; color: #6f7078;"><span style="position: absolute; left: -17px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: #131315; border: 1px solid #44444a;"></span>{{g.label}}</div></sc-if>
+<sc-if value="{{g.isItem}}" hint-placeholder-val="{{true}}">
+<div style="{{g.style}}">
+<button type="button" onClick="{{g.toggle}}" aria-expanded="{{g.open}}" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer;">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0;"><span title="{{g.full}}" style="flex: 1; min-width: 0; font-size: 13.5px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{g.title}}</span><span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: #6f7078; white-space: nowrap;"><span style="{{g.agentTag}}"><span style="{{g.agentDot}}"></span>{{g.agentName}}</span><span style="{{g.whenStyle}}">{{g.when}}</span><span>· {{g.turns}} 轮</span></span></div>
+<div style="margin: 2px 0 0 0; font-size: 12px; color: #8d8e96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{g.sub}}</div>
+</button>
+<sc-if value="{{g.hasKids}}" hint-placeholder-val="{{false}}">
+<div style="{{g.kidsStyle}}">
+<sc-for list="{{g.kids}}" as="ch" hint-placeholder-count="1">
+<div style="position: relative; display: flex; align-items: center; gap: 8px; height: 30px; padding-left: 24px; min-width: 0;">
+<span style="position: absolute; left: 7px; top: -2px; width: 12px; height: 17px; border-left: 1px solid #3c3c42; border-bottom: 1px solid #3c3c42; border-bottom-left-radius: 7px;"></span>
+<sc-if value="{{ch.more}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 7px; top: 15px; bottom: -2px; border-left: 1px solid #3c3c42;"></span></sc-if>
+<button type="button" onClick="{{ch.openIt}}" title="打开 {{ch.path}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer;"><span style="{{ch.badge}}">{{ch.ext}}</span><span style="flex-shrink: 1; min-width: 0; font-size: 12.5px; color: #dcdce0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ch.title}}</span><span style="flex-shrink: 2; min-width: 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: #6f7078; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ch.path}}</span><sc-if value="{{ch.hasRel}}" hint-placeholder-val="{{false}}"><span style="flex-shrink: 0; font-size: 11px; color: #6f7078;">{{ch.relLabel}}</span></sc-if></button>
+<button type="button" onClick="{{onReveal}}" aria-label="在 Finder 中显示" title="在 Finder 中显示" style="flex-shrink: 0; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; border: 0; background: transparent; color: #6f7078; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{false}}">
+<div style="margin: 10px 0 0 0; padding: 10px 12px; border-radius: 9px; background: #141416; border: 1px solid #26262a;">
+<div style="display: flex; font-size: 11.5px; color: #6f7078;"><span>{{g.agentName}} 最后的回复</span><span style="flex: 1;"></span><span>{{g.facts}}</span></div>
+<div style="{{g.replyStyle}}">{{g.reply}}</div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+<sc-if value="{{g.long}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{g.toggleFull}}" style="padding: 0; border: 0; background: transparent; color: #91b5ff; font-family: inherit; font-size: 12px; cursor: pointer;">{{g.moreLabel}}</button></sc-if>
+<span style="flex: 1;"></span>
+<div style="position: relative; flex-shrink: 0;">
+<div style="{{g.rm.wrapStyle}}"><button type="button" onClick="{{onResume}}" style="{{g.rm.mainStyle}}">接着做</button><button type="button" onClick="{{g.rm.toggle}}" aria-haspopup="menu" aria-expanded="{{g.rm.open}}" aria-label="换个 Agent 接着做或复制上下文" style="{{g.rm.caretStyle}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div>
+<sc-if value="{{g.rm.open}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 236px; padding: 6px; border-radius: 11px; background: #232326; border: 1px solid #38383d; box-shadow: 0 16px 48px #00000080; text-align: left;">
+<div style="padding: 4px 8px 4px; font-size: 11px; color: #6f7078;">换个 Agent 接着做</div>
+<sc-for list="{{g.rm.items}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><span style="{{mi.dot}}"></span>{{mi.label}}</button></sc-for>
+<div style="height: 1px; margin: 5px 4px; background: #34343a;"></div>
+<button type="button" role="menuitem" onClick="{{g.rm.copy}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>复制上下文</button>
+<div style="padding: 6px 8px 3px; font-size: 11px; line-height: 1.6; color: #6f7078;">带上你的第一句话、最近几轮和改过的文件，粘贴到任何 Agent 都能接着做。</div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</section>
+
+
+</div>
+</sc-if>
+
+<sc-if value="{{isConvos}}" hint-placeholder-val="{{false}}">
+<div style="max-width: 980px; margin: 0 auto; padding: 46px 44px 40px;">
+<div style="display: flex; align-items: baseline; gap: 10px;"><h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.8px;">对话</h1><span style="font-size: 12.5px; color: #6f7078;">{{convTotal}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px; margin: 18px 0 6px;">
+<label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 11px; border-radius: 9px; background: #19191c; border: 1px solid #2f2f33; color: #6f7078;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{cq}}" onChange="{{onConvQuery}}" placeholder="搜索你说过的话" aria-label="搜索对话" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #eeeef0; font-family: inherit; font-size: 13px; outline: none; padding: 0;"></label>
+<div style="position: relative;">
+<button type="button" aria-haspopup="menu" aria-expanded="{{cpMenu.open}}" onClick="{{cpMenu.toggle}}" style="{{cpMenu.style}}"><sc-if value="{{cpMenu.hasDot}}" hint-placeholder-val="{{false}}"><span style="{{cpMenu.dot}}"></span></sc-if>{{cpMenu.label}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{cpMenu.open}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: 34px; right: 0; z-index: 5; width: 220px; padding: 6px; border-radius: 11px; background: #232326; border: 1px solid #38383d; box-shadow: 0 16px 48px #00000080;">
+<label style="display: flex; align-items: center; gap: 7px; height: 28px; margin: 2px 2px 6px; padding: 0 9px; border-radius: 7px; background: #161618; border: 1px solid #2f2f33; color: #6f7078;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="font-size: 12px;">找项目</span></label>
+<sc-for list="{{cpMenu.options}}" as="o" hint-placeholder-count="4">
+<button type="button" role="menuitemradio" aria-checked="{{o.on}}" onClick="{{o.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><sc-if value="{{o.hasDot}}" hint-placeholder-val="{{true}}"><span style="{{o.dot}}"></span></sc-if><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{o.label}}</span><span style="font-size: 11.5px; color: #6f7078;">{{o.count}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#91b5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="position: relative;">
+<button type="button" aria-haspopup="menu" aria-expanded="{{caMenu.open}}" onClick="{{caMenu.toggle}}" style="{{caMenu.style}}"><sc-if value="{{caMenu.hasDot}}" hint-placeholder-val="{{false}}"><span style="{{caMenu.dot}}"></span></sc-if>{{caMenu.label}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{caMenu.open}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: 34px; right: 0; z-index: 5; width: 220px; padding: 6px; border-radius: 11px; background: #232326; border: 1px solid #38383d; box-shadow: 0 16px 48px #00000080;">
+<label style="display: flex; align-items: center; gap: 7px; height: 28px; margin: 2px 2px 6px; padding: 0 9px; border-radius: 7px; background: #161618; border: 1px solid #2f2f33; color: #6f7078;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="font-size: 12px;">找 Agent</span></label>
+<sc-for list="{{caMenu.options}}" as="o" hint-placeholder-count="4">
+<button type="button" role="menuitemradio" aria-checked="{{o.on}}" onClick="{{o.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><sc-if value="{{o.hasDot}}" hint-placeholder-val="{{true}}"><span style="{{o.dot}}"></span></sc-if><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{o.label}}</span><span style="font-size: 11.5px; color: #6f7078;">{{o.count}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#91b5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{hasConvFilter}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-size: 12px; color: #8d8e96;">{{convCountLabel}}<button type="button" onClick="{{clearConvFilter}}" style="padding: 0; border: 0; background: transparent; color: #91b5ff; font-family: inherit; font-size: 12px; cursor: pointer;">清除筛选</button></div></sc-if>
+<sc-for list="{{convGroups}}" as="cg" hint-placeholder-count="2">
+<div style="margin-top: 18px;">
+<div style="font-size: 12px; color: #a7a8b0; margin-bottom: 4px;">{{cg.label}}</div>
+<div style="border-top: 1px solid #222225;">
+<sc-for list="{{cg.items}}" as="r" hint-placeholder-count="3">
+<div style="{{r.outerStyle}}">
+<div onMouseEnter="{{r.hoverIn}}" onMouseLeave="{{rowOut}}" style="{{r.rowStyle}}">
+<button type="button" onClick="{{r.goProject}}" title="{{r.full}}" style="flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer;">
+<span style="display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.title}}</span>
+<span style="display: block; margin-top: 2px; font-size: 12px; color: #8d8e96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.sub}}</span>
+</button>
+<span style="flex-shrink: 0; width: 140px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8d8e96; white-space: nowrap; overflow: hidden;"><span style="{{r.pdot}}"></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis;">{{r.project}}</span></span>
+<span style="flex-shrink: 0; width: 104px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8d8e96; white-space: nowrap;"><span style="{{r.adot}}"></span>{{r.agent}}</span>
+<span style="{{r.whenStyle}}">{{r.when}}</span>
+<div style="position: relative; flex-shrink: 0;">
+<div style="{{r.rm.wrapStyle}}"><button type="button" onClick="{{onResume}}" style="{{r.rm.mainStyle}}">接着做</button><button type="button" onClick="{{r.rm.toggle}}" aria-haspopup="menu" aria-expanded="{{r.rm.open}}" aria-label="换个 Agent 接着做或复制上下文" style="{{r.rm.caretStyle}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div>
+<sc-if value="{{r.rm.open}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 236px; padding: 6px; border-radius: 11px; background: #232326; border: 1px solid #38383d; box-shadow: 0 16px 48px #00000080; text-align: left;">
+<div style="padding: 4px 8px 4px; font-size: 11px; color: #6f7078;">换个 Agent 接着做</div>
+<sc-for list="{{r.rm.items}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><span style="{{mi.dot}}"></span>{{mi.label}}</button></sc-for>
+<div style="height: 1px; margin: 5px 4px; background: #34343a;"></div>
+<button type="button" role="menuitem" onClick="{{r.rm.copy}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>复制上下文</button>
+<div style="padding: 6px 8px 3px; font-size: 11px; line-height: 1.6; color: #6f7078;">带上你的第一句话、最近几轮和改过的文件，粘贴到任何 Agent 都能接着做。</div>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{r.hasKids}}" hint-placeholder-val="{{false}}">
+<div style="{{r.kidsStyle}}">
+<sc-for list="{{r.kids}}" as="ch" hint-placeholder-count="1">
+<div style="position: relative; display: flex; align-items: center; gap: 8px; height: 30px; padding-left: 24px; min-width: 0;">
+<span style="position: absolute; left: 7px; top: -2px; width: 12px; height: 17px; border-left: 1px solid #3c3c42; border-bottom: 1px solid #3c3c42; border-bottom-left-radius: 7px;"></span>
+<sc-if value="{{ch.more}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 7px; top: 15px; bottom: -2px; border-left: 1px solid #3c3c42;"></span></sc-if>
+<button type="button" onClick="{{ch.openIt}}" title="打开 {{ch.path}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer;"><span style="{{ch.badge}}">{{ch.ext}}</span><span style="flex-shrink: 1; min-width: 0; font-size: 12.5px; color: #dcdce0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ch.title}}</span><span style="flex-shrink: 2; min-width: 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: #6f7078; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ch.path}}</span><sc-if value="{{ch.hasRel}}" hint-placeholder-val="{{false}}"><span style="flex-shrink: 0; font-size: 11px; color: #6f7078;">{{ch.relLabel}}</span></sc-if></button>
+<button type="button" onClick="{{onReveal}}" aria-label="在 Finder 中显示" title="在 Finder 中显示" style="flex-shrink: 0; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; border: 0; background: transparent; color: #6f7078; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{noConvs}}" hint-placeholder-val="{{false}}"><div style="margin-top: 24px; padding: 28px 16px; border: 1px dashed #333338; border-radius: 12px; text-align: center; font-size: 13px; color: #a7a8b0;">没有符合条件的对话</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isArtifacts}}" hint-placeholder-val="{{false}}">
+<div style="max-width: 900px; margin: 0 auto; padding: 46px 44px 40px;">
+<h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.8px;">资料</h1>
+<div style="margin-top: 4px; font-size: 13px; color: #a7a8b0;">Agent 写出来给你看的文档、网页、表格和图片。代码改动留在对话里。</div>
+<div style="display: flex; align-items: center; gap: 8px; margin: 18px 0 6px;">
+<label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 11px; border-radius: 9px; background: #19191c; border: 1px solid #2f2f33; color: #6f7078;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{aq}}" onChange="{{onArtQuery}}" placeholder="搜索资料标题或文件名" aria-label="搜索资料" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #eeeef0; font-family: inherit; font-size: 13px; outline: none; padding: 0;"></label>
+<div style="position: relative;">
+<button type="button" aria-haspopup="menu" aria-expanded="{{projMenu.open}}" onClick="{{projMenu.toggle}}" style="{{projMenu.style}}"><sc-if value="{{projMenu.hasDot}}" hint-placeholder-val="{{false}}"><span style="{{projMenu.dot}}"></span></sc-if>{{projMenu.label}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{projMenu.open}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: 34px; right: 0; z-index: 5; width: 220px; padding: 6px; border-radius: 11px; background: #232326; border: 1px solid #38383d; box-shadow: 0 16px 48px #00000080;">
+<label style="display: flex; align-items: center; gap: 7px; height: 28px; margin: 2px 2px 6px; padding: 0 9px; border-radius: 7px; background: #161618; border: 1px solid #2f2f33; color: #6f7078;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="font-size: 12px;">找项目</span></label>
+<sc-for list="{{projMenu.options}}" as="o" hint-placeholder-count="4">
+<button type="button" role="menuitemradio" aria-checked="{{o.on}}" onClick="{{o.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><sc-if value="{{o.hasDot}}" hint-placeholder-val="{{true}}"><span style="{{o.dot}}"></span></sc-if><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{o.label}}</span><span style="font-size: 11.5px; color: #6f7078;">{{o.count}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#91b5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="position: relative;">
+<button type="button" aria-haspopup="menu" aria-expanded="{{kindMenu.open}}" onClick="{{kindMenu.toggle}}" style="{{kindMenu.style}}">{{kindMenu.label}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{kindMenu.open}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: 34px; right: 0; z-index: 5; width: 220px; padding: 6px; border-radius: 11px; background: #232326; border: 1px solid #38383d; box-shadow: 0 16px 48px #00000080;">
+
+<sc-for list="{{kindMenu.options}}" as="o" hint-placeholder-count="4">
+<button type="button" role="menuitemradio" aria-checked="{{o.on}}" onClick="{{o.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><sc-if value="{{o.hasDot}}" hint-placeholder-val="{{true}}"><span style="{{o.dot}}"></span></sc-if><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{o.label}}</span><span style="font-size: 11.5px; color: #6f7078;">{{o.count}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#91b5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{hasArtFilter}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-size: 12px; color: #8d8e96;">{{artCountLabel}}<button type="button" onClick="{{clearArtFilter}}" style="padding: 0; border: 0; background: transparent; color: #91b5ff; font-family: inherit; font-size: 12px; cursor: pointer;">清除筛选</button></div></sc-if>
+<sc-for list="{{gallery}}" as="sh" hint-placeholder-count="2">
+<div style="margin-top: 18px;">
+<div style="font-size: 12px; color: #a7a8b0; margin-bottom: 4px;">{{sh.label}}</div>
+<div style="border-top: 1px solid #222225;">
+<sc-for list="{{sh.items}}" as="a" hint-placeholder-count="3">
+<div style="{{a.listRow}}">
+<div style="display: flex; align-items: center; gap: 12px;">
+<span style="{{a.icon}}">{{a.ext}}</span>
+<div onMouseEnter="{{a.hoverIn}}" onMouseLeave="{{hoverOut}}" style="flex: 1; min-width: 0; position: relative;">
+<button type="button" onClick="{{a.openIt}}" onFocus="{{a.hoverIn}}" onBlur="{{hoverOut}}" aria-describedby="{{a.tipId}}" style="display: block; max-width: 100%; padding: 6px 0; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer;">
+<span style="display: flex; align-items: baseline; gap: 8px; min-width: 0;"><span style="min-width: 0; font-size: 13.5px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{a.title}}</span><span style="flex-shrink: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: #6f7078; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{a.pathLine}}</span></span>
+</button>
+<sc-if value="{{a.tip}}" hint-placeholder-val="{{false}}">
+<div role="tooltip" id="{{a.tipId}}" style="position: absolute; top: calc(100% + 6px); left: -8px; z-index: 20; width: max-content; max-width: 340px; box-sizing: border-box; padding: 10px 13px 11px; border-radius: 10px; background: #252529; border: 1px solid #3a3a40; box-shadow: 0 18px 48px #000000a6, 0 2px 6px #00000066; pointer-events: none;">
+<span style="position: absolute; top: -6px; left: 22px; width: 10px; height: 10px; background: #252529; border-left: 1px solid #3a3a40; border-top: 1px solid #3a3a40; transform: rotate(45deg);"></span>
+<div style="font-size: 11px; color: #8d8e96;">最后一次改它时，你说的</div>
+<div style="{{a.quoteStyle}}">{{a.fromQuote}}</div>
+</div>
+</sc-if>
+</div>
+<span style="flex-shrink: 0; width: 150px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8d8e96; white-space: nowrap; overflow: hidden;"><span style="{{a.projDot}}"></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis;">{{a.project}}</span></span>
+<span style="flex-shrink: 0; width: 120px; font-size: 12px; color: #6f7078; white-space: nowrap;">{{a.agentDay}}</span>
+<sc-if value="{{a.hasRel}}" hint-placeholder-val="{{false}}"><span onMouseEnter="{{a.relIn}}" onMouseLeave="{{relOut}}" style="position: relative; flex-shrink: 0; display: inline-flex;"><button type="button" onClick="{{a.toggleTree}}" onFocus="{{a.relIn}}" onBlur="{{relOut}}" aria-expanded="{{a.treeOpen}}" aria-label="{{a.relTitle}}" style="{{a.relStyle}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1 1M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1-1"></path></svg>{{a.relCount}}</button><sc-if value="{{a.relTip}}" hint-placeholder-val="{{false}}"><span role="tooltip" style="position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 20; padding: 4px 8px; border-radius: 6px; background: #34343a; border: 1px solid #44444b; box-shadow: 0 6px 18px #00000066; color: #e4e4e8; font-size: 11.5px; line-height: 1.5; white-space: nowrap; pointer-events: none;">{{a.relTitle}}</span></sc-if></span></sc-if>
+<sc-if value="{{a.noRel}}" hint-placeholder-val="{{true}}"><span style="flex-shrink: 0; width: 40px;"></span></sc-if>
+<button type="button" onClick="{{onReveal}}" aria-label="在 Finder 中显示" title="在 Finder 中显示" style="flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; border: 0; background: transparent; color: #8d8e96; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"></path></svg></button>
+<button type="button" onClick="{{onResume}}" aria-label="回到这次对话" title="回到这次对话" style="flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; border: 0; background: transparent; color: #8d8e96; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"></path></svg></button>
+</div>
+<sc-if value="{{a.treeOpen}}" hint-placeholder-val="{{false}}">
+<div style="margin: 6px 0 4px 46px; padding: 4px; border-radius: 10px; background: #161618; border: 1px solid #26262a;">
+<div style="display: flex; align-items: center; padding: 4px 8px 6px; font-size: 11.5px; color: #6f7078;">{{a.relTitle}}<span style="flex: 1;"></span><button type="button" onClick="{{a.toggleTree}}" style="padding: 0; border: 0; background: transparent; color: #8d8e96; font-family: inherit; font-size: 11.5px; cursor: pointer;">收起</button></div>
+<div style="max-height: 196px; overflow: auto;">
+<sc-for list="{{a.relItems}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 4px 0 8px; border-radius: 7px;">
+<span style="flex-shrink: 0; width: 34px; font-size: 9px; font-weight: 700; letter-spacing: 0.3px; color: #6f7078;">{{r.ext}}</span>
+<button type="button" onClick="{{r.openIt}}" title="打开" style="flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; color: #c9cad0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;"><span style="color: #6f7078;">{{r.dir}}</span>{{r.base}}</button>
+<button type="button" onClick="{{onReveal}}" aria-label="在 Finder 中显示" title="在 Finder 中显示" style="flex-shrink: 0; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; border: 0; background: transparent; color: #6f7078; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{noGallery}}" hint-placeholder-val="{{false}}"><div style="margin-top: 24px; padding: 28px 16px; border: 1px dashed #333338; border-radius: 12px; text-align: center; font-size: 13px; color: #a7a8b0;">没有符合条件的资料</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isPrompts}}" hint-placeholder-val="{{false}}">
+<div style="max-width: 820px; margin: 0 auto; padding: 46px 44px 40px;">
+<div style="display: flex; align-items: baseline; gap: 10px;"><h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.8px;">我的提示词</h1><span style="font-size: 12.5px; color: #6f7078;">{{promptTotal}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px; margin: 18px 0 6px;">
+<label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 11px; border-radius: 9px; background: #19191c; border: 1px solid #2f2f33; color: #6f7078;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{q}}" onChange="{{onQuery}}" placeholder="搜索你说过的话" aria-label="搜索提示词" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #eeeef0; font-family: inherit; font-size: 13px; outline: none; padding: 0;"></label>
+<div style="position: relative;">
+<button type="button" aria-haspopup="menu" aria-expanded="{{pMenu.open}}" onClick="{{pMenu.toggle}}" style="{{pMenu.style}}"><sc-if value="{{pMenu.hasDot}}" hint-placeholder-val="{{false}}"><span style="{{pMenu.dot}}"></span></sc-if>{{pMenu.label}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{pMenu.open}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: 34px; right: 0; z-index: 5; width: 220px; padding: 6px; border-radius: 11px; background: #232326; border: 1px solid #38383d; box-shadow: 0 16px 48px #00000080;">
+<label style="display: flex; align-items: center; gap: 7px; height: 28px; margin: 2px 2px 6px; padding: 0 9px; border-radius: 7px; background: #161618; border: 1px solid #2f2f33; color: #6f7078;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="font-size: 12px;">找项目</span></label>
+<sc-for list="{{pMenu.options}}" as="o" hint-placeholder-count="4">
+<button type="button" role="menuitemradio" aria-checked="{{o.on}}" onClick="{{o.go}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: #dcdce0; font-family: inherit; font-size: 12.5px; text-align: left; cursor: pointer;"><sc-if value="{{o.hasDot}}" hint-placeholder-val="{{true}}"><span style="{{o.dot}}"></span></sc-if><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{o.label}}</span><span style="font-size: 11.5px; color: #6f7078;">{{o.count}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#91b5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{hasPFilter}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-size: 12px; color: #8d8e96;">{{resultLabel}}<button type="button" onClick="{{clearQuery}}" style="padding: 0; border: 0; background: transparent; color: #91b5ff; font-family: inherit; font-size: 12px; cursor: pointer;">清除筛选</button></div></sc-if>
+<div role="tablist" aria-label="分区" style="display: flex; gap: 22px; margin-top: 10px; border-bottom: 1px solid #252528;">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.go}}" style="{{tb.style}}">{{tb.label}}<span style="margin-left: 6px; font-weight: 400; color: #6f7078;">{{tb.count}}</span></button></sc-for>
+</div>
+<sc-if value="{{showFreqHint}}" hint-placeholder-val="{{true}}"></sc-if>
+
+
+
+<sc-for list="{{pGroups}}" as="pg" hint-placeholder-count="2">
+<sc-if value="{{pg.hasLabel}}" hint-placeholder-val="{{true}}"><div style="margin: 18px 0 4px; font-size: 12px; color: #a7a8b0;">{{pg.label}}</div></sc-if>
+<div style="{{pg.listStyle}}">
+<sc-for list="{{pg.items}}" as="p" hint-placeholder-count="4">
+<div style="padding: 12px 4px; border-bottom: 1px solid #252528;">
+<div style="display: flex; gap: 12px; align-items: flex-start;">
+<sc-if value="{{p.isFreq}}" hint-placeholder-val="{{false}}"><span title="{{p.badgeTip}}" style="flex-shrink: 0; min-width: 36px; height: 22px; margin-top: 1px; box-sizing: border-box; padding: 0 7px; border-radius: 6px; background: #91b5ff14; border: 1px solid #91b5ff33; color: #91b5ff; font-size: 11.5px; line-height: 20px; text-align: center; white-space: nowrap;">{{p.countLabel}}</span></sc-if>
+<sc-if value="{{p.notFreq}}" hint-placeholder-val="{{true}}"><span style="{{p.dot}}"></span></sc-if>
+<div style="flex: 1; min-width: 0;">
+<p title="{{p.full}}" style="{{p.textStyle}}">{{p.text}}</p>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 11.5px; color: #6f7078; white-space: nowrap; min-width: 0;">
+<span style="min-width: 0; overflow: hidden; text-overflow: ellipsis;">{{p.meta}}</span>
+<sc-if value="{{p.long}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{p.toggle}}" style="flex-shrink: 0; padding: 0; border: 0; background: transparent; color: #91b5ff; font-family: inherit; font-size: 11.5px; cursor: pointer;">{{p.moreLabel}}</button></sc-if>
+<sc-if value="{{p.hasVariants}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{p.toggleVar}}" style="flex-shrink: 0; padding: 0; border: 0; background: transparent; color: #91b5ff; font-family: inherit; font-size: 11.5px; cursor: pointer;">{{p.varLabel}}</button></sc-if>
+</div>
+<sc-if value="{{p.varOpen}}" hint-placeholder-val="{{false}}">
+<div style="margin-top: 8px; padding: 6px 10px; border-left: 2px solid #2f2f33;">
+<sc-for list="{{p.variants}}" as="v" hint-placeholder-count="2"><div style="padding: 2px 0; font-size: 12.5px; color: #a7a8b0;">{{v.t}}</div></sc-for>
+</div>
+</sc-if>
+</div>
+<button type="button" onClick="{{p.star}}" aria-pressed="{{p.starred}}" aria-label="{{p.pinLabel}}" title="{{p.pinLabel}}" style="{{p.starStyle}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="{{p.starFill}}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3.5 3.5h-11L10 10z"></path><path d="M12 13.5V20" fill="none"></path></svg></button>
+<button type="button" onClick="{{p.copy}}" aria-label="复制提示词" title="复制" style="flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; border: 0; background: transparent; color: #a7a8b0; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{noPrompts}}" hint-placeholder-val="{{false}}"><div style="margin-top: 18px; padding: 28px 16px; border: 1px dashed #333338; border-radius: 12px; text-align: center;"><div style="font-size: 13.5px; color: #dcdce0;">{{emptyTitle}}</div><div style="margin-top: 2px; font-size: 12px; color: #6f7078;">{{emptySub}}</div></div></sc-if>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 10px; background: #303138; color: #eeeef0; font-size: 13px; box-shadow: 0 12px 40px #00000066; white-space: nowrap;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#78c7a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'artifacts', filter: 'all', kind: 'all', range: 'day', tab: 'all', pfilter: 'all', q: '', aq: '', cq: '', strip: 0, recentMode: 'projects', cfilter: 'all', cagent: 'all', rowHover: '', menu: '', hover: '', relHover: '', agentTip: false, chart: null, open: {}, full: {}, tree: {}, pOpen: {}, vOpen: {}, stars: { 'c9-first': true, 'c12-first': true }, unpinned: {}, toast: '' };
+    this.projects = {
+      p1: { name: 'catch-playground', color: '#8b70d0', purpose: '把 Claude Code 和 Codex 的会话收在一起的轻量版 Catch', since: '11 月 3 日开始', last: '16:20', lastLong: '18 分钟前',
+        day: { c: [0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 2], x: [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 3] },
+        week: { c: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 5], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4] },
+        month: { c: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7] } },
+      p2: { name: 'catch', color: '#467ff0', purpose: 'Catch 桌面端的打包与发布', since: '9 月 30 日开始', last: '16:10', lastLong: '28 分钟前',
+        day: { c: [2, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1], x: [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1] },
+        week: { c: [0, 0, 0, 0, 4, 5, 7, 6, 5, 7, 4, 6], x: [0, 0, 0, 0, 1, 3, 2, 3, 2, 1, 3, 3] },
+        month: { c: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 22, 20], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9, 8] } },
+      p3: { name: 'research', color: '#cc657e', purpose: '竞品和记忆类产品的调研笔记', since: '10 月 21 日开始', last: '10:02', lastLong: '今天 10:02',
+        day: { c: [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+        week: { c: [0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 2, 2], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+        month: { c: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] } },
+      // 默认分组：没有项目目录的对话（在主目录、桌面等地方发起的）都先归到这里，可在设置里归到项目
+      p0: { name: '未归类', color: '#6f7078', loose: true, purpose: '没有项目目录的对话，在设置里可以归到某个项目', since: '', last: '12:20', lastLong: '今天 12:20',
+        day: { c: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0] },
+        week: { c: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] },
+        month: { c: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], x: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] } }
+    };
+    // 读取的 Agent：列表可以无限加，侧栏只显示前 3 个色点 + 数量
+    this.agents = [
+      { name: 'Claude Code', color: '#f0a58a', status: '已同步', ok: true },
+      { name: 'Codex', color: '#7fd1c0', status: '已同步', ok: true },
+      { name: 'Gemini CLI', color: '#a99bf2', status: '还没有对话', ok: true, idle: true },
+      { name: 'Grok', color: '#d4d4da', status: '2 个记录读不了', ok: false }
+    ];
+    // 词云：从你 24 小时内说过的话里按规则切词（文件名、英文词、常用中文词组，去掉停用词），不用模型；字号 = 提到它的对话数
+    this.cloudTerms = [
+      ['测试', ['c11', 'c3', 'c4']], ['Codex 适配器', ['c10', 'c4']], ['Windows 打包', ['c2', 'c13']], ['截图', ['c6', 'c13']],
+      ['流式读取', ['c10']], ['资料列表', ['c11']], ['登录页', ['c6']], ['深色模式', ['c6']], ['主窗口', ['c1']], ['路由', ['c1']],
+      ['会话时间', ['c3']], ['跨天', ['c3']], ['竞品 issue', ['c5']], ['导出表格', ['c5']], ['设计稿', ['c12']], ['设计思路', ['c12']],
+      ['会话样本', ['c4']], ['代码签名', ['c2']]
+    ];
+    this.kinds = {
+      doc: { label: '文档', color: '#91b5ff' },
+      web: { label: '网页', color: '#b59cf0' },
+      sheet: { label: '表格', color: '#78c7a0' },
+      image: { label: '图片', color: '#dfba7c' }
+    };
+    this.convos = [
+      { id: 'c10', mins: 18, p: 'p1', agent: 'cx', day: '今天', time: '16:20', ago: '18 分钟前', turns: 4, files: 2, arts: ['a3'],
+        first: '把 Codex 适配器改成流式读取，超过 50MB 的会话文件不要一次读进内存，先写个方案给我看。', last: '',
+        reply: '方案写在 docs/adapter-streaming.md。正在把 readFileSync 换成逐行读取的 stream，先处理 response_item 事件……' },
+      { id: 'c11', mins: 26, p: 'p1', agent: 'cc', day: '今天', time: '16:12', ago: '26 分钟前', turns: 7, files: 2, arts: [],
+        first: '项目页的资料列表按今天、昨天、更早分组。', last: '跑一下测试',
+        reply: '分组已加上，测试通过。' },
+      { id: 'c6', mins: 28, p: 'p2', agent: 'cc', day: '今天', time: '16:10', ago: '28 分钟前', turns: 34, files: 2, arts: ['a8'],
+        first: '登录页只保留“使用 Google 继续”，去掉邀请码输入框。', last: '深色模式下按钮边框太亮，调暗一点，截图给我看',
+        reply: '边框改用 --line，和其他按钮一致。截图在 screenshots/login-dark.png。' },
+      { id: 'c2', mins: 68, p: 'p2', agent: 'cx', day: '今天', time: '15:30', ago: '1 小时前', turns: 15, files: 1, arts: [],
+        first: 'Windows 打包脚本里有重复步骤，帮我合并一下，再加上代码签名的占位步骤。', last: '跑一下打包看看能不能过',
+        reply: 'Error: Cannot find module \'electron-builder/out/targets/nsis\'。打包在安装依赖之后失败，原因可能是合并步骤时把 npm ci 移到了缓存恢复之前，导致缓存覆盖了新装的依赖。' },
+      { id: 'c1', mins: 153, p: 'p1', agent: 'cc', day: '今天', time: '14:05', ago: '', turns: 12, files: 6, arts: [],
+        first: '主窗口改成三栏：左侧导航、中间会话列表、右侧详情，样式沿用 style.css 的 token。窄窗口（小于 960px）时详情覆盖在列表上，加一个返回按钮；另外顺便把 router.ts 里旧的 /sessions 路由删掉，别影响已有的深链接。',
+        last: '窄窗口时详情覆盖在列表上，加一个返回按钮，顺便把旧路由删掉',
+        reply: '好的，我先处理窄窗口的覆盖层。MainWindow.tsx 里新增了 isNarrow 状态，监听窗口宽度，小于 960px 时把详情改成绝对定位覆盖在列表上，并在详情顶部加了返回按钮。接下来删除 router.ts 里的 /sessions 路由：我检查了所有引用，Sidebar.tsx 和两处深链接测试还在用这个路径，需要先把它们改到新的 /projects/:id 路由，否则旧链接会 404。正在修改 tests/main-window.test.tsx 中的两个用例……' },
+      { id: 'c20', mins: 258, p: 'p0', agent: 'cc', day: '今天', time: '12:20', ago: '', turns: 3, files: 1, arts: [],
+        first: '帮我写个脚本，把桌面上的截图按拍摄日期重命名。', last: '只处理 png',
+        reply: '脚本放在 ~/rename-shots.sh，只匹配 .png，先列出要改的名字，确认后再执行。' },
+      { id: 'c3', mins: 318, p: 'p1', agent: 'cx', day: '今天', time: '11:20', ago: '', turns: 8, files: 2, arts: [],
+        first: '列表里的会话时间差了 8 小时，帮我查一下解析逻辑。', last: '补一条跨天的测试',
+        reply: '已补上跨天和夏令时两个用例，三次测试都通过。' },
+      { id: 'c5', mins: 396, p: 'p3', agent: 'cc', day: '今天', time: '10:02', ago: '', turns: 21, files: 2, arts: ['a4', 'a5'],
+        first: '分析两个竞品的用户 issue，归纳最常见的问题，压缩成五条。', last: '原始数据也导出一份表格',
+        reply: '五条归纳写在 competitors.md，原始 issue 导出到 data/issues.csv。' },
+      { id: 'c4', mins: 418, p: 'p1', agent: 'cx', day: '今天', time: '09:40', ago: '', turns: 6, files: 4, arts: [],
+        first: '给 Codex 适配器加几份不同版本的会话样本：\n```json\n{"type":"session_meta","payload":{"id":"0193…","cwd":"/Users/me/catch"}}\n{"type":"response_item","payload":{"role":"user"}}\n```\n然后跑一遍测试。', last: '',
+        reply: '新增三份样本，测试全部通过。' },
+      { id: 'c21', mins: 1148, p: 'p0', agent: 'cx', day: '昨天', time: '21:30', ago: '', turns: 4, files: 0, arts: [],
+        first: '这段 nginx 配置为什么一直 502？', last: '改完怎么验证',
+        reply: 'upstream 指向 127.0.0.1:3000，服务实际监听 3001。改完用 nginx -t 检查后 reload。' },
+      { id: 'c12', mins: 1268, p: 'p1', agent: 'cc', day: '昨天', time: '19:30', ago: '', turns: 46, files: 14, arts: ['a2'],
+        first: '按 Catch 的设计规范出一版设计稿：首页、项目页、资料、提示词、快速面板（Mac 和 Windows）、首次启动、设置、空状态，每个界面都要能点击；颜色用深色 token，主按钮用渐变胶囊，Agent 用橙点和青点区分；示例内容标明是示意，不要编造真实数据；每个界面下方写上设计思路，说明它回答用户的什么问题、放了什么、不放什么。',
+        last: '每个界面下方补上设计思路', reply: '已补上 9 个界面的设计思路，入口是 design/ui-demo/index.html。' },
+      { id: 'c13', mins: 1413, p: 'p2', agent: 'cx', day: '昨天', time: '17:05', ago: '', turns: 11, files: 6, arts: ['a7'],
+        first: 'Windows 打包这周失败了好几次，整理一下原因，出一份带截图的 HTML 报告。', last: '截图放进报告里',
+        reply: '报告在 reports/windows-build/index.html，附了 4 张失败截图。' },
+      { id: 'c7', mins: 1578, p: 'p2', agent: 'cc', day: '昨天', time: '14:20', ago: '', turns: 9, files: 2, arts: [],
+        first: '菜单栏图标在深色模式下是灰的，看看是不是没用模板图。', last: '',
+        reply: '已按平台区分处理。' },
+      { id: 'c8', mins: 2873, p: 'p3', agent: 'cc', day: '周一', time: '16:45', ago: '', turns: 27, files: 1, arts: ['a6'],
+        first: 'save_note 重复调用会写出重复笔记，设计一个幂等方案。', last: '列出需要的测试用例',
+        reply: '方案和 7 个测试用例写在 save-note.md，包括并发写入和外部编辑冲突。' },
+      { id: 'c9', mins: 4103, p: 'p1', agent: 'cc', day: '周日', time: '20:15', ago: '', turns: 31, files: 2, arts: ['a1'],
+        first: '请你以产品经理的视角，输出成一份成文的、严格的、正式的 PRD', last: '数据源可能还有其他 agent，不一定只有 claude code 和 codex',
+        reply: 'PRD 已更新，数据源改为可扩展的适配器列表。' }
+    ];
+    this.arts = {
+      a1: { kind: 'doc', title: 'Catch Playground MVP 产品需求文档', path: 'docs/PRD.md',
+        lines: ['1. 背景：同一个项目分散在多个 Agent 里', '2. 目标用户与核心场景', '3. 功能需求 FR-01 ~ FR-30'] },
+      a2: { kind: 'web', title: 'Catch v1 设计稿', path: 'design/ui-demo/index.html', entry: 'index.html',
+        rel: ['notes.md', 'boards/Main.dc.html', 'boards/Project.dc.html', 'boards/Artifacts.dc.html', 'boards/Prompts.dc.html', 'boards/QuickPanelMac.dc.html', 'boards/QuickPanelWin.dc.html', 'boards/Onboarding.dc.html', 'boards/Settings.dc.html', 'boards/States.dc.html', 'assets/logo.svg', 'assets/canvas.css', 'assets/support.js'] },
+      a3: { kind: 'doc', byFirst: true, title: 'Codex 适配器流式读取方案', path: 'docs/adapter-streaming.md',
+        lines: ['问题：超过 50MB 的会话文件一次读进内存', '方案：逐行读取 response_item 事件', '兼容：旧格式继续一次性解析'] },
+      a4: { kind: 'doc', byFirst: true, title: '竞品用户 issue：最常见的五个问题', path: 'competitors.md',
+        lines: ['1. 同步卡住时没有进度提示', '2. 找不到之前的对话', '3. 导出的格式不统一'] },
+      a5: { kind: 'sheet', title: 'issues.csv', path: 'data/issues.csv', sub: '214 行',
+        rows: [['编号', '标题', '标签'], ['412', '同步卡在 99%', 'sync'], ['398', '搜不到旧对话', 'search'], ['377', '导出 md 乱码', 'export']] },
+      a6: { kind: 'doc', title: 'save_note 幂等方案', path: 'save-note.md',
+        lines: ['用 note_id 加内容哈希判断重复', '并发写入以先到的为准', '外部编辑冲突时保留两份并提示'] },
+      a7: { kind: 'web', title: 'Windows 打包问题排查', path: 'reports/windows-build/index.html', entry: 'index.html',
+        rel: ['shots/1-npm-ci.png', 'shots/2-cache.png', 'shots/3-nsis.png', 'shots/4-sign.png', 'style.css'] },
+      a8: { kind: 'image', title: '登录页 · 深色模式', path: 'screenshots/login-dark.png', sub: '1440 × 900' }
+    };
+    this.frequent = [
+      { id: 'f1', text: '跑一下测试，失败的话先告诉我原因再改', count: 14, last: '今天 16:12', ps: ['p1', 'p2'], variants: ['跑一下测试', '跑测试，失败了先说原因', '测试跑一遍看看'] },
+      { id: 'f2', text: '按 CLAUDE.md 的规则更新 status 和 CHANGELOG，然后提交并推送到 main', count: 9, last: '今天 11:20', ps: ['p1', 'p2'], variants: ['更新 status 和 CHANGELOG 后提交', '提交并推送到 main'] },
+      { id: 'f3', text: '用中文回答，先给结论，再给理由', count: 7, last: '昨天', ps: ['p1', 'p2', 'p3'], variants: ['中文回答，先说结论'] },
+      { id: 'f4', text: '截图给我看一下效果，有问题直接改', count: 5, last: '今天 16:10', ps: ['p2', 'p1'], variants: [] },
+      { id: 'f5', text: '请你以产品经理的视角，输出成一份成文的、严格的、正式的 PRD', count: 3, last: '周日', ps: ['p1'], variants: ['以产品经理视角写一份正式 PRD'] }
+    ];
+  }
+
+  flash(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2200);
+  }
+
+  dot(p, size) {
+    const s = size || 8;
+    return 'width: ' + s + 'px; height: ' + s + 'px; flex-shrink: 0; border-radius: ' + Math.round(s / 3.5) + 'px; background: ' + this.projects[p].color + ';';
+  }
+
+  agentDot(a) {
+    return 'width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: ' + (a === 'cc' ? '#f0a58a' : '#7fd1c0') + ';';
+  }
+
+  agentName(a) { return a === 'cc' ? 'Claude Code' : 'Codex'; }
+
+  agentTag(a) {
+    const c = a === 'cc' ? ['#f0a58a', '#f0a58a14', '#f0a58a33'] : ['#7fd1c0', '#7fd1c014', '#7fd1c033'];
+    return 'display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap; color: ' + c[0] + '; background: ' + c[1] + '; border: 1px solid ' + c[2] + ';';
+  }
+
+  oneLine(text) {
+    return text
+      .replace(/```[\s\S]*?```/g, (m) => ' ‹代码 ' + Math.max(1, m.split('\n').length - 2) + ' 行› ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  convo(id) { return this.convos.filter((c) => c.id === id)[0]; }
+
+  extOf(a) {
+    const f = a.entry || a.path;
+    return (f.split('.').pop() || '').toUpperCase();
+  }
+
+  badge(kind) {
+    const col = this.kinds[kind].color;
+    return 'flex-shrink: 0; display: inline-grid; place-items: center; height: 16px; padding: 0 4px; border-radius: 4px; font-size: 9px; font-weight: 700; letter-spacing: 0.3px; color: ' + col + '; background: ' + col + '1a; border: 1px solid ' + col + '33;';
+  }
+
+  artChip(id) {
+    const a = this.arts[id];
+    return {
+      title: a.title, path: a.path, ext: this.extOf(a), badge: this.badge(a.kind),
+      chip: 'display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 220px; height: 22px; padding: 0 7px 0 3px; border-radius: 6px; background: #ffffff08; border: 1px solid #ffffff12; font-size: 11.5px; color: #c9cad0; white-space: nowrap;'
+    };
+  }
+
+  artView(id) {
+    const a = this.arts[id];
+    const c = this.convos.filter((x) => x.arts.indexOf(id) >= 0)[0];
+    const col = this.kinds[a.kind].color;
+    const treeOpen = !!this.state.tree[id];
+    const rel = a.rel || [];
+    return {
+      id, kind: a.kind, title: a.title, path: a.path, ext: this.extOf(a),
+      pathLine: a.sub ? a.path + ' · ' + a.sub : a.path,
+      hasRel: rel.length > 0, noRel: rel.length === 0, treeOpen,
+      relCount: String(rel.length), relTitle: '引用了 ' + rel.length + ' 个文件',
+      relTip: this.state.relHover === id && !treeOpen,
+      relIn: () => { if (this.state.relHover !== id) this.setState({ relHover: id }); },
+      relItems: rel.map((f) => { const k = f.lastIndexOf('/'); return { dir: k >= 0 ? f.slice(0, k + 1) : '', base: k >= 0 ? f.slice(k + 1) : f, ext: (f.split('.').pop() || '').toUpperCase(), openIt: () => this.flash('已用默认应用打开 ' + f.split('/').pop()) }; }),
+      relList: rel.join('、'),
+      relStyle: 'flex-shrink: 0; width: 40px; height: 26px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: 7px; border: 0; font-family: inherit; font-size: 11px; cursor: pointer; ' + (treeOpen ? 'background: #2b303a; color: #dcdce0;' : 'background: transparent; color: #6f7078;'),
+      from: this.oneLine(c.first), fromFull: c.first, fromQuote: this.oneLine(a.byFirst || !c.last ? c.first : c.last),
+      tip: this.state.hover === id, listRow: 'padding: 8px 8px; border-bottom: 1px solid #222225; ' + (this.state.hover === id ? 'background: #19191c;' : ''), tipId: 'tip-' + id, rowBg: this.state.hover === id ? '#1c1c20' : 'transparent',
+      when: c.day + ' ' + c.time, agentName: this.agentName(c.agent), agentDot: this.agentDot(c.agent),
+      convoFacts: c.turns + ' 轮 · 改了 ' + c.files + ' 个文件',
+      quoteStyle: 'margin-top: 5px; padding: 1px 0 1px 10px; border-left: 2px solid ' + this.projects[c.p].color + '; font-size: 12.5px; line-height: 1.65; color: #e4e4e8; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;',
+      hoverIn: () => { if (this.state.hover !== id) this.setState({ hover: id }); },
+      project: this.projects[c.p].name, agentDay: this.agentName(c.agent),
+      projDot: this.dot(c.p, 7), p: c.p, day: c.day,
+      icon: 'width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 8px; font-size: 9px; font-weight: 700; letter-spacing: 0.3px; color: ' + col + '; background: ' + col + '14; border: 1px solid ' + col + '30;',
+      openIt: () => this.flash('已用默认应用打开 ' + a.path.split('/').pop()),
+      toggleTree: () => { const n = Object.assign({}, this.state.tree); n[id] = !n[id]; this.setState({ tree: n }); }
+    };
+  }
+
+  // 对话下面挂的资料：像 fork 一样一行一个，用折线连回这次对话
+  artKid(id, more) {
+    const a = this.arts[id];
+    const rel = a.rel || [];
+    return {
+      title: a.title, path: a.path + (a.sub ? ' · ' + a.sub : ''), ext: this.extOf(a), badge: this.badge(a.kind), more,
+      hasRel: rel.length > 0, relLabel: '引用 ' + rel.length + ' 个文件',
+      openIt: () => this.flash('已用默认应用打开 ' + a.path.split('/').pop())
+    };
+  }
+
+  // 接着做 + ▾：主按钮回原 Agent；菜单里换个 Agent 接着做或复制上下文
+  resumeMenu(key, c, variant) {
+    const open = this.state.menu === 'rm-' + key;
+    const ghost = variant === 'ghost';
+    const h = variant === 'sm' ? 26 : 30;
+    const bg = ghost ? 'background: transparent; color: #a7a8b0;' : 'background: linear-gradient(110deg, #467ff0 0%, #8b70d0 52%, #cc657e 100%); color: #fff;';
+    const agentName = this.agentName(c.agent);
+    return {
+      open,
+      wrapStyle: 'display: inline-flex; align-items: stretch; height: ' + h + 'px; border-radius: 24px; overflow: hidden; ' + (ghost ? 'border: 1px solid #353538;' : '') + bg,
+      mainStyle: 'height: 100%; padding: 0 10px 0 ' + (variant === 'sm' ? 12 : 14) + 'px; border: 0; background: transparent; color: inherit; font-family: inherit; font-size: ' + (variant === 'sm' ? 12 : 12.5) + 'px; font-weight: 600; cursor: pointer;',
+      caretStyle: 'width: 26px; height: 100%; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid ' + (ghost ? '#353538' : '#ffffff40') + '; background: ' + (open ? '#00000026' : 'transparent') + '; color: inherit; cursor: pointer;',
+      toggle: () => this.setState({ menu: open ? '' : 'rm-' + key, chart: null }),
+      items: this.agents.filter((g) => g.name !== agentName).map((g) => ({
+        label: '在 ' + g.name + ' 里接着做', dot: 'width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: ' + g.color + ';',
+        go: () => { this.setState({ menu: '' }); this.flash('已带上上下文，在 ' + g.name + ' 中打开'); }
+      })),
+      copy: () => { this.setState({ menu: '' }); this.flash('已复制上下文'); }
+    };
+  }
+
+  dayGroup(d) { return d === '今天' || d === '昨天' ? d : '更早'; }
+
+  renderVals() {
+    const { view, filter, kind, range, tab, pfilter, q, aq, menu, chart, open, full, pOpen, vOpen, stars, toast } = this.state;
+    const isHome = view === 'home';
+    const isPrompts = view === 'prompts';
+    const isConvos = view === 'convos';
+    const isArtifacts = view === 'artifacts';
+    const isProject = !!this.projects[view];
+    const navBase = 'display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 4px 8px; margin-bottom: 1px; border-radius: 7px; font-size: 13px; text-align: left; font-family: inherit; cursor: pointer; border: 0; ';
+    const navStyle = (on) => navBase + (on ? 'background: #2b303a; color: #eeeef0; font-weight: 550;' : 'background: transparent; color: #a7a8b0;');
+    const nav = {
+      home: { style: navStyle(isHome), go: () => this.setState({ view: 'home' }) },
+      prompts: { style: navStyle(isPrompts), go: () => this.setState({ view: 'prompts' }) },
+      convos: { style: navStyle(isConvos), go: () => this.setState({ view: 'convos', cfilter: 'all', cagent: 'all', cq: '', menu: '' }) },
+      artifacts: { style: navStyle(isArtifacts), go: () => this.setState({ view: 'artifacts', filter: 'all', kind: 'all', aq: '', menu: '' }) }
+    };
+    const keys = ['p1', 'p2', 'p3', 'p0'];
+    const navProjects = keys.map((p) => ({
+      name: this.projects[p].name, dot: this.dot(p), style: navStyle(view === p) + (this.projects[p].loose ? ' font-style: normal; opacity: 0.85;' : ''), last: this.projects[p].last,
+      go: () => this.setState({ view: p })
+    }));
+    const subOf = (c) => c.last ? '你：' + this.oneLine(c.last) : this.agentName(c.agent) + '：' + this.oneLine(c.reply);
+
+    // 对话行：首页“最近对话”和“对话”页共用一个组件
+    const convRow = (c) => {
+      const on = this.state.rowHover === c.id;
+      return {
+        id: c.id, title: this.oneLine(c.first), full: c.first, sub: subOf(c),
+        project: this.projects[c.p].name, pdot: this.dot(c.p, 7),
+        agent: this.agentName(c.agent), adot: this.agentDot(c.agent),
+        when: c.ago || (c.day === '今天' ? c.time : c.day + ' ' + c.time),
+        whenStyle: 'flex-shrink: 0; width: 84px; text-align: right; font-size: 12px; white-space: nowrap; color: ' + (c.ago ? '#91b5ff' : '#6f7078') + ';',
+        rowStyle: 'display: flex; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 8px; ' + (on ? 'background: #19191c;' : ''),
+        outerStyle: 'padding: 2px 0 ' + (c.arts.length ? 6 : 2) + 'px; border-bottom: 1px solid #222225;',
+        kids: c.arts.map((id, k) => this.artKid(id, k < c.arts.length - 1)), hasKids: c.arts.length > 0, kidsStyle: 'margin: 0 0 0 10px;',
+        copyStyle: 'flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; border: 0; background: transparent; cursor: pointer; color: ' + (on ? '#c9cad0' : '#55565c') + ';',
+        resumeStyle: 'flex-shrink: 0; height: 28px; padding: 0 12px; border-radius: 24px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; ' + (on ? 'border: 0; background: linear-gradient(110deg, #467ff0 0%, #8b70d0 52%, #cc657e 100%); color: #fff;' : 'border: 1px solid #353538; background: transparent; color: #a7a8b0;'),
+        rm: this.resumeMenu('row-' + c.id, c, on || this.state.menu === 'rm-row-' + c.id ? 'md' : 'ghost'),
+        hoverIn: () => { if (this.state.rowHover !== c.id) this.setState({ rowHover: c.id }); },
+        goProject: () => this.setState({ view: c.p })
+      };
+    };
+    // 最近对话：24 小时内有新消息的对话，按最后一条消息时间排，首页最多 5 条；24 小时内一条都没有时，显示最近 3 条
+    const in24 = this.convos.filter((c) => c.mins < 24 * 60);
+    const recent = in24.length ? in24.slice(0, 5) : this.convos.slice(0, 3);
+    const recentRows = recent.map(convRow);
+    // 横向卡片条：24 小时内的全部对话一样大，按时间从新到旧排；时间段只用一行小字标出；最后一张是“全部对话”
+    const bucket = (c) => c.mins < 60 ? '1 小时内' : c.day === '今天' ? '今天早些时候' : '昨天';
+    const stripSrc = in24.length ? in24 : this.convos.slice(0, 3);
+    const labels = stripSrc.map((c) => in24.length ? bucket(c) : c.day);
+    const counts = {};
+    labels.forEach((l) => { counts[l] = (counts[l] || 0) + 1; });
+    const GAP = 14, GROUP = 18, W = 272;
+    let x = 0;
+    const starts = [];
+    const stripCards = stripSrc.map((c, k) => {
+      const col = this.projects[c.p].color;
+      const label = labels[k];
+      const first = k === 0 || labels[k - 1] !== label;
+      const last = k === stripSrc.length - 1 || labels[k + 1] !== label;
+      const lead = first && k > 0 ? GROUP : 0;
+      x += lead; starts.push(x); x += W + GAP;
+      const hot = label === '1 小时内';
+      const ink = hot ? '#91b5ff' : '#a7a8b0';
+      return {
+        isConv: true, isAll: false, label, hasLabel: first, count: String(counts[label]),
+        colStyle: 'flex: 0 0 ' + W + 'px; display: flex; flex-direction: column; min-width: 0; margin-left: ' + lead + 'px;',
+        railStyle: 'position: absolute; left: 0; bottom: 0; height: 1px; width: ' + (last ? '100%' : 'calc(100% + ' + GAP + 'px)') + '; background: ' + (hot ? '#91b5ff55' : '#34343a') + ';' + (first ? ' border-radius: 1px 0 0 1px;' : ''),
+        labelStyle: 'position: absolute; left: 0; bottom: 7px; display: inline-flex; align-items: baseline; gap: 6px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.2px; white-space: nowrap; color: ' + ink + ';',
+        countStyle: 'font-size: 11.5px; font-weight: 400; color: ' + (hot ? '#91b5ffaa' : '#6f7078') + ';',
+        title: this.oneLine(c.first), full: c.first, sub: subOf(c), turns: c.turns,
+        when: c.ago || (c.day === '今天' ? '今天 ' + c.time : c.day + ' ' + c.time),
+        whenStyle: 'flex-shrink: 0; font-size: 12px; color: ' + (c.ago ? '#91b5ff' : '#8d8e96') + ';',
+        project: this.projects[c.p].name, dot: this.dot(c.p), agent: this.agentName(c.agent), agentDot: this.agentDot(c.agent),
+        rm: this.resumeMenu('strip-' + c.id, c, 'md'),
+        cardStyle: 'flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 16px 16px 14px; border-radius: 16px; border: 1px solid ' + col + '33; background: linear-gradient(160deg, ' + col + '1c 0%, #1b1b1e 55%);'
+      };
+    });
+    starts.push(x + GROUP);
+    stripCards.push({ isConv: false, isAll: true, hasLabel: false, label: '', count: '', allSub: '共 ' + this.convos.length + ' 个，可按项目和 Agent 筛选',
+      colStyle: 'flex: 0 0 ' + W + 'px; display: flex; flex-direction: column; min-width: 0; margin-left: ' + GROUP + 'px;', railStyle: 'display: none;', labelStyle: '', countStyle: '' });
+    const maxOff = Math.max(0, stripCards.length - 3);
+    const off = Math.min(this.state.strip || 0, maxOff);
+    const arrow = (on) => 'width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; border: 1px solid #2f2f33; background: transparent; font-family: inherit; cursor: ' + (on ? 'pointer' : 'default') + '; color: ' + (on ? '#c9cad0' : '#45464c') + ';';
+    const recentHint = in24.length ? '24 小时内 ' + in24.length + ' 个' : '24 小时内没有新对话，这是更早的';
+    const today = this.convos.filter((c) => c.day === '今天');
+
+    const nowDate = new Date(2026, 10, 17);
+    const wk = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+    const colLabel = (i, n) => {
+      if (range === 'day') { const d = new Date(nowDate); d.setDate(d.getDate() - (n - 1 - i)); return i === n - 1 ? '今天 · ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日' : (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 · ' + wk[d.getDay()]; }
+      if (range === 'week') { const d = new Date(2026, 10, 16); d.setDate(d.getDate() - 7 * (n - 1 - i)); const e = new Date(d); e.setDate(e.getDate() + 6); return (i === n - 1 ? '本周 · ' : '') + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 – ' + (e.getMonth() + 1) + ' 月 ' + e.getDate() + ' 日'; }
+      const m = new Date(2026, 10 - (n - 1 - i), 1); return (i === n - 1 ? '本月 · ' : '') + m.getFullYear() + ' 年 ' + (m.getMonth() + 1) + ' 月';
+    };
+    const rule = {
+      day: '每列是一天，从左到右是最近 14 天。每种颜色代表一个 Agent，那天在这个 Agent 里有对话，对应的格子就亮起。',
+      week: '每列是一周，从左到右是最近 12 周。每种颜色代表一个 Agent，柱子越高对话越多，高度按所有项目里对话最多的那一周换算。',
+      month: '每列是一个月，从左到右是最近 12 个月。每种颜色代表一个 Agent，柱子越高对话越多，高度按所有项目里对话最多的那个月换算。'
+    }[range];
+    const max = Math.max.apply(null, keys.map((k) => Math.max.apply(null, this.projects[k][range].c.concat(this.projects[k][range].x)))) || 1;
+    const tiles = keys.map((p) => {
+      const pr = this.projects[p];
+      const data = pr[range];
+      const n = data.c.length;
+      const cell = (v, col) => range === 'day'
+        ? 'display: block; height: ' + (v ? 10 : 3) + 'px; border-radius: 2px; background: ' + (v ? col : '#ffffff0d') + ';'
+        : 'display: block; height: ' + (v ? Math.max(3, Math.round((v / max) * 11)) : 3) + 'px; border-radius: 2px; background: ' + (v ? col : '#ffffff0d') + ';';
+      const hov = chart && chart.p === p ? chart.i : -1;
+      const sum = (a) => a.reduce((t, v) => t + v, 0);
+      const val = (v) => v ? v + ' 个对话' : '没有';
+      return {
+        name: pr.name, purpose: pr.purpose, last: pr.lastLong, dot: this.dot(p),
+        days: data.c.map((v, i) => ({
+          c: cell(v, '#f0a58a'), x: cell(data.x[i], '#7fd1c0'),
+          col: 'flex: 1; display: flex; flex-direction: column; gap: 2px; justify-content: flex-end; height: 100%; border-radius: 3px; ' + (hov === i ? 'background: #ffffff0f; box-shadow: 0 0 0 2px #ffffff0f;' : ''),
+          hover: () => { if (!this.state.menu && (!chart || chart.p !== p || chart.i !== i)) this.setState({ chart: { p, i } }); }
+        })),
+        tip: hov >= 0, tipLabel: hov >= 0 ? colLabel(hov, n) : '', tipRule: rule,
+        tipArrow: 'position: absolute; bottom: -6px; left: calc(6px + ' + ((hov + 0.5) / n * 100).toFixed(2) + '% - ' + ((hov + 0.5) / n * 12).toFixed(1) + 'px - 5px); width: 10px; height: 10px; background: #252529; border-right: 1px solid #3a3a40; border-bottom: 1px solid #3a3a40; transform: rotate(45deg);',
+        tipRows: hov >= 0 ? [['Claude Code', '#f0a58a', data.c[hov]], ['Codex', '#7fd1c0', data.x[hov]]].map((r) => ({
+          name: r[0], dot: 'width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: ' + r[1] + ';',
+          val: val(r[2]), valStyle: 'font-variant-numeric: tabular-nums; color: ' + (r[2] ? '#e4e4e8' : '#6f7078') + ';'
+        })) : [],
+        chartStyle: (hov >= 0 ? 'position: relative; ' : '') + 'display: flex; gap: 3px; align-items: flex-end; height: 24px;',
+        span: range === 'day' ? '近 14 天' : range === 'week' ? '近 12 周' : '近 12 个月',
+        sessions: sum(data.c) + sum(data.x),
+        artifacts: ({ p1: { day: 3, week: 4, month: 4 }, p2: { day: 2, week: 6, month: 9 }, p3: { day: 3, week: 3, month: 5 }, p0: { day: 0, week: 0, month: 0 } })[p][range],
+        style: '',
+        rowStyle: 'display: grid; grid-template-columns: minmax(0, 1fr) 240px 64px 64px 96px; column-gap: 20px; align-items: center; padding: 11px 12px; border-bottom: 1px solid #222225; cursor: pointer; text-decoration: none; color: inherit;',
+        go: () => this.setState({ view: p })
+      };
+    });
+
+    let proj = {};
+    const progress = [];
+    const shelf = [];
+    if (isProject) {
+      const pr = this.projects[view];
+      const cs = this.convos.filter((c) => c.p === view);
+      const agents = Array.from(new Set(cs.map((c) => c.agent))).map((a) => this.agentName(a)).join('、');
+      proj = {
+        name: pr.name, purpose: pr.purpose, dotLg: this.dot(view, 12),
+        meta: pr.since + ' · ' + agents + ' · 最后一条消息 ' + pr.lastLong,
+        band: 'background: linear-gradient(180deg, ' + pr.color + '24 0%, #131315 100%);'
+      };
+      const item = (c) => {
+        const isOpen = !!open[c.id];
+        const isFull = !!full[c.id];
+        return {
+          isDay: false, isItem: true, open: isOpen,
+          title: this.oneLine(c.first), full: c.first, sub: subOf(c),
+          when: c.ago || c.time, whenStyle: 'white-space: nowrap; color: ' + (c.ago ? '#91b5ff' : '#6f7078') + ';',
+          agentDot: this.agentDot(c.agent), agentName: this.agentName(c.agent), agentTag: this.agentTag(c.agent),
+          arts: c.arts.map((id) => this.artChip(id)), hasArts: c.arts.length > 0, turns: c.turns,
+          kids: c.arts.map((id, k) => this.artKid(id, k < c.arts.length - 1)), hasKids: c.arts.length > 0, kidsStyle: 'margin: 4px 0 0 2px;',
+          facts: '改了 ' + c.files + ' 个文件 · ' + c.turns + ' 轮',
+          reply: c.reply, long: c.reply.length > 90, moreLabel: isFull ? '收起' : '展开全文',
+          replyStyle: 'margin-top: 4px; font-size: 12.5px; line-height: 1.7; color: #c9cad0; word-break: break-word;' + (isFull ? '' : ' display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;'),
+          style: 'margin-bottom: 1px; padding: 8px 12px; border-radius: 10px; ' + (isOpen ? 'background: #19191c; border: 1px solid #2a2a2e;' : 'border: 1px solid transparent;'),
+          rm: this.resumeMenu('prog-' + c.id, c, 'sm'),
+          toggle: () => { const n = Object.assign({}, open); n[c.id] = !n[c.id]; this.setState({ open: n }); },
+          toggleFull: () => { const n = Object.assign({}, full); n[c.id] = !n[c.id]; this.setState({ full: n }); }
+        };
+      };
+      ['今天', '昨天', '周一', '周日'].forEach((d) => {
+        const rest = cs.filter((c) => c.day === d);
+        if (!rest.length) return;
+        progress.push({ isDay: true, isItem: false, label: d });
+        rest.forEach((c) => progress.push(item(c)));
+      });
+      ['今天', '昨天', '更早'].forEach((g) => {
+        const items = [];
+        cs.filter((c) => this.dayGroup(c.day) === g).forEach((c) => c.arts.forEach((id) => items.push(this.artView(id))));
+        if (items.length) shelf.push({ label: g, items });
+      });
+    }
+
+    let convGroups = [];
+    let cpMenu = {};
+    let caMenu = {};
+    let convCountLabel = '';
+    if (isConvos) {
+      const needle = this.state.cq.trim().toLowerCase();
+      const byQ = this.convos.filter((c) => !needle || (c.first + ' ' + c.last).toLowerCase().indexOf(needle) >= 0);
+      const okP = (c) => this.state.cfilter === 'all' || c.p === this.state.cfilter;
+      const okA = (c) => this.state.cagent === 'all' || this.agentName(c.agent) === this.state.cagent;
+      const shown = byQ.filter((c) => okP(c) && okA(c));
+      ['今天', '昨天', '周一', '周日'].forEach((d) => {
+        const items = shown.filter((c) => c.day === d).map(convRow);
+        if (items.length) convGroups.push({ label: d, items });
+      });
+      convCountLabel = shown.length + ' 个对话';
+      const btn = (on) => 'display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: 9px; font-family: inherit; font-size: 12.5px; white-space: nowrap; cursor: pointer; ' + (on ? 'border: 1px solid #626d83; background: #2b303a; color: #eeeef0;' : 'border: 1px solid #2f2f33; background: transparent; color: #a7a8b0;');
+      const pick = (field, v) => () => { const st = { menu: '' }; st[field] = v; this.setState(st); };
+      const cf = this.state.cfilter;
+      const ca = this.state.cagent;
+      cpMenu = {
+        open: menu === 'cproj', toggle: () => this.setState({ menu: menu === 'cproj' ? '' : 'cproj' }),
+        label: cf === 'all' ? '所有项目' : this.projects[cf].name, hasDot: cf !== 'all', dot: cf === 'all' ? '' : this.dot(cf, 7), style: btn(cf !== 'all' || menu === 'cproj'),
+        options: [{ label: '所有项目', hasDot: false, dot: '', count: byQ.filter(okA).length, on: cf === 'all', go: pick('cfilter', 'all') }]
+          .concat(keys.map((p) => ({ label: this.projects[p].name, hasDot: true, dot: this.dot(p, 7), count: byQ.filter((c) => c.p === p && okA(c)).length, on: cf === p, go: pick('cfilter', p) })))
+      };
+      caMenu = {
+        open: menu === 'cagent', toggle: () => this.setState({ menu: menu === 'cagent' ? '' : 'cagent' }),
+        label: ca === 'all' ? '所有 Agent' : ca, hasDot: ca !== 'all', dot: ca === 'all' ? '' : 'width: 7px; height: 7px; border-radius: 50%; background: ' + this.agents.filter((g) => g.name === ca)[0].color + ';', style: btn(ca !== 'all' || menu === 'cagent'),
+        options: [{ label: '所有 Agent', hasDot: false, dot: '', count: byQ.filter(okP).length, on: ca === 'all', go: pick('cagent', 'all') }]
+          .concat(this.agents.map((g) => ({ label: g.name, hasDot: true, dot: 'width: 7px; height: 7px; border-radius: 50%; background: ' + g.color + ';', count: byQ.filter((c) => this.agentName(c.agent) === g.name && okP(c)).length, on: ca === g.name, go: pick('cagent', g.name) })))
+      };
+    }
+
+    const gallery = [];
+    let projMenu = {};
+    let kindMenu = {};
+    let artCountLabel = '';
+    if (isArtifacts) {
+      const all = [];
+      this.convos.forEach((c) => c.arts.forEach((id) => all.push(this.artView(id))));
+      const needle = aq.trim().toLowerCase();
+      const byQ = all.filter((a) => !needle || (a.title + ' ' + a.path).toLowerCase().indexOf(needle) >= 0);
+      const shown = byQ.filter((a) => (filter === 'all' || a.p === filter) && (kind === 'all' || a.kind === kind));
+      ['今天', '昨天', '更早'].forEach((g) => {
+        const items = shown.filter((a) => this.dayGroup(a.day) === g);
+        if (items.length) gallery.push({ label: g, items });
+      });
+      artCountLabel = shown.length + ' 份资料';
+      const btn = (on) => 'display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: 9px; font-family: inherit; font-size: 12.5px; white-space: nowrap; cursor: pointer; ' + (on ? 'border: 1px solid #626d83; background: #2b303a; color: #eeeef0;' : 'border: 1px solid #2f2f33; background: transparent; color: #a7a8b0;');
+      const pick = (field, v) => () => { const st = { menu: '' }; st[field] = v; this.setState(st); };
+      projMenu = {
+        open: menu === 'proj', toggle: () => this.setState({ menu: menu === 'proj' ? '' : 'proj' }),
+        label: filter === 'all' ? '所有项目' : this.projects[filter].name, hasDot: filter !== 'all', dot: filter === 'all' ? '' : this.dot(filter, 7),
+        style: btn(filter !== 'all' || menu === 'proj'),
+        options: [{ label: '所有项目', hasDot: false, dot: '', count: byQ.filter((a) => kind === 'all' || a.kind === kind).length, on: filter === 'all', go: pick('filter', 'all') }]
+          .concat(keys.map((p) => ({ label: this.projects[p].name, hasDot: true, dot: this.dot(p, 7), count: byQ.filter((a) => a.p === p && (kind === 'all' || a.kind === kind)).length, on: filter === p, go: pick('filter', p) })))
+      };
+      kindMenu = {
+        open: menu === 'kind', toggle: () => this.setState({ menu: menu === 'kind' ? '' : 'kind' }),
+        label: kind === 'all' ? '所有类型' : this.kinds[kind].label, style: btn(kind !== 'all' || menu === 'kind'),
+        options: [{ label: '所有类型', hasDot: false, dot: '', count: byQ.filter((a) => filter === 'all' || a.p === filter).length, on: kind === 'all', go: pick('kind', 'all') }]
+          .concat(Object.keys(this.kinds).map((k) => ({ label: this.kinds[k].label, hasDot: false, dot: '', count: byQ.filter((a) => a.kind === k && (filter === 'all' || a.p === filter)).length, on: kind === k, go: pick('kind', k) })))
+      };
+    }
+
+    // 提示词
+    const toggleIn = (key, obj, field) => () => { const n = Object.assign({}, obj); n[key] = !n[key]; const s = {}; s[field] = n; this.setState(s); };
+    const starStyle = (on) => 'flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; border: 0; background: transparent; cursor: pointer; color: ' + (on ? '#dfba7c' : '#6f7078') + ';';
+    const textStyle = (open) => 'margin: 0; font-size: 13.5px; line-height: 1.6; word-break: break-word; white-space: pre-wrap;' + (open ? '' : ' display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;');
+    const base = (key, raw, extra) => {
+      const one = this.oneLine(raw);
+      const isOpen = !!pOpen[key];
+      const long = one.length > 90 || raw.indexOf('```') >= 0;
+      return Object.assign({
+        key, text: isOpen ? raw : one, full: raw, raw,
+        long, moreLabel: isOpen ? '收起' : '展开 · ' + raw.length + ' 字',
+        textStyle: textStyle(isOpen),
+        marked: !!stars[key], toggle: toggleIn(key, pOpen, 'pOpen'),
+        copy: () => this.flash('已复制原文'),
+        hasVariants: false, varOpen: false, variants: [], varLabel: ''
+      }, extra);
+    };
+    const unpinned = this.state.unpinned || {};
+    const freqItems = this.frequent.map((f) => base(f.id, f.text, {
+      isFreq: true, notFreq: false, countLabel: f.count + ' 次', badgeTip: '发过 ' + f.count + ' 次', auto: true, ps: f.ps,
+      meta: '最近一次 ' + f.last + ' · ' + f.ps.map((p) => this.projects[p].name).join('、'),
+      hasVariants: f.variants.length > 0, varOpen: !!vOpen[f.id],
+      variants: f.variants.map((t) => ({ t })), varLabel: vOpen[f.id] ? '收起' : '还有 ' + f.variants.length + ' 种说法',
+      toggleVar: toggleIn(f.id, vOpen, 'vOpen'), day: ''
+    }));
+    const allItems = [];
+    this.convos.forEach((c) => {
+      const when = c.day === '今天' ? c.time : c.day + ' ' + c.time;
+      const extra = (k) => ({ isFreq: false, notFreq: true, ps: [c.p], dot: 'margin-top: 7px; ' + this.dot(c.p), meta: this.projects[c.p].name + ' · ' + this.agentName(c.agent) + ' · ' + when, day: c.day });
+      if (c.last) allItems.push(base(c.id + '-last', c.last, extra()));
+      allItems.push(base(c.id + '-first', c.first, extra()));
+    });
+    // 常用 = 自动识别出的高频说法（没被你移出）+ 你自己标记的
+    const isCommon = (x) => (x.auto && !unpinned[x.key]) || x.marked;
+    freqItems.concat(allItems).forEach((x) => {
+      const on = isCommon(x);
+      x.starred = on; x.starFill = on ? 'currentColor' : 'none'; x.pinLabel = on ? '移出常用' : '标记为常用';
+      x.starStyle = 'flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; border: 0; background: transparent; cursor: pointer; color: ' + (on ? '#91b5ff' : '#6f7078') + ';';
+      x.star = () => {
+        if (on) { if (x.marked) { const n = Object.assign({}, stars); delete n[x.key]; this.setState({ stars: n }); } else { const n = Object.assign({}, unpinned); n[x.key] = true; this.setState({ unpinned: n }); } this.flash('已移出常用'); }
+        else { if (x.auto) { const n = Object.assign({}, unpinned); delete n[x.key]; this.setState({ unpinned: n }); } else { const n = Object.assign({}, stars); n[x.key] = true; this.setState({ stars: n }); } this.flash('已标记为常用'); }
+      };
+    });
+    const markedItems = allItems.filter((x) => x.marked).map((x) => Object.assign({}, x, { isFreq: true, notFreq: false, countLabel: '已标记', badgeTip: '你标记为常用的' }));
+    const commonItems = freqItems.filter((x) => !unpinned[x.key]).concat(markedItems);
+    const inP = (x) => pfilter === 'all' || x.ps.indexOf(pfilter) >= 0;
+    const hasQuery = q.trim().length > 0;
+    let pGroups = [];
+    let emptyTitle = '';
+    let emptySub = '';
+    let resultLabel = '';
+    const needle = q.trim().toLowerCase();
+    const inQ = (x) => !needle || x.raw.toLowerCase().indexOf(needle) >= 0;
+    const ok = (x) => inP(x) && inQ(x);
+    if (tab === 'freq') {
+      const items = commonItems.filter(ok);
+      if (items.length) pGroups = [{ hasLabel: false, label: '', items, listStyle: 'display: flex; flex-direction: column;' }];
+    } else {
+      ['今天', '昨天', '周一', '周日'].forEach((d) => {
+        const items = allItems.filter((x) => x.day === d && ok(x));
+        if (items.length) pGroups.push({ hasLabel: true, label: d, items, listStyle: 'display: flex; flex-direction: column; border-top: 1px solid #252528;' });
+      });
+    }
+    const hitCount = pGroups.reduce((n, g) => n + g.items.length, 0);
+    resultLabel = hitCount + ' 条';
+    if (hasQuery) {
+      emptyTitle = '没有说过“' + q.trim() + '”';
+      emptySub = tab === 'all' ? '搜的是你发给 Agent 的原话，换个词试试' : '这里只搜当前分区，可以切到“全部”再搜';
+    } else if (tab === 'freq') {
+      emptyTitle = '还没有常用的话'; emptySub = '发过 3 次以上的话会自动出现在这里，也可以在“全部”里把任意一条标记为常用';
+    } else {
+      emptyTitle = '这个项目里还没有你说过的话'; emptySub = '';
+    }
+    const tabStyle = (on) => 'height: 36px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 2px solid ' + (on ? '#eeeef0' : 'transparent') + '; border-radius: 0; background: transparent; font-family: inherit; font-size: 13px; cursor: pointer; ' + (on ? 'color: #eeeef0; font-weight: 600;' : 'color: #8d8e96;');
+    const tabs = [['all', '全部', allItems.length], ['freq', '常用', commonItems.length]].map((t) => ({
+      label: t[1], count: t[2], on: tab === t[0], style: tabStyle(tab === t[0]), go: () => this.setState({ tab: t[0] })
+    }));
+    const pbtn = (on) => 'display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: 9px; font-family: inherit; font-size: 12.5px; white-space: nowrap; cursor: pointer; ' + (on ? 'border: 1px solid #626d83; background: #2b303a; color: #eeeef0;' : 'border: 1px solid #2f2f33; background: transparent; color: #a7a8b0;');
+    const pool = (tab === 'freq' ? commonItems : allItems).filter(inQ);
+    const pickP = (v) => () => this.setState({ pfilter: v, menu: '' });
+    const pMenu = {
+      open: menu === 'pproj', toggle: () => this.setState({ menu: menu === 'pproj' ? '' : 'pproj' }),
+      label: pfilter === 'all' ? '所有项目' : this.projects[pfilter].name, hasDot: pfilter !== 'all', dot: pfilter === 'all' ? '' : this.dot(pfilter, 7),
+      style: pbtn(pfilter !== 'all' || menu === 'pproj'),
+      options: [{ label: '所有项目', hasDot: false, dot: '', count: pool.length, on: pfilter === 'all', go: pickP('all') }]
+        .concat(keys.map((p) => ({ label: this.projects[p].name, hasDot: true, dot: this.dot(p, 7), count: pool.filter((x) => x.ps.indexOf(p) >= 0).length, on: pfilter === p, go: pickP(p) })))
+    };
+
+    return {
+      ranges: [['day', '天'], ['week', '周'], ['month', '月']].map((r) => ({
+        label: r[1], on: range === r[0],
+        style: 'height: 24px; padding: 0 11px; border: 0; border-radius: 6px; font-family: inherit; font-size: 12px; cursor: pointer; ' + (range === r[0] ? 'background: #2b303a; color: #eeeef0; font-weight: 550;' : 'background: transparent; color: #8d8e96;'),
+        go: () => this.setState({ range: r[0] })
+      })),
+      nav, navProjects, tiles, proj, progress, shelf, noShelf: isProject && shelf.length === 0,
+      gallery, noGallery: isArtifacts && gallery.length === 0, projMenu, kindMenu, artCountLabel, toast, aq,
+      hasArtFilter: isArtifacts && (filter !== 'all' || kind !== 'all' || aq.trim().length > 0),
+      onArtQuery: (e) => this.setState({ aq: e.target.value }),
+      clearArtFilter: () => this.setState({ filter: 'all', kind: 'all', aq: '', menu: '' }),
+      headline: '今天在 3 个项目里有 ' + today.length + ' 个对话',
+      subline: '最近一条消息 ' + this.convos[0].ago + ' · ' + this.projects[this.convos[0].p].name + ' · ' + this.agentName(this.convos[0].agent),
+      q, hasQuery, noQuery: !hasQuery, resultLabel, tabs, pMenu, pGroups, noPrompts: isPrompts && pGroups.length === 0, emptyTitle, emptySub,
+      showFreqHint: !hasQuery && tab === 'freq',
+      hasPFilter: isPrompts && (hasQuery || pfilter !== 'all'),
+      promptTotal: '共 ' + allItems.length + ' 条，来自 3 个项目',
+      onQuery: (e) => this.setState({ q: e.target.value }),
+      clearQuery: () => this.setState({ q: '', pfilter: 'all', menu: '' }),
+      isHome, isProject, isPrompts, isArtifacts, isConvos,
+      tileSpan: range === 'day' ? '近 14 天' : range === 'week' ? '近 12 周' : '近 12 个月',
+      isCards: this.state.recentMode === 'cards', isCloud: this.state.recentMode === 'cloud',
+      projHeadStyle: 'display: flex; align-items: center; margin: ' + (this.state.recentMode === 'projects' ? 28 : 36) + 'px 0 12px;',
+      cloudWords: (() => {
+        // 排布：按权重（提到它的对话数）从高到低，同权重按最近出现时间；再从中间向两侧交替摆放，大词在中间
+        const recentMins = (t) => Math.min.apply(null, t[1].map((id) => this.convos.filter((x) => x.id === id)[0].mins));
+        const ranked = this.cloudTerms.slice().sort((a, b) => (b[1].length - a[1].length) || (recentMins(a) - recentMins(b))).slice(0, 20);
+        const placed = [];
+        ranked.forEach((t, k) => { if (k % 2) placed.unshift(t); else placed.push(t); });
+        return placed.map((t) => {
+          const n = t[1].length;
+          const c = this.convos.filter((x) => x.id === t[1].slice().sort((a, b) => this.convos.filter((x) => x.id === a)[0].mins - this.convos.filter((x) => x.id === b)[0].mins)[0])[0];
+          const col = this.projects[c.p].color;
+          const on = false;
+          const size = n >= 3 ? 34 : n === 2 ? 24 : 15;
+          return {
+            text: t[0], on, tip: n + ' 个对话提到 · 最近一次 ' + (c.ago || (c.day + ' ' + c.time)) + ' · 点开在对话页查看',
+            style: 'padding: 2px 6px; border: 0; border-radius: 8px; font-family: inherit; cursor: pointer; line-height: 1.35; letter-spacing: ' + (n >= 2 ? '-0.5px' : '0') + '; font-size: ' + size + 'px; font-weight: ' + (n >= 2 ? 600 : 500) + '; ' +
+              (on ? 'background: ' + col + '2e; color: #fff; box-shadow: 0 0 0 1px ' + col + '80;' : 'background: transparent; color: ' + (n >= 2 ? col : col + 'cc') + ';' + ''),
+            pick: () => this.setState({ view: 'convos', cq: t[0], cfilter: 'all', cagent: 'all', menu: '' })
+          };
+        });
+      })(),
+      recentRows, recentHint, stripCards,
+      stripTrack: 'display: flex; gap: 14px; transition: transform 240ms ease; transform: translateX(-' + starts[off] + 'px);',
+      stripPrev: () => this.setState({ strip: Math.max(0, off - 1) }), stripNext: () => this.setState({ strip: Math.min(maxOff, off + 1) }),
+      stripPrevStyle: arrow(off > 0), stripNextStyle: arrow(off < maxOff), allConvosLabel: '全部对话 ' + this.convos.length,
+      rowOut: () => { if (this.state.rowHover) this.setState({ rowHover: '' }); },
+      convGroups, cpMenu, caMenu, convCountLabel, cq: this.state.cq, noConvs: isConvos && convGroups.length === 0,
+      convTotal: '共 ' + this.convos.length + ' 个，来自 3 个项目',
+      hasConvFilter: isConvos && (this.state.cfilter !== 'all' || this.state.cagent !== 'all' || this.state.cq.trim().length > 0),
+      onConvQuery: (e) => this.setState({ cq: e.target.value }),
+      clearConvFilter: () => this.setState({ cfilter: 'all', cagent: 'all', cq: '', menu: '' }),
+      onReveal: () => this.flash('已在 Finder 中显示'),
+      hoverOut: () => { if (this.state.hover) this.setState({ hover: '' }); },
+      relOut: () => { if (this.state.relHover) this.setState({ relHover: '' }); },
+      chartOut: () => { if (this.state.chart) this.setState({ chart: null }); },
+      agentIn: () => { if (!this.state.agentTip) this.setState({ agentTip: true }); },
+      agentOut: () => { if (this.state.agentTip) this.setState({ agentTip: false }); },
+      agentTip: !!this.state.agentTip,
+      agentDots: this.agents.slice(0, 3).map((g, k) => ({ style: 'width: 8px; height: 8px; border-radius: 50%; margin-left: ' + (k ? -3 : 0) + 'px; background: ' + g.color + '; box-shadow: 0 0 0 2px #111113;' })),
+      agentHasMore: this.agents.length > 3, agentMore: '+' + (this.agents.length - 3),
+      agentLabel: this.agents.length + ' 个 Agent',
+      agentAria: '读取 ' + this.agents.length + ' 个 Agent' + (this.agents.some((g) => !g.ok) ? '，有 ' + this.agents.filter((g) => !g.ok).length + ' 个需要处理' : '，都已同步'),
+      agentStatusDot: 'width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: ' + (this.agents.some((g) => !g.ok) ? '#dfba7c' : '#78c7a0') + ';',
+      agentChipStyle: 'margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border-radius: 8px; font-size: 11.5px; color: #8d8e96; text-decoration: none; ' + (this.state.agentTip ? 'background: #1d1d21;' : ''),
+      agentRows: this.agents.map((g) => ({
+        name: g.name, status: g.status,
+        dot: 'width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: ' + g.color + ';',
+        statusStyle: 'flex-shrink: 0; font-size: 11.5px; color: ' + (!g.ok ? '#dfba7c' : g.idle ? '#6f7078' : '#8d8e96') + ';'
+      })),
+      hasToast: !!toast,
+      onSearchOpen: () => this.flash('搜索你说过的话、资料和项目'),
+      onReport: () => this.flash('今天的对话清单已复制'),
+      onEditPurpose: () => this.flash('可以改成你自己的一句话'),
+      onResume: () => this.flash('已在原 Agent 中打开'),
+      onCopy: () => this.flash('已复制为上下文')
+    };
+  }
+}
+</script>
+</body>
+</html>

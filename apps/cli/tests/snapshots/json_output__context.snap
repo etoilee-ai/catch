@@ -1,0 +1,40 @@
+---
+source: apps/cli/tests/json_output.rs
+expression: "both(&[\"context\", \"codex\", session, \"--language\", \"en\"])"
+---
+$ catch context codex 01a1f812-8d57-7393-87df-7cfc4fefbfb3 --language en
+# Continuing this conversation
+
+- Source: Codex
+- Project: <repo name> (<repo>)
+
+## Latest turns
+
+**User:**
+
+> Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence.
+
+**Codex:**
+
+> I’ll inspect the repository instructions and target files, then apply each requested file change in order before running the two exact shell commands.
+
+**User:**
+
+> Run the shell command python3 -m unittest discover -s tests and report the result in one sentence. Do not change any files.
+
+**Codex:**
+
+> `python3 -m unittest discover -s tests` ran 1 test and failed: `test_add` expected 4 but got 3 (exit status 1).
+
+## Files changed
+
+- <repo>/src/notes.py
+- <repo>/src/calc.py
+--- stderr
+catch: 0 secrets masked. Check before pasting.
+--- exit 0
+--- --json
+{
+  "markdown": "# Continuing this conversation\n\n- Source: Codex\n- Project: <repo name> (<repo>)\n\n## Latest turns\n\n**User:**\n\n> Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence.\n\n**Codex:**\n\n> I’ll inspect the repository instructions and target files, then apply each requested file change in order before running the two exact shell commands.\n\n**User:**\n\n> Run the shell command python3 -m unittest discover -s tests and report the result in one sentence. Do not change any files.\n\n**Codex:**\n\n> `python3 -m unittest discover -s tests` ran 1 test and failed: `test_add` expected 4 but got 3 (exit status 1).\n\n## Files changed\n\n- <repo>/src/notes.py\n- <repo>/src/calc.py\n",
+  "masked": 0
+}

@@ -1,0 +1,93 @@
+.library-result-slot {
+  display: contents;
+}
+.library-result-slot > [role="radiogroup"] {
+  margin-block-end: var(--space-2);
+}
+.library-result-slot [role="radio"] {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.library-result-slot:has(nav) ~ * {
+  display: none;
+}
+.library-results {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  overscroll-behavior: contain;
+  font-size: var(--text-sm);
+  line-height: var(--line-height);
+}
+.library-results > strong {
+  display: block;
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+.library-hit {
+  background: transparent;
+  width: 100%;
+  color: var(--color-text);
+  border: 0;
+  border-radius: var(--radius-row);
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  cursor: pointer;
+}
+.library-hit small {
+  display: block;
+  margin-block-end: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+.library-hit span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.library-hit mark {
+  background: var(--color-search-title-match);
+  color: inherit;
+}
+.library-hit:hover {
+  background: var(--color-hover);
+}
+.library-hit[aria-current] {
+  background: var(--color-selected);
+}
+.library-hit[aria-current] small {
+  color: var(--color-focus);
+  font-weight: var(--weight-semibold);
+}
+.library-hit:focus-visible,
+.library-show-results:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.library-show-results {
+  border: 0;
+  padding: var(--space-1);
+  background: var(--color-selected);
+  color: var(--color-focus);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.library-popup-results {
+  inset-block-start: var(--space-12);
+  margin-block-start: var(--space-8);
+  max-height: 65dvh;
+  width: min(85%, var(--project-pane-min-width));
+  background: var(--color-bg-rail);
+  color: var(--color-text);
+  border: 1px solid var(--color-board-line);
+  border-radius: var(--radius-row);
+  padding: var(--space-2);
+  box-shadow: var(--shadow-menu);
+}
+.library-popup-results:popover-open {
+  display: flex;
+  flex-direction: column;
+}

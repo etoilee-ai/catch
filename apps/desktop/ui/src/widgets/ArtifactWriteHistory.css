@@ -1,0 +1,89 @@
+.artifact-views {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex: none;
+  padding: 0 var(--space-4-5);
+  border-bottom: 1px solid var(--color-board-line);
+  font-size: var(--text-base);
+}
+.artifact-views button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: var(--space-10);
+  position: relative;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+.artifact-views button span {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.artifact-views button:hover,
+.artifact-views button[aria-pressed="true"] {
+  color: var(--color-link);
+}
+.artifact-views button[aria-pressed="true"] {
+  font-weight: var(--weight-medium);
+}
+.artifact-views button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: var(--space-0-5);
+  background: currentColor;
+}
+.artifact-views button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.artifact-history-info {
+  margin-inline-start: auto;
+  justify-content: center;
+  width: var(--control-height-small);
+}
+.artifact-history-scope {
+  position: absolute;
+  z-index: 2;
+  right: var(--space-3);
+  top: 100%;
+  max-width: calc(100% - 2 * var(--space-3));
+  background: var(--color-raised);
+  border: 1px solid var(--color-menu-border);
+  border-radius: var(--radius-menu);
+  box-shadow: var(--shadow-menu);
+  padding: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.artifact-history-scope div {
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+.artifact-history {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.artifact-history-note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.artifact-history-problem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}

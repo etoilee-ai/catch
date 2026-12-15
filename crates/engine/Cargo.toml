@@ -1,0 +1,54 @@
+[package]
+name = "catch-engine"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+specta = { workspace = true, optional = true }
+tempfile.workspace = true
+anydoc.workspace = true
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+dom_query.workspace = true
+zip.workspace = true
+catch-domain.workspace = true
+catch-query.workspace = true
+base64.workspace = true
+catch-redact.workspace = true
+catch-source.workspace = true
+catch-store.workspace = true
+notify.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+time = { workspace = true, features = ["formatting", "macros"] }
+unicode-normalization.workspace = true
+xxhash-rust.workspace = true
+
+# Putting the command on PATH (terminal_command): whether the user may write where the link goes,
+# and the user's Path in the registry, announced to running programs.
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["fs", "process"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_UI_WindowsAndMessaging"] }
+windows-registry = "0.6.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSURL"] }
+objc2-service-management = { version = "0.3.2", default-features = false, features = ["std", "objc2", "objc2-foundation", "SMAppService"] }
+
+[dev-dependencies]
+catch-fixture.workspace = true
+catch-source = { workspace = true, features = ["test-isolation"] }
+
+[lints]
+workspace = true
+
+[features]
+specta = ["dep:specta", "catch-domain/specta"]

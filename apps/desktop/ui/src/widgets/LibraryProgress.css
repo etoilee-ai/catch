@@ -1,0 +1,22 @@
+.library-work {
+  margin-block-end: var(--space-2);
+}
+.library-work > summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.library-work > summary:hover {
+  color: var(--color-text);
+}
+.library-progress {
+  margin-block: var(--space-2) var(--space-3);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-board-line);
+}
+.library-clock {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}

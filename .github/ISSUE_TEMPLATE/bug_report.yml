@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible problem with Catch.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use made-up examples. Keep transcripts, databases, Markdown libraries, full logs, diagnostic IDs, paths and account details private.
+        For a security or privacy incident use Security → Report a vulnerability. If unavailable, request a private contact without details.
+        请勿上传真实会话、数据库、日志或个人路径。安全问题请私下报告。
+  - type: input
+    id: environment
+    attributes:
+      label: Catch version, channel, OS and architecture
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version, if relevant
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a sample project and replace personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+      description: Include a short error code if available. Review it before posting.
+    validations:
+      required: true

@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { downloadCache, findCache } from "./windows-rust-cache.ts";
+
+const name = "windows-rust-deps-v1-test";
+const expires = Date.parse("2027-01-01");
+const source = { id: 32, head_branch: "main", head_sha: "source", repository_id: 7, head_repository_id: 7 };
+const artifact = {
+  id: 43,
+  name,
+  expired: false,
+  expires_at: new Date(expires).toISOString(),
+  digest: `sha256:${"a".repeat(64)}`,
+  workflow_run: source,
+};
+const seed = {
+  path: ".github/workflows/windows-rust-cache.yml",
+  event: "push",
+  status: "completed",
+  conclusion: "success",
+  head_sha: source.head_sha,
+};
+
+test("Windows dependencies come from an exact match from the successful main seed workflow", async () => {
+  const locations: string[] = [];
+  const result = await findCache(
+    async (path) => {
+      locations.push(path);
+      if (path.startsWith("/actions/artifacts?")) {
+        return Response.json({
+          artifacts: [
+            { ...artifact, workflow_run: { ...source, head_repository_id: 8 } },
+            { ...artifact, workflow_run: { ...source, head_branch: "pull-request" } },
+            { ...artifact, expired: true },
+            { ...artifact, expires_at: new Date(expires - 2).toISOString() },
+            { ...artifact, name: "other-toolchain" },
+            { ...artifact, digest: "" },
+            { ...artifact, workflow_run: { ...source, id: 30 } },
+            { ...artifact, workflow_run: { ...source, id: 31 } },
+            artifact,
+          ],
+        });
+      }
+      if (path === "/actions/runs/30") return Response.json({ ...seed, path: ".github/workflows/ci.yml" });
+      if (path === "/actions/runs/31") return Response.json({ ...seed, conclusion: "failure" });
+      return Response.json(seed);
+    },
+    name,
+    7,
+    expires - 1,
+  );
+  assert.deepEqual(result, artifact);
+  assert.deepEqual(locations, [
+    `/actions/artifacts?name=${name}&per_page=20`,
+    "/actions/runs/30",
+    "/actions/runs/31",
+    "/actions/runs/32",
+  ]);
+});
+
+test("the Windows dependency lookup works on a cold repository and reports API errors", async () => {
+  assert.equal(await findCache(async () => Response.json({ artifacts: [] }), name, 7, 0), undefined);
+  await assert.rejects(
+    findCache(async () => new Response(null, { status: 403 }), name, 7, 0),
+    /HTTP 403/,
+  );
+});
+
+test("only a ZIP matching the GitHub artifact digest is eligible for restore", async () => {
+  const scratch = mkdtempSync(join(tmpdir(), "catch-rust-cache-test-"));
+  try {
+    const zip = join(scratch, "archive.zip");
+    const body = "artifact payload";
+    const request = async (path: string) => {
+      assert.equal(path, "/actions/artifacts/43/zip");
+      return new Response(body);
+    };
+    await assert.rejects(downloadCache(request, artifact, zip), /checksum mismatch/);
+    const digest = `sha256:${createHash("sha256").update(body).digest("hex")}`;
+    await downloadCache(request, { ...artifact, digest }, zip);
+    assert.equal(readFileSync(zip, "utf8"), body);
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});

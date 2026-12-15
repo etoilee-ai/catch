@@ -1,0 +1,41 @@
+.message-tool > summary {
+  min-width: 0;
+}
+
+.message-tool > summary > svg,
+.message-tool-status,
+.work-process-label {
+  flex-shrink: 0;
+}
+
+.message-tool-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Only the outcome is red; the action and target read like any other tool. */
+.message-tool[data-failed] > summary .message-tool-status,
+.work-failures {
+  color: var(--color-danger);
+}
+
+.work-failures {
+  flex-shrink: 0;
+}
+
+.tool-invocation {
+  margin-block: var(--space-1);
+}
+
+.tool-invocation > summary {
+  cursor: pointer;
+}
+
+.work-batch-heading {
+  margin: var(--space-3) 0 var(--space-1);
+  color: var(--color-text-faint);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+}

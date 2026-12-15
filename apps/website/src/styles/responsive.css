@@ -1,0 +1,22 @@
+@media (max-width: 700px) {
+  html[lang="en"] h1 {
+    font-size: 48px;
+    letter-spacing: -1px;
+  }
+  .nav {
+    gap: 12px;
+  }
+  .nav .language-switch {
+    padding: 6px;
+    font-size: 12px;
+  }
+  html[lang="en"] .demo-controls button {
+    font-size: 9px;
+    padding: 7px 5px;
+  }
+  html[lang="en"] .find-copy h2,
+  html[lang="en"] .agent-copy h2,
+  html[lang="en"] .trace-title h2 {
+    font-size: 30px;
+  }
+}

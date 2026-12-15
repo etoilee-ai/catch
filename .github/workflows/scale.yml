@@ -1,0 +1,98 @@
+name: Sync at scale
+
+# Measures a release build of `catch sync` over a synthetic corpus of thousands of sessions, a few
+# of hundreds of megabytes and lines of tens of megabytes (`cargo xtask corpus` and `cargo xtask
+# scale`, docs/testing.md). It records numbers and sets no thresholds until a baseline exists; it
+# verifies the imported sessions, published documents and the scope of each update.
+
+on:
+  schedule:
+    - cron: "23 4 * * 1" # Mondays
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: Corpus size
+        type: choice
+        options: [large, small]
+        default: large
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scale-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    name: catch sync at scale (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      PRESET: ${{ inputs.preset || 'large' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      # Peak memory comes from GNU time on Linux; macOS ships /usr/bin/time.
+      - name: GNU time
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq time
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Generate the corpus
+        run: cargo xtask corpus "$RUNNER_TEMP/scale" --preset "$PRESET"
+      - name: Measure catch sync
+        run: cargo xtask scale "$RUNNER_TEMP/scale"
+      - name: Measure Markdown library reads and reconciliation
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/scale/markdown.md"
+          cargo test --locked --release -p catch-engine --lib markdown_library_at_scale -- --ignored --nocapture |
+            tee "$RUNNER_TEMP/markdown.log"
+          {
+            echo "### Markdown library, median of seven warm runs (ms)"
+            echo "| Sessions | List all | Read one | Reconcile unchanged |"
+            echo "| ---: | ---: | ---: | ---: |"
+            grep '^Markdown |' "$RUNNER_TEMP/markdown.log" | cut -c 10-
+          } | tee "$report" >> "$GITHUB_STEP_SUMMARY"
+          test "$(grep -c '^|' "$report")" -eq 5
+      - name: Measure Markdown backfill and updates with the release CLI
+        shell: bash
+        run: |
+          # The first measurement's reports live alongside its disposable inputs.
+          rm -rf -- "${RUNNER_TEMP:?}/scale/home" "$RUNNER_TEMP/scale/data"
+          report="$RUNNER_TEMP/scale/export.md"
+          cli=$(cargo build --locked --release -p catch-cli --bin catch --message-format=json-render-diagnostics |
+            jq -r 'select(.reason == "compiler-artifact" and .target.name == "catch") | .executable')
+          test -x "$cli"
+          CATCH_SCALE_CLI="$cli" cargo test --locked --release -p catch-engine --lib markdown_sync_at_scale -- --ignored --nocapture |
+            tee "$RUNNER_TEMP/export.log"
+          {
+            echo "### Markdown generation (wall seconds, bytes)"
+            echo "| Preset | Sessions | Decoded | Source changed |"
+            echo "| --- | ---: | ---: | ---: |"
+            grep '^Corpus |' "$RUNNER_TEMP/export.log" | cut -c 8-
+            echo
+            echo "| Run | Seconds | Peak RSS | Files written | Body bytes written | Archive | Index | Markdown | Backups |"
+            echo "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
+            grep '^Export |' "$RUNNER_TEMP/export.log" | cut -c 8-
+          } | tee "$report" >> "$GITHUB_STEP_SUMMARY"
+          test "$(grep -c '^|' "$report")" -eq 9
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: scale-${{ env.PRESET }}-${{ runner.os }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/scale/corpus.json
+            ${{ runner.temp }}/scale/scale.json
+            ${{ runner.temp }}/scale/scale.md
+            ${{ runner.temp }}/scale/markdown.md
+            ${{ runner.temp }}/scale/export.md
+          if-no-files-found: ignore
+          retention-days: 90

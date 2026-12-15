@@ -1,0 +1,117 @@
+.first-run {
+  max-width: var(--first-run-width);
+  margin: var(--space-16) auto;
+}
+
+.first-run-title {
+  margin: 0 0 var(--space-1-5);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--line-height-tight);
+}
+
+.first-run-hint {
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+}
+
+.first-run-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* The design's thin bar in the brand's gradient, in place of the system's progress bar. */
+.first-run-progress progress {
+  flex: 1;
+  height: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-progress-track);
+  overflow: hidden;
+  appearance: none;
+}
+
+.first-run-progress progress::-webkit-progress-bar {
+  background: var(--color-progress-track);
+}
+
+.first-run-progress progress::-webkit-progress-value {
+  background: var(--gradient-brand);
+}
+
+.first-run-progress progress::-moz-progress-bar {
+  background: var(--gradient-brand);
+}
+
+/* Each place is a card like the projects the first run finds there. */
+.first-run-places {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+
+/* Wraps rather than a grid, so an unreadable place's 「详情」 opens on a line of its own. */
+.first-run-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+}
+
+.first-run-agent {
+  font-weight: var(--weight-medium);
+}
+
+.first-run-path {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.first-run-found {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.first-run-missing {
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.first-run-unreadable {
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.first-run-check-again {
+  margin-bottom: var(--space-3);
+}
+
+.first-run-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.first-run-problem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  color: var(--color-danger);
+}

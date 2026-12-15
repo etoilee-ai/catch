@@ -1,0 +1,138 @@
+.more-menu-trigger:focus-visible,
+.more-menu-item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.more-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.more-menu-trigger {
+  width: var(--control-height-small);
+  height: var(--control-height-small);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-row);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-heading);
+  cursor: pointer;
+}
+
+.more-menu[data-toolbar] .more-menu-trigger,
+.more-menu[data-floating] .more-menu-trigger {
+  display: grid;
+  place-items: center;
+}
+
+.more-menu[data-toolbar] .more-menu-trigger {
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--radius-segment);
+}
+
+.more-menu-trigger:hover:not(:disabled):not([data-pending]),
+.more-menu[data-toolbar] .more-menu-trigger[aria-expanded="true"],
+.more-menu[data-floating] .more-menu-trigger[aria-expanded="true"] {
+  background: var(--color-hover);
+}
+
+.more-menu-trigger[data-pending] {
+  cursor: progress;
+}
+
+.more-menu-trigger:disabled {
+  color: var(--color-text-faint);
+  cursor: default;
+}
+
+.more-menu-popover {
+  position: absolute;
+  top: calc(var(--control-height-small) + var(--space-2));
+  right: 0;
+  z-index: 10;
+  /* The design's menu width is its content's; padding and border come on top, as its board draws. */
+  box-sizing: content-box;
+  width: var(--menu-width);
+  padding: var(--space-1-5);
+  border: 1px solid var(--color-menu-border);
+  border-radius: var(--radius-menu);
+  background: var(--color-menu);
+  box-shadow: var(--shadow-menu);
+  font-size: var(--text-control);
+}
+
+.more-menu[data-toolbar] .more-menu-popover {
+  top: calc(var(--control-height) + var(--space-1));
+}
+
+.more-menu-popover[data-floating] {
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  width: min(calc(var(--menu-width) + var(--space-16)), calc(100vw - var(--space-4)));
+  overflow: auto;
+}
+
+.more-menu-popover[data-floating] .more-menu-label {
+  overflow-wrap: anywhere;
+}
+
+.more-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1-5) var(--space-2-5);
+  border: 0;
+  border-radius: var(--radius-row);
+  background: transparent;
+  color: var(--color-text-control);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.more-menu-item:not([aria-disabled="true"]):hover:not(:disabled) {
+  background: var(--color-selected);
+}
+
+.more-menu-item[data-quiet] {
+  color: var(--color-text-secondary);
+}
+
+.more-menu-item[aria-disabled="true"],
+.more-menu-item:disabled {
+  color: var(--color-text-faint);
+  cursor: default;
+}
+
+.more-menu-item > svg {
+  flex-shrink: 0;
+  color: var(--color-link);
+}
+
+.more-menu-item[aria-disabled="true"] > svg {
+  color: inherit;
+}
+
+.more-menu-label {
+  min-width: 0;
+}
+
+.more-menu-hint {
+  display: block;
+  margin-top: var(--space-0-5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+}
+
+.more-menu-divider {
+  height: 1px;
+  margin: var(--space-1) var(--space-1-5);
+  background: var(--color-menu-divider);
+}

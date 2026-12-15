@@ -1,0 +1,34 @@
+[
+  {
+    "sessionUpdate": "agent_message_chunk",
+    "messageId": "message-one",
+    "content": {
+      "type": "text",
+      "text": "First **"
+    }
+  },
+  {
+    "sessionUpdate": "agent_message_chunk",
+    "messageId": "message-one",
+    "content": {
+      "type": "text",
+      "text": "progress**."
+    }
+  },
+  {
+    "sessionUpdate": "tool_call_update",
+    "toolCallId": "between",
+    "title": "Run check",
+    "kind": "execute",
+    "status": "completed",
+    "rawOutput": "done"
+  },
+  {
+    "sessionUpdate": "agent_message_chunk",
+    "messageId": "message-two",
+    "content": {
+      "type": "text",
+      "text": "Final `file.ts:3`.\n"
+    }
+  }
+]

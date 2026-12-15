@@ -1,0 +1,34 @@
+.plain-file-scroll,
+.plain-file-fallback {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.plain-file-fallback {
+  margin: 0;
+  color: var(--color-text);
+  font: var(--text-sm) / var(--line-height) var(--font-mono);
+  white-space: pre;
+}
+
+.plain-file {
+  display: block;
+  color-scheme: inherit;
+  --diffs-font-family: var(--font-mono);
+  --diffs-font-size: var(--text-sm);
+  --diffs-line-height: calc(var(--text-sm) * var(--line-height));
+  --diffs-gap-inline: var(--space-2);
+  --diffs-gap-block: var(--space-2);
+  --diffs-light: var(--color-text);
+  --diffs-dark: var(--color-text);
+  --diffs-light-bg: var(--color-bg);
+  --diffs-dark-bg: var(--color-bg);
+  --diffs-fg-number-override: var(--color-text-faint);
+  --diffs-bg-context-override: var(--color-bg);
+  --diffs-bg-context-gutter-override: var(--color-bg);
+  --diffs-bg-buffer-override: var(--color-bg);
+  --diffs-bg-selection-override: var(--color-selected);
+  --diffs-bg-selection-number-override: var(--color-selected);
+  --diffs-selection-number-fg: var(--color-text);
+}

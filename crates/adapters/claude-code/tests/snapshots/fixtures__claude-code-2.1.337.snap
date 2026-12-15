@@ -1,0 +1,36 @@
+---
+source: crates/adapters/claude-code/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "projects/example-demo/request-route.jsonl",
+    "records": [
+      {
+        "agent_version": null,
+        "archived": {
+          "credential": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "ae23c8ed1a12e619"
+            }
+          },
+          "provider": {
+            "$stripped": {
+              "len": 14,
+              "xxh3": "57e233169e012ab8"
+            }
+          },
+          "sessionId": "request-route",
+          "type": "api-request-route"
+        },
+        "at": null,
+        "cwd": null,
+        "events": [],
+        "git_branch": null,
+        "session": "request-route"
+      }
+    ],
+    "role": "main"
+  }
+]

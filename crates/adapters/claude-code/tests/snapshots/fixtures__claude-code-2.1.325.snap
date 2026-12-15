@@ -1,0 +1,2720 @@
+---
+source: crates/adapters/claude-code/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "projects/-Users-user-work-demo/format-metadata.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "command": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "content": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "durationMs": 180,
+            "exitCode": 0,
+            "hookEvent": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "hookName": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "stderr": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "stdout": {
+              "$stripped": {
+                "len": 23,
+                "xxh3": "a61c9d8977095f3b"
+              }
+            },
+            "toolUseID": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "type": "hook_success"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": null,
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-6",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "content": {
+              "$stripped": {
+                "len": 23,
+                "xxh3": "0e4534047b5d828b"
+              }
+            },
+            "hookEvent": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "hookName": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "toolUseID": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "type": "hook_system_message"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-6",
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-14",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "content": [
+              {
+                "$stripped": {
+                  "len": 22,
+                  "xxh3": "442a59fa434901ab"
+                }
+              }
+            ],
+            "hookEvent": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "hookName": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "toolUseID": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "type": "hook_additional_context"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-14",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 22,
+                  "xxh3": "a14e2283272b502b"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-17",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "addedLines": [],
+            "addedNames": [],
+            "failedMcpServers": [],
+            "needsAuthMcpServers": [
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            ],
+            "pendingMcpServers": [],
+            "readdedNames": [],
+            "removedNames": [],
+            "toolSearchAbsent": true,
+            "type": "deferred_tools_delta",
+            "wireHiddenNames": []
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-20",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-22",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "addedBlocks": [
+              {
+                "$stripped": {
+                  "len": 23,
+                  "xxh3": "9ae23175c94681ff"
+                }
+              }
+            ],
+            "addedNames": [
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            ],
+            "removedNames": [],
+            "type": "mcp_instructions_delta"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-22",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 23,
+                  "xxh3": "cf2126fe0fa2f93e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-27",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "addedLines": [
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            ],
+            "addedTypes": [
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            ],
+            "builtInPluginTypes": [],
+            "builtInTypes": [
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            ],
+            "isInitial": true,
+            "removedTypes": [],
+            "showConcurrencyNote": true,
+            "type": "agent_listing_delta"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-29",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-44",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "command": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "exitCode": 0,
+            "hookEvent": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "hookName": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "pluginId": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "processId": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "response": {
+              "continue": true,
+              "suppressOutput": true
+            },
+            "stderr": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "stdout": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "type": "async_hook_response"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-48",
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-54",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "files": [
+              {
+                "content": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "7e79da3729c14f2e"
+                  }
+                },
+                "path": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "7e79da3729c14f2e"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "2dd69ca9922a3f59"
+                  }
+                }
+              }
+            ],
+            "type": "instructions"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-56",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 4,
+              "xxh3": "99e389d25c10af32"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-59",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "command": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "durationMs": 1,
+            "exitCode": 1,
+            "hookEvent": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "hookName": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "stderr": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "stdout": {
+              "$stripped": {
+                "len": 0,
+                "xxh3": "2d06800538d394c2"
+              }
+            },
+            "toolUseID": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "type": "hook_non_blocking_error"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-65",
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-70",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "autoModeConsentFlow": false,
+            "bashFirst": true,
+            "bashFirstSteer": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "bypass": false,
+            "finishExposedWork": false,
+            "steerOnly": true,
+            "type": "auto_mode"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-72",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-74",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "allowedTools": [],
+            "type": "command_permissions"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-79",
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-80",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "text": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "type": "silent_turn_reminder"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-85",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-87",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "skills": [
+              {
+                "content": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "7e79da3729c14f2e"
+                  }
+                },
+                "name": {
+                  "$stripped": {
+                    "len": 2,
+                    "xxh3": "2f902f5bcc06b96c"
+                  }
+                },
+                "path": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "7e79da3729c14f2e"
+                  }
+                }
+              },
+              {
+                "content": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "7e79da3729c14f2e"
+                  }
+                },
+                "name": {
+                  "$stripped": {
+                    "len": 12,
+                    "xxh3": "633231c4cb5ca959"
+                  }
+                },
+                "path": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "7e79da3729c14f2e"
+                  }
+                }
+              }
+            ],
+            "type": "invoked_skills"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-91",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "slug": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "7e79da3729c14f2e"
+            }
+          },
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-96",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "blockHashes": [
+              {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            ],
+            "clientChange": {
+              "baseline": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              "callNumber": 1,
+              "firstChangedMessageIndex": -1,
+              "kinds": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            },
+            "firstReportForThreadInProcess": true,
+            "model": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "newlyDropped": {
+              "blockCount": 1,
+              "first": {
+                "blockIndex": 0,
+                "messageIndex": 2
+              },
+              "last": {
+                "blockIndex": 0,
+                "messageIndex": 2
+              },
+              "reason": {
+                "$stripped": {
+                  "len": 15,
+                  "xxh3": "459157e4d4e7d347"
+                }
+              },
+              "reasonCounts": {
+                "prefix_mismatch": 1
+              },
+              "turnCount": 1
+            },
+            "querySource": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "requestId": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "thinkingBlocksSent": 1,
+            "thinkingTurnsSent": 1,
+            "type": "thinking_drop"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-100",
+          "sessionId": "format-metadata",
+          "slug": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "7e79da3729c14f2e"
+            }
+          },
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-106",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "entries": [],
+            "toolInputCopies": [
+              {
+                "copy": {
+                  "$stripped": {
+                    "len": 4,
+                    "xxh3": "ce6f97fcfd639d03"
+                  }
+                },
+                "id": {
+                  "$stripped": {
+                    "len": 14,
+                    "xxh3": "56d24d57841f3b5e"
+                  }
+                }
+              }
+            ],
+            "type": "deferred_tools_record"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-108",
+          "sessionId": "format-metadata",
+          "slug": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "7e79da3729c14f2e"
+            }
+          },
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-110",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "content": {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              "contentDiffersFromDisk": false,
+              "path": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              "type": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "2dd69ca9922a3f59"
+                }
+              }
+            },
+            "displayPath": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "path": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "type": "nested_memory"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-112",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 4,
+              "xxh3": "99e389d25c10af32"
+            }
+          },
+          "sessionId": "format-metadata",
+          "slug": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "7e79da3729c14f2e"
+            }
+          },
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-116",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "text": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "type": "total_tokens_reminder"
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-143",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-145",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "permissionMode": {
+            "$stripped": {
+              "len": 4,
+              "xxh3": "0d7abd03143e8e58"
+            }
+          },
+          "sessionId": "format-metadata",
+          "type": "permission-mode"
+        },
+        "at": null,
+        "cwd": null,
+        "events": [],
+        "git_branch": null,
+        "session": "format-metadata"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "attachment": {
+            "remaining": 0.15,
+            "total": 0.15,
+            "type": "budget_usd",
+            "used": 0
+          },
+          "cwd": "/work/demo",
+          "entrypoint": "fixture",
+          "gitBranch": "fixture",
+          "isSidechain": false,
+          "parentUuid": "fixture-id-146",
+          "rendered": [
+            {
+              "content": {
+                "$stripped": {
+                  "len": 74,
+                  "xxh3": "37f81cd78e116927"
+                }
+              }
+            }
+          ],
+          "renderedRole": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "b3fb690dddd92df0"
+            }
+          },
+          "sessionId": "format-metadata",
+          "timestamp": "2026-11-25T00:00:00Z",
+          "type": "attachment",
+          "userType": "fixture",
+          "uuid": "fixture-id-147",
+          "version": "2.1.325"
+        },
+        "at": 1795564800000,
+        "cwd": "/work/demo",
+        "events": [],
+        "git_branch": "fixture",
+        "session": "format-metadata"
+      }
+    ],
+    "role": "main"
+  },
+  {
+    "file": "projects/example-content/00000000-0000-4000-8000-000000000001.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/example/content",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "main",
+          "isSidechain": false,
+          "message": {
+            "content": "Reply exactly: CONTENT-SEED.",
+            "role": "user"
+          },
+          "parentUuid": "00000000-0000-4000-8000-000000000012",
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "6c5b964d9473ac1a"
+            }
+          },
+          "promptId": "00000000-0000-4000-8000-000000000017",
+          "promptSource": "sdk",
+          "sessionId": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-11-25T06:26:50.413Z",
+          "turnOrigin": "sdk",
+          "turnPosition": {
+            "promptIndex": 0,
+            "turnIndex": 1
+          },
+          "turnPromptId": {
+            "$stripped": {
+              "len": 36,
+              "xxh3": "adb6c905c10e3db7"
+            }
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "00000000-0000-4000-8000-000000000018",
+          "version": "2.1.325"
+        },
+        "at": 1795588010413,
+        "cwd": "/example/content",
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "Reply exactly: CONTENT-SEED."
+          }
+        ],
+        "git_branch": "main",
+        "input": {
+          "evidence": "source_metadata",
+          "origin": "unknown",
+          "source_input_id": "00000000-0000-4000-8000-000000000018"
+        },
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "advisorModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "apiBlockIndex": 0,
+          "cwd": "/example/content",
+          "effort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "entrypoint": "sdk-cli",
+          "gitBranch": "main",
+          "isSidechain": false,
+          "madeBy": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "72347b00c5cd9f16"
+            }
+          },
+          "message": {
+            "container": null,
+            "content": [
+              {
+                "text": "CONTENT-SEED.",
+                "type": "text"
+              }
+            ],
+            "context_management": null,
+            "diagnostics": null,
+            "id": "msg_content_020",
+            "input_transformations": [],
+            "model": "claude-opus-5-5",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 4486,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 4486,
+              "cache_read_input_tokens": 6531,
+              "fallback_credit": null,
+              "inference_geo": {
+                "$stripped": {
+                  "len": 6,
+                  "xxh3": "fa1e4d775d32dbbe"
+                }
+              },
+              "input_tokens": 2,
+              "iterations": [
+                {
+                  "cache_creation": {
+                    "ephemeral_1h_input_tokens": 4486,
+                    "ephemeral_5m_input_tokens": 0
+                  },
+                  "cache_creation_input_tokens": 4486,
+                  "cache_read_input_tokens": 6531,
+                  "input_tokens": 2,
+                  "output_tokens": 12,
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "0b1ca9b8977554fa"
+                    }
+                  }
+                }
+              ],
+              "output_tokens": 12,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "server_tool_use": {
+                "web_fetch_requests": 0,
+                "web_search_requests": 0
+              },
+              "service_tier": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              },
+              "speed": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              }
+            }
+          },
+          "parentUuid": "00000000-0000-4000-8000-000000000011",
+          "perTurnEffort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "promptCacheRequested": {
+            "$stripped": {
+              "len": 2,
+              "xxh3": "147b6827d765c84d"
+            }
+          },
+          "requestId": "req_content_023",
+          "requestRef": {
+            "$stripped": {
+              "len": 36,
+              "xxh3": "f5709193935aef50"
+            }
+          },
+          "requestedModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "sessionId": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-11-25T06:26:52.928Z",
+          "type": "assistant",
+          "userType": "external",
+          "uuid": "00000000-0000-4000-8000-000000000015",
+          "version": "2.1.325"
+        },
+        "at": 1795588012928,
+        "cwd": "/example/content",
+        "events": [
+          {
+            "kind": "reply",
+            "text": "CONTENT-SEED."
+          }
+        ],
+        "git_branch": "main",
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/example/content",
+          "entrypoint": "catch",
+          "gitBranch": "main",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+                "type": "text"
+              }
+            ],
+            "role": "user"
+          },
+          "origin": {
+            "kind": "human"
+          },
+          "parentUuid": "00000000-0000-4000-8000-000000000006",
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "6c5b964d9473ac1a"
+            }
+          },
+          "promptId": "00000000-0000-4000-8000-000000000003",
+          "promptSource": "sdk",
+          "sessionId": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-11-25T06:34:23.194Z",
+          "turnAttributionKey": "00000000-0000-4000-8000-000000000008",
+          "turnOrigin": "human",
+          "turnPosition": {
+            "promptIndex": 1,
+            "turnIndex": 2
+          },
+          "turnPromptId": {
+            "$stripped": {
+              "len": 36,
+              "xxh3": "deef6f0cacc7ecae"
+            }
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "00000000-0000-4000-8000-000000000008",
+          "version": "2.1.325"
+        },
+        "at": 1795588463194,
+        "cwd": "/example/content",
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`."
+          }
+        ],
+        "git_branch": "main",
+        "input": {
+          "evidence": "source_metadata",
+          "origin": "interactive",
+          "source_input_id": "00000000-0000-4000-8000-000000000008"
+        },
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "advisorModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "apiBlockIndex": 0,
+          "cwd": "/example/content",
+          "effort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "entrypoint": "catch",
+          "gitBranch": "main",
+          "isSidechain": false,
+          "madeBy": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "72347b00c5cd9f16"
+            }
+          },
+          "message": {
+            "container": null,
+            "content": [
+              {
+                "caller": {
+                  "type": {
+                    "$stripped": {
+                      "len": 6,
+                      "xxh3": "545e2e7bcc3c6f2c"
+                    }
+                  }
+                },
+                "id": "toolu_content_026",
+                "input": {
+                  "file_path": "/example/content/src/view.tsx"
+                },
+                "name": "Read",
+                "type": "tool_use"
+              }
+            ],
+            "context_management": null,
+            "diagnostics": {
+              "cache_miss_reason": {
+                "cache_missed_input_tokens": 10814,
+                "type": {
+                  "$stripped": {
+                    "len": 13,
+                    "xxh3": "131e15e0f39bf93f"
+                  }
+                }
+              }
+            },
+            "id": "msg_content_021",
+            "input_transformations": [],
+            "model": "claude-opus-5-5",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "tool_use",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 49488,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 49488,
+              "cache_read_input_tokens": 0,
+              "fallback_credit": null,
+              "inference_geo": {
+                "$stripped": {
+                  "len": 6,
+                  "xxh3": "fa1e4d775d32dbbe"
+                }
+              },
+              "input_tokens": 2,
+              "iterations": [
+                {
+                  "cache_creation": {
+                    "ephemeral_1h_input_tokens": 49488,
+                    "ephemeral_5m_input_tokens": 0
+                  },
+                  "cache_creation_input_tokens": 49488,
+                  "cache_read_input_tokens": 0,
+                  "input_tokens": 2,
+                  "output_tokens": 177,
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "0b1ca9b8977554fa"
+                    }
+                  }
+                }
+              ],
+              "output_tokens": 177,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "server_tool_use": {
+                "web_fetch_requests": 0,
+                "web_search_requests": 0
+              },
+              "service_tier": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              },
+              "speed": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              }
+            }
+          },
+          "parentUuid": "00000000-0000-4000-8000-000000000005",
+          "perTurnEffort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "promptCacheRequested": {
+            "$stripped": {
+              "len": 2,
+              "xxh3": "147b6827d765c84d"
+            }
+          },
+          "requestId": "req_content_024",
+          "requestRef": {
+            "$stripped": {
+              "len": 36,
+              "xxh3": "ef1cacac45665665"
+            }
+          },
+          "requestedModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "sessionId": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-11-25T06:34:28.121Z",
+          "toolInputStreamMs": 919,
+          "type": "assistant",
+          "userType": "external",
+          "uuid": "00000000-0000-4000-8000-000000000014",
+          "version": "2.1.325",
+          "wireToolInputs": {
+            "toolu_content_026": {
+              "file_path": {
+                "$stripped": {
+                  "len": 29,
+                  "xxh3": "24a2dcf62bbd5450"
+                }
+              }
+            }
+          }
+        },
+        "at": 1795588468121,
+        "cwd": "/example/content",
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "Read",
+            "target": "/example/content/src/view.tsx",
+            "writes": null
+          }
+        ],
+        "git_branch": "main",
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/example/content",
+          "entrypoint": "catch",
+          "gitBranch": "main",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "content": {
+                  "$stripped": {
+                    "len": 101,
+                    "xxh3": "d30c035d4778bfaf"
+                  }
+                },
+                "tool_use_id": "toolu_content_026",
+                "type": "tool_result"
+              }
+            ],
+            "role": "user"
+          },
+          "parentUuid": "00000000-0000-4000-8000-000000000014",
+          "permissionDecision": {
+            "decision": {
+              "$stripped": {
+                "len": 6,
+                "xxh3": "6507c531d1cd34cf"
+              }
+            },
+            "reasonType": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "66eb39bfed1b06d8"
+              }
+            },
+            "source": {
+              "$stripped": {
+                "len": 6,
+                "xxh3": "962a2e4df3b6b949"
+              }
+            }
+          },
+          "promptId": "00000000-0000-4000-8000-000000000003",
+          "sessionId": "00000000-0000-4000-8000-000000000001",
+          "sourceToolAssistantUUID": "00000000-0000-4000-8000-000000000014",
+          "timestamp": "2026-11-25T06:34:28.206Z",
+          "toolUseResult": {
+            "file": {
+              "content": {
+                "$stripped": {
+                  "len": 93,
+                  "xxh3": "565bdc07329f1ad1"
+                }
+              },
+              "filePath": {
+                "$stripped": {
+                  "len": 29,
+                  "xxh3": "24a2dcf62bbd5450"
+                }
+              },
+              "numLines": 4,
+              "startLine": 1,
+              "totalLines": 4
+            },
+            "type": "text"
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "00000000-0000-4000-8000-000000000004",
+          "version": "2.1.325"
+        },
+        "at": 1795588468206,
+        "cwd": "/example/content",
+        "events": [],
+        "git_branch": "main",
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "advisorModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "apiBlockIndex": 1,
+          "cwd": "/example/content",
+          "effort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "entrypoint": "catch",
+          "gitBranch": "main",
+          "isSidechain": false,
+          "madeBy": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "72347b00c5cd9f16"
+            }
+          },
+          "message": {
+            "container": null,
+            "content": [
+              {
+                "caller": {
+                  "type": {
+                    "$stripped": {
+                      "len": 6,
+                      "xxh3": "545e2e7bcc3c6f2c"
+                    }
+                  }
+                },
+                "id": "toolu_content_027",
+                "input": {
+                  "command": "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'",
+                  "description": {
+                    "$stripped": {
+                      "len": 36,
+                      "xxh3": "efed986accb4cd36"
+                    }
+                  }
+                },
+                "name": "Bash",
+                "type": "tool_use"
+              }
+            ],
+            "context_management": null,
+            "diagnostics": {
+              "cache_miss_reason": {
+                "cache_missed_input_tokens": 10814,
+                "type": {
+                  "$stripped": {
+                    "len": 13,
+                    "xxh3": "131e15e0f39bf93f"
+                  }
+                }
+              }
+            },
+            "id": "msg_content_021",
+            "input_transformations": [],
+            "model": "claude-opus-5-5",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "tool_use",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 49488,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 49488,
+              "cache_read_input_tokens": 0,
+              "fallback_credit": null,
+              "inference_geo": {
+                "$stripped": {
+                  "len": 6,
+                  "xxh3": "fa1e4d775d32dbbe"
+                }
+              },
+              "input_tokens": 2,
+              "iterations": [
+                {
+                  "cache_creation": {
+                    "ephemeral_1h_input_tokens": 49488,
+                    "ephemeral_5m_input_tokens": 0
+                  },
+                  "cache_creation_input_tokens": 49488,
+                  "cache_read_input_tokens": 0,
+                  "input_tokens": 2,
+                  "output_tokens": 177,
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "0b1ca9b8977554fa"
+                    }
+                  }
+                }
+              ],
+              "output_tokens": 177,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "server_tool_use": {
+                "web_fetch_requests": 0,
+                "web_search_requests": 0
+              },
+              "service_tier": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              },
+              "speed": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              }
+            }
+          },
+          "parentUuid": "00000000-0000-4000-8000-000000000004",
+          "perTurnEffort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "promptCacheRequested": {
+            "$stripped": {
+              "len": 2,
+              "xxh3": "147b6827d765c84d"
+            }
+          },
+          "requestId": "req_content_024",
+          "requestRef": {
+            "$stripped": {
+              "len": 36,
+              "xxh3": "ef1cacac45665665"
+            }
+          },
+          "requestedModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "sessionId": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-11-25T06:34:28.243Z",
+          "toolInputStreamMs": 107,
+          "type": "assistant",
+          "userType": "external",
+          "uuid": "00000000-0000-4000-8000-000000000009",
+          "version": "2.1.325",
+          "wireToolInputs": {
+            "toolu_content_027": {
+              "command": {
+                "$stripped": {
+                  "len": 35,
+                  "xxh3": "4810dd8f72fc7dcc"
+                }
+              },
+              "description": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "efed986accb4cd36"
+                }
+              }
+            }
+          }
+        },
+        "at": 1795588468243,
+        "cwd": "/example/content",
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "Bash",
+            "target": "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'",
+            "writes": null
+          }
+        ],
+        "git_branch": "main",
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/example/content",
+          "entrypoint": "catch",
+          "gitBranch": "main",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "content": {
+                  "$stripped": {
+                    "len": 15,
+                    "xxh3": "66b3f47e5b2e70e0"
+                  }
+                },
+                "is_error": true,
+                "tool_use_id": "toolu_content_027",
+                "type": "tool_result"
+              }
+            ],
+            "role": "user"
+          },
+          "parentUuid": "00000000-0000-4000-8000-000000000009",
+          "permissionDecision": {
+            "decision": {
+              "$stripped": {
+                "len": 6,
+                "xxh3": "6507c531d1cd34cf"
+              }
+            },
+            "grantScope": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "589b38dad1f027d9"
+              }
+            },
+            "reasonCode": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "ba7129fff81afe64"
+              }
+            },
+            "source": {
+              "$stripped": {
+                "len": 14,
+                "xxh3": "d6340fe54aa65d9c"
+              }
+            }
+          },
+          "promptId": "00000000-0000-4000-8000-000000000003",
+          "sandboxed": false,
+          "sessionId": "00000000-0000-4000-8000-000000000001",
+          "sourceToolAssistantUUID": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-11-25T06:34:41.179Z",
+          "toolUseResult": {
+            "$stripped": {
+              "len": 22,
+              "xxh3": "a957a918d95482e0"
+            }
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "00000000-0000-4000-8000-000000000016",
+          "version": "2.1.325"
+        },
+        "at": 1795588481179,
+        "cwd": "/example/content",
+        "events": [],
+        "git_branch": "main",
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "advisorModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "apiBlockIndex": 1,
+          "cwd": "/example/content",
+          "effort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "entrypoint": "catch",
+          "gitBranch": "main",
+          "isSidechain": false,
+          "madeBy": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "72347b00c5cd9f16"
+            }
+          },
+          "message": {
+            "container": null,
+            "content": [
+              {
+                "text": "[view](src/view.tsx:3)",
+                "type": "text"
+              }
+            ],
+            "context_management": null,
+            "diagnostics": null,
+            "id": "msg_content_022",
+            "input_transformations": [],
+            "model": "claude-opus-5-5",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 10832,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 10832,
+              "cache_read_input_tokens": 49488,
+              "fallback_credit": null,
+              "inference_geo": {
+                "$stripped": {
+                  "len": 6,
+                  "xxh3": "fa1e4d775d32dbbe"
+                }
+              },
+              "input_tokens": 2,
+              "iterations": [
+                {
+                  "cache_creation": {
+                    "ephemeral_1h_input_tokens": 10832,
+                    "ephemeral_5m_input_tokens": 0
+                  },
+                  "cache_creation_input_tokens": 10832,
+                  "cache_read_input_tokens": 49488,
+                  "input_tokens": 2,
+                  "output_tokens": 59,
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "0b1ca9b8977554fa"
+                    }
+                  }
+                }
+              ],
+              "output_tokens": 59,
+              "output_tokens_details": {
+                "thinking_tokens": 44
+              },
+              "server_tool_use": {
+                "web_fetch_requests": 0,
+                "web_search_requests": 0
+              },
+              "service_tier": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              },
+              "speed": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              }
+            }
+          },
+          "parentUuid": "00000000-0000-4000-8000-000000000002",
+          "perTurnEffort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "promptCacheRequested": {
+            "$stripped": {
+              "len": 2,
+              "xxh3": "147b6827d765c84d"
+            }
+          },
+          "requestId": "req_content_025",
+          "requestRef": {
+            "$stripped": {
+              "len": 36,
+              "xxh3": "30ef64aeced3434b"
+            }
+          },
+          "requestedModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "sessionId": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-11-25T06:34:43.602Z",
+          "type": "assistant",
+          "userType": "external",
+          "uuid": "00000000-0000-4000-8000-000000000007",
+          "version": "2.1.325"
+        },
+        "at": 1795588483602,
+        "cwd": "/example/content",
+        "events": [
+          {
+            "kind": "reply",
+            "text": "[view](src/view.tsx:3)"
+          }
+        ],
+        "git_branch": "main",
+        "session": "00000000-0000-4000-8000-000000000001"
+      }
+    ],
+    "role": "main"
+  },
+  {
+    "file": "projects/example-controls/compact.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/Users/user/work/example-controls",
+          "entrypoint": "catch",
+          "gitBranch": "example-compact-gitbranch",
+          "isSidechain": false,
+          "message": {
+            "content": "<command-name>/compact</command-name>\n            <command-message>compact</command-message>\n            <command-args></command-args>",
+            "role": "user"
+          },
+          "parentUuid": "example-compact-parentuuid",
+          "promptId": "example-compact-promptid",
+          "sessionId": "example-compact-sessionid",
+          "slug": {
+            "$stripped": {
+              "len": 20,
+              "xxh3": "9a208f90f63b7ba9"
+            }
+          },
+          "timestamp": "2026-11-20T10:00:00Z",
+          "turnAttributionKey": "example-compact-turnattributionkey",
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-compact-turnattributionkey",
+          "version": "2.1.325"
+        },
+        "at": 1795168800000,
+        "cwd": "/Users/user/work/example-controls",
+        "events": [],
+        "git_branch": "example-compact-gitbranch",
+        "session": "example-compact-sessionid"
+      }
+    ],
+    "role": "main"
+  },
+  {
+    "file": "projects/example-demo/00000000-0000-4000-8000-000000000003.jsonl",
+    "records": [
+      {
+        "agent_version": null,
+        "archived": {
+          "customTitle": "Example session name",
+          "sessionId": "00000000-0000-4000-8000-000000000003",
+          "type": "custom-title"
+        },
+        "at": null,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "session_title",
+            "manual": true,
+            "text": "Example session name"
+          }
+        ],
+        "git_branch": null,
+        "session": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "agentName": {
+            "$stripped": {
+              "len": 20,
+              "xxh3": "766d70bfc59d5065"
+            }
+          },
+          "sessionId": "00000000-0000-4000-8000-000000000003",
+          "type": "agent-name"
+        },
+        "at": null,
+        "cwd": null,
+        "events": [],
+        "git_branch": null,
+        "session": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "accountUuid": {
+            "$stripped": {
+              "len": 36,
+              "xxh3": "592233f121e91f41"
+            }
+          },
+          "organizationUuid": {
+            "$stripped": {
+              "len": 36,
+              "xxh3": "ca189ba0a564adf2"
+            }
+          },
+          "sessionId": "00000000-0000-4000-8000-000000000003",
+          "type": "session-owner"
+        },
+        "at": null,
+        "cwd": null,
+        "events": [],
+        "git_branch": null,
+        "session": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/home/user/work/demo",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "example-branch",
+          "isSidechain": false,
+          "message": {
+            "content": "Reply with FIRST_REPLY.",
+            "role": "user"
+          },
+          "parentUuid": null,
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "6c5b964d9473ac1a"
+            }
+          },
+          "promptId": "example-promptId-3",
+          "promptSource": "sdk",
+          "sessionId": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-11-22T14:39:48.165Z",
+          "turnOrigin": "sdk",
+          "turnPosition": {
+            "promptIndex": 0,
+            "turnIndex": 1
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-id-9",
+          "version": "2.1.325"
+        },
+        "at": 1795358388165,
+        "cwd": "/home/user/work/demo",
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "Reply with FIRST_REPLY."
+          }
+        ],
+        "git_branch": "example-branch",
+        "input": {
+          "evidence": "source_metadata",
+          "origin": "unknown",
+          "source_input_id": "example-id-9"
+        },
+        "session": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "advisorModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "apiBlockIndex": 0,
+          "cwd": "/home/user/work/demo",
+          "effort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "entrypoint": "sdk-cli",
+          "gitBranch": "example-branch",
+          "isSidechain": false,
+          "madeBy": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "72347b00c5cd9f16"
+            }
+          },
+          "message": {
+            "container": null,
+            "content": [
+              {
+                "text": "FIRST_REPLY",
+                "type": "text"
+              }
+            ],
+            "context_management": null,
+            "diagnostics": null,
+            "id": "example-id-11",
+            "input_transformations": [],
+            "model": "claude-opus-5-5",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 2693,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 2693,
+              "cache_read_input_tokens": 649,
+              "fallback_credit": null,
+              "inference_geo": {
+                "$stripped": {
+                  "len": 6,
+                  "xxh3": "fa1e4d775d32dbbe"
+                }
+              },
+              "input_tokens": 2,
+              "iterations": [
+                {
+                  "cache_creation": {
+                    "ephemeral_1h_input_tokens": 2693,
+                    "ephemeral_5m_input_tokens": 0
+                  },
+                  "cache_creation_input_tokens": 2693,
+                  "cache_read_input_tokens": 649,
+                  "input_tokens": 2,
+                  "output_tokens": 22,
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "0b1ca9b8977554fa"
+                    }
+                  }
+                }
+              ],
+              "output_tokens": 22,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "server_tool_use": {
+                "web_fetch_requests": 0,
+                "web_search_requests": 0
+              },
+              "service_tier": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              },
+              "speed": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              }
+            }
+          },
+          "parentUuid": "example-id-10",
+          "perTurnEffort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "promptCacheRequested": {
+            "$stripped": {
+              "len": 2,
+              "xxh3": "147b6827d765c84d"
+            }
+          },
+          "requestId": "example-id-12",
+          "requestRef": {
+            "$stripped": {
+              "len": 20,
+              "xxh3": "7362bc5cbba5fb5c"
+            }
+          },
+          "requestedModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "sessionId": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-11-22T14:39:50.633Z",
+          "type": "assistant",
+          "userType": "external",
+          "uuid": "example-id-13",
+          "version": "2.1.325"
+        },
+        "at": 1795358390633,
+        "cwd": "/home/user/work/demo",
+        "events": [
+          {
+            "kind": "reply",
+            "text": "FIRST_REPLY"
+          }
+        ],
+        "git_branch": "example-branch",
+        "session": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/home/user/work/demo",
+          "entrypoint": "catch",
+          "gitBranch": "example-branch",
+          "isSidechain": false,
+          "message": {
+            "content": [
+              {
+                "text": "Reply with SECOND_REPLY.",
+                "type": "text"
+              }
+            ],
+            "role": "user"
+          },
+          "origin": {
+            "kind": "human"
+          },
+          "parentUuid": "example-id-14",
+          "permissionMode": {
+            "$stripped": {
+              "len": 7,
+              "xxh3": "6c5b964d9473ac1a"
+            }
+          },
+          "promptId": "example-promptId-5",
+          "promptSource": "sdk",
+          "sessionId": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-11-22T14:41:35.627Z",
+          "turnAttributionKey": "example-id-15",
+          "turnOrigin": "human",
+          "turnPosition": {
+            "promptIndex": 1,
+            "turnIndex": 2
+          },
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-id-15",
+          "version": "2.1.325"
+        },
+        "at": 1795358495627,
+        "cwd": "/home/user/work/demo",
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "Reply with SECOND_REPLY."
+          }
+        ],
+        "git_branch": "example-branch",
+        "input": {
+          "evidence": "source_metadata",
+          "origin": "interactive",
+          "source_input_id": "example-id-15"
+        },
+        "session": "00000000-0000-4000-8000-000000000003"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "advisorModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "apiBlockIndex": 0,
+          "cwd": "/home/user/work/demo",
+          "effort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "entrypoint": "catch",
+          "gitBranch": "example-branch",
+          "isSidechain": false,
+          "madeBy": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "72347b00c5cd9f16"
+            }
+          },
+          "message": {
+            "container": null,
+            "content": [
+              {
+                "text": "SECOND_REPLY",
+                "type": "text"
+              }
+            ],
+            "context_management": null,
+            "diagnostics": {
+              "cache_miss_reason": {
+                "cache_missed_input_tokens": 3448,
+                "type": {
+                  "$stripped": {
+                    "len": 13,
+                    "xxh3": "131e15e0f39bf93f"
+                  }
+                }
+              }
+            },
+            "id": "example-id-17",
+            "input_transformations": [],
+            "model": "claude-opus-5-5",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 42068,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 42068,
+              "cache_read_input_tokens": 0,
+              "fallback_credit": null,
+              "inference_geo": {
+                "$stripped": {
+                  "len": 6,
+                  "xxh3": "fa1e4d775d32dbbe"
+                }
+              },
+              "input_tokens": 2,
+              "iterations": [
+                {
+                  "cache_creation": {
+                    "ephemeral_1h_input_tokens": 42068,
+                    "ephemeral_5m_input_tokens": 0
+                  },
+                  "cache_creation_input_tokens": 42068,
+                  "cache_read_input_tokens": 0,
+                  "input_tokens": 2,
+                  "output_tokens": 19,
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "0b1ca9b8977554fa"
+                    }
+                  }
+                }
+              ],
+              "output_tokens": 19,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "server_tool_use": {
+                "web_fetch_requests": 0,
+                "web_search_requests": 0
+              },
+              "service_tier": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              },
+              "speed": {
+                "$stripped": {
+                  "len": 8,
+                  "xxh3": "edc980728c6c3d57"
+                }
+              }
+            }
+          },
+          "parentUuid": "example-id-16",
+          "perTurnEffort": {
+            "$stripped": {
+              "len": 6,
+              "xxh3": "639a50dd9b048bce"
+            }
+          },
+          "promptCacheRequested": {
+            "$stripped": {
+              "len": 2,
+              "xxh3": "147b6827d765c84d"
+            }
+          },
+          "requestId": "example-id-18",
+          "requestRef": {
+            "$stripped": {
+              "len": 20,
+              "xxh3": "2c21a90137a7db5f"
+            }
+          },
+          "requestedModel": {
+            "$stripped": {
+              "len": 15,
+              "xxh3": "d82a833f564e8ef6"
+            }
+          },
+          "sessionId": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-11-22T14:41:37.215Z",
+          "type": "assistant",
+          "userType": "external",
+          "uuid": "example-id-19",
+          "version": "2.1.325"
+        },
+        "at": 1795358497215,
+        "cwd": "/home/user/work/demo",
+        "events": [
+          {
+            "kind": "reply",
+            "text": "SECOND_REPLY"
+          }
+        ],
+        "git_branch": "example-branch",
+        "session": "00000000-0000-4000-8000-000000000003"
+      }
+    ],
+    "role": "main"
+  },
+  {
+    "file": "projects/example-local-commands/local-commands.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/Users/user/work/demo",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "HEAD",
+          "isMeta": true,
+          "isSidechain": false,
+          "message": {
+            "content": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "bcfca6e8989a275c"
+              }
+            },
+            "role": "user"
+          },
+          "parentUuid": "example-local-1",
+          "promptId": "example-local-2",
+          "sessionId": "example-local-session",
+          "timestamp": "2026-12-02T00:00:00Z",
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-local-3",
+          "version": "2.1.325"
+        },
+        "at": 1796169600000,
+        "cwd": "/Users/user/work/demo",
+        "events": [],
+        "git_branch": "HEAD",
+        "input": {
+          "evidence": "source_metadata",
+          "origin": "automated",
+          "source_input_id": "example-local-3"
+        },
+        "session": "example-local-session"
+      },
+      {
+        "agent_version": "2.1.325",
+        "archived": {
+          "cwd": "/Users/user/work/demo",
+          "entrypoint": "sdk-cli",
+          "gitBranch": "HEAD",
+          "isSidechain": false,
+          "message": {
+            "content": "<command-name>/usage</command-name>\n            <command-message>usage</command-message>\n            <command-args></command-args>",
+            "role": "user"
+          },
+          "parentUuid": "example-local-3",
+          "promptId": "example-local-2",
+          "sessionId": "example-local-session",
+          "timestamp": "2026-12-02T00:00:00Z",
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-local-7",
+          "version": "2.1.325"
+        },
+        "at": 1796169600000,
+        "cwd": "/Users/user/work/demo",
+        "events": [],
+        "git_branch": "HEAD",
+        "session": "example-local-session"
+      }
+    ],
+    "role": "main"
+  }
+]

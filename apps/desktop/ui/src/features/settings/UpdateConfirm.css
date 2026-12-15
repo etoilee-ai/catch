@@ -1,0 +1,32 @@
+.update-confirm {
+  inline-size: min(var(--dialog-width), calc(100vw - 2 * var(--space-5)));
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-dialog);
+  color: var(--color-text);
+  box-shadow: var(--shadow-dialog);
+}
+
+.update-confirm::backdrop {
+  background: var(--color-dialog-backdrop);
+}
+
+.update-confirm h2 {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.update-confirm p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+}
+
+.update-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}

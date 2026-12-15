@@ -1,0 +1,457 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "Reply exactly: CONTENT-SEED.",
+          "type": "text"
+        },
+        "messageId": "00000000-0000-4000-8000-000000000005",
+        "sessionUpdate": "user_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "CONTENT-SEED.",
+          "type": "text"
+        },
+        "messageId": "msg_content_023",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "I",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "\u2019ll",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": " read",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": " ",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "`src",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "/view",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": ".ts",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "x",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "` and",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": " run",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": " the",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": " command",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": ".",
+          "type": "text"
+        },
+        "messageId": "msg_content_024",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "kind": "read",
+        "locations": [
+          {
+            "path": "/example/content/src/view.tsx"
+          }
+        ],
+        "name": "exec_command",
+        "sessionUpdate": "tool_call",
+        "status": "in_progress",
+        "title": "Read file '/example/content/src/view.tsx'",
+        "toolCallId": "exec-00000000-0000-4000-8000-000000000016"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "terminal_output_delta": {
+            "data": "export const item = \"content\";\nexport const enabled = true;\nexport const label = \"baseline\";\n",
+            "terminal_id": "exec-00000000-0000-4000-8000-000000000016"
+          }
+        },
+        "rawOutput": {
+          "exit_code": 0
+        },
+        "sessionUpdate": "tool_call_update",
+        "status": "completed",
+        "toolCallId": "exec-00000000-0000-4000-8000-000000000016"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "terminal_info": {
+            "cwd": "/example/content",
+            "terminal_id": "exec-00000000-0000-4000-8000-000000000020"
+          }
+        },
+        "content": [
+          {
+            "terminalId": "exec-00000000-0000-4000-8000-000000000020",
+            "type": "terminal"
+          }
+        ],
+        "kind": "execute",
+        "name": "exec_command",
+        "rawInput": {
+          "command": "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'",
+          "cwd": "/example/content"
+        },
+        "sessionUpdate": "tool_call",
+        "status": "in_progress",
+        "title": "printf \"A\\nB\\n\" >&2; exit 7",
+        "toolCallId": "exec-00000000-0000-4000-8000-000000000020"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "_meta": {
+          "terminal_exit": {
+            "exit_code": 7,
+            "signal": null,
+            "terminal_id": "exec-00000000-0000-4000-8000-000000000020"
+          },
+          "terminal_output_delta": {
+            "data": "A\nB\n",
+            "terminal_id": "exec-00000000-0000-4000-8000-000000000020"
+          }
+        },
+        "sessionUpdate": "tool_call_update",
+        "status": "failed",
+        "toolCallId": "exec-00000000-0000-4000-8000-000000000020"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "[",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "view",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "](",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "src",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "/view",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": ".ts",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": "x",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": ":3",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "session/update",
+    "params": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "update": {
+        "content": {
+          "text": ")",
+          "type": "text"
+        },
+        "messageId": "msg_content_025",
+        "sessionUpdate": "agent_message_chunk"
+      }
+    }
+  }
+]

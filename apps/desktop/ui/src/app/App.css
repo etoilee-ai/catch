@@ -1,0 +1,495 @@
+.app {
+  /* Keep absolute accessibility labels inside the window, including in scrolled pages. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--rail-width);
+  padding: 0 var(--space-2-5) var(--space-3);
+  border-right: 1px solid var(--color-rail-border);
+  background: var(--color-bg-rail);
+}
+
+.rail-titlebar {
+  flex-shrink: 0;
+  height: var(--space-11);
+}
+
+.rail-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-25);
+  padding: 0 var(--space-2) var(--space-4);
+  font-size: var(--text-brand);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-brand);
+}
+
+/* Without the traffic lights above it, the brand needs its own room at the top. */
+.rail > .rail-brand:first-child,
+.rail > .rail-back:first-child {
+  padding-top: var(--space-4);
+}
+
+.rail-search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--field-height);
+  margin: 0 var(--space-0-5) var(--space-3-5);
+  padding: 0 var(--space-2-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--color-rail-field);
+  color: var(--color-text-faint);
+  font: inherit;
+  font-size: var(--text-control);
+  cursor: pointer;
+}
+
+.rail-search:hover {
+  border-color: var(--color-border-control);
+}
+
+.rail-search:focus-visible,
+.rail-settings:focus-visible,
+.rail-back:focus-visible,
+.agent-entry:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.rail-search-label {
+  flex: 1;
+  text-align: left;
+}
+
+.rail-search kbd {
+  padding: 0 var(--space-1-25);
+  border: 1px solid var(--color-kbd-border);
+  border-radius: var(--radius-kbd);
+  font-family: inherit;
+  font-size: var(--text-2xs);
+}
+
+.rail-pages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.rail-pages ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rail-pages-main {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.rail-pages-main > :not(.rail-projects) {
+  flex-shrink: 0;
+}
+
+.rail-projects {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+
+/* A project row's height while the list is read: a line where the name will be. */
+.rail-skeleton {
+  padding: var(--space-2) var(--space-2-75);
+}
+
+.rail-skeleton .rail-skeleton-line {
+  inline-size: 60%;
+  margin-block: var(--space-1);
+}
+
+.rail-label {
+  display: block;
+  margin: 0 var(--space-2) var(--space-1-5);
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
+}
+
+.rail-divider {
+  height: 1px;
+  margin: var(--space-3-5) var(--space-2) var(--space-2-5);
+  background: var(--color-divider);
+}
+
+.rail-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-2) var(--space-1) 0;
+}
+
+.rail-settings {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border: 0;
+  border-radius: var(--radius-segment);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.rail-settings:hover {
+  background: var(--color-rail-hover);
+}
+
+.rail-update-dot {
+  flex-shrink: 0;
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-link);
+}
+
+.rail-settings .rail-update-dot {
+  position: absolute;
+  inset: var(--space-1) var(--space-1) auto auto;
+}
+
+.rail-update-row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+/* The update action shares the rail's quiet tint; notes stay a secondary icon. */
+.rail-update-row > .button:first-child {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-segment);
+  background: var(--color-update-tint);
+  color: var(--color-link);
+  font: inherit;
+  font-size: var(--text-meta);
+  text-align: start;
+  cursor: pointer;
+}
+
+.rail-update-row > .button:first-child:hover:not([aria-disabled="true"]) {
+  background: var(--color-update-tint-hover);
+}
+
+.rail-update-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-entry-anchor {
+  position: static;
+  margin-left: auto;
+}
+
+/* The card spans the whole foot of the rail, above it, as the design draws it. */
+.rail-foot {
+  position: relative;
+}
+
+.agent-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-segment);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-meta);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.agent-entry .agent-entry-skeleton {
+  inline-size: 48px;
+  margin-block: 0;
+}
+
+.agent-entry:hover,
+.agent-entry-anchor:focus-within .agent-entry {
+  background: var(--color-rail-hover);
+}
+
+.agent-entry-dots {
+  display: inline-flex;
+  align-items: center;
+  padding-left: var(--space-0-75);
+}
+
+/* The dots overlap, each ringed in the rail's colour so it reads as its own. */
+.agent-entry-dots .agent-dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  box-shadow: 0 0 0 2px var(--color-bg-rail);
+}
+
+.agent-entry-dots .agent-dot + .agent-dot {
+  margin-left: calc(-1 * var(--space-0-75));
+}
+
+.agent-entry-more {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.agent-entry-state {
+  flex-shrink: 0;
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-radius: 50%;
+  background: var(--color-status-ok);
+}
+
+.agent-entry-state[data-tone="warning"] {
+  background: var(--color-status-warning);
+}
+
+.agent-entry-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-75);
+  min-width: 0;
+  margin-top: var(--space-1-5);
+  color: var(--color-text-control);
+  font-size: var(--text-sm);
+}
+
+.agent-entry-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-entry-status {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.agent-entry-status[data-tone="warning"] {
+  color: var(--color-status-warning);
+}
+
+.agent-entry-status[data-tone="idle"] {
+  color: var(--color-text-faint);
+}
+
+.agent-entry-note,
+.agent-entry-problem {
+  display: block;
+  margin-top: var(--space-1-5);
+  font-size: var(--text-meta);
+}
+
+.agent-entry-note {
+  color: var(--color-text-muted);
+}
+
+.agent-entry-problem {
+  color: var(--color-status-warning);
+}
+
+.agent-entry-foot {
+  display: block;
+  margin-top: var(--space-2-25);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-tooltip-divider);
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
+}
+
+.rail-back {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 0 var(--space-2) var(--space-4-5);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--text-control);
+  text-align: left;
+  cursor: pointer;
+}
+
+.rail-back:hover {
+  color: var(--color-text);
+}
+
+.rail-title {
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-2-5);
+  font-size: var(--text-brand);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+
+.app-preview-notice {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-6);
+  border-inline-start: 3px solid var(--color-status-warning);
+  background: var(--color-preview-notice);
+  color: var(--color-status-warning);
+}
+
+.app-preview-notice p {
+  margin: 0;
+  font-size: var(--text-subtitle);
+  font-weight: var(--weight-semibold);
+}
+
+.app-preview-notice .button {
+  border-color: currentColor;
+  color: inherit;
+}
+
+.app-problem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6) 0;
+}
+
+.app-problem-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--color-danger);
+}
+
+/* Until the user first enters Catch, the window is the first-run screen alone, without the rail. */
+.app-first-run {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--gradient-first-run);
+}
+
+/* The window still drags by its top edge, which takes no room from the centred column. */
+.app-first-run .rail-titlebar {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+/* Pages size themselves by the width left beside the rail, not by the window's width. */
+.app-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.app-source-back {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--color-board-line);
+}
+
+.app-starting {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.app-starting h1 {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.app-starting p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.app-starting-progress {
+  display: grid;
+  place-items: center;
+  width: calc(2 * var(--space-16));
+  height: var(--space-1);
+  margin-top: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-progress-track);
+}
+
+.app-starting-progress::after {
+  content: "";
+  width: var(--space-10);
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+}
+
+.app-starting .app-starting-error {
+  color: var(--color-danger);
+  overflow-wrap: anywhere;
+}
+
+.app-starting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.app-starting-data {
+  width: min(100%, var(--first-run-width));
+  text-align: start;
+}

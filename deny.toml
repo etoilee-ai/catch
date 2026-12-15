@@ -1,0 +1,79 @@
+# `cargo deny check bans licenses sources` runs inside `cargo xtask check`. `advisories` runs weekly in
+# .github/workflows/dependency-advisories.yml instead, because a new advisory can fail an unchanged lockfile.
+
+[graph]
+all-features = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+# Each library is used in exactly one place; `wrappers` names the only crate allowed to depend
+# on it directly. See docs/ARCHITECTURE.md#dependencies.
+deny = [
+  { crate = "rusqlite", wrappers = ["catch-store"], reason = "SQLite stays behind catch-store's typed API" },
+  { crate = "tauri", wrappers = ["catch-desktop", "tauri-specta", "tauri-plugin-clipboard-manager", "tauri-plugin-dialog", "tauri-plugin-fs", "tauri-plugin-opener", "tauri-plugin-process", "tauri-plugin-updater"], reason = "only the desktop shell of Catch uses Tauri" },
+  { crate = "tauri-plugin-dialog", wrappers = ["catch-desktop"], reason = "only the desktop shell of Catch uses Tauri" },
+  { crate = "tauri-plugin-fs", wrappers = ["tauri-plugin-dialog"], reason = "file IO belongs to catch-engine and catch-store, not the shell" },
+  { crate = "notify", wrappers = ["catch-engine"], reason = "watching is a sync trigger owned by catch-engine" },
+  { crate = "clap", wrappers = ["catch-cli"], reason = "argument parsing belongs to the CLI" },
+  { crate = "catch-redact", wrappers = ["catch-engine", "catch-chat"], reason = "redaction happens in core use cases: copy context in catch-engine, handoffs and agent errors in catch-chat" },
+  # Native chat owns ACP. Chat and local CLI maintenance supervise child processes using Tokio
+  # and process-wrap. The dev server runs a scripted ACP agent for tests (ADR-0013).
+  { crate = "agent-client-protocol", wrappers = ["catch-chat", "catch-dev-server"], reason = "native chat is Catch's only ACP client (ADR-0006); the development server's scripted agent tests it (ADR-0013)" },
+  { crate = "process-wrap", wrappers = ["catch-chat", "agent-cli-maintenance"], reason = "native chat and CLI maintenance own their child process groups (ADR-0006)" },
+  { crate = "tokio", wrappers = ["catch-chat", "agent-cli-maintenance", "catch-dev-server", "process-wrap", "tokio-util", "tauri", "tauri-plugin-updater", "reqwest", "hyper", "hyper-util", "hyper-tls", "tokio-native-tls", "tower", "wasm-bindgen-futures"], reason = "native chat and local CLI maintenance supervise their child processes; the shell reaches Tokio through Tauri (ADR-0001 §2); the development server's scripted agent and steering wait on it (ADR-0013)" },
+  { crate = "tokio-util", wrappers = ["catch-chat", "reqwest"], reason = "only native chat runs an async runtime in Catch's code (ADR-0001 §2)" },
+  # Network egress: telemetry and user-requested CLI release lookups (ADR-0006); the shell's updater fetches the
+  # update feed through Tauri. These are the HTTP and TLS clients in the dependency graph today,
+  # with each crate that may use them; a client added under another name needs its own entry.
+  { crate = "ureq", wrappers = ["catch-telemetry", "catch-chat"], reason = "telemetry and explicit release metadata checks (ADR-0006, ADR-0009)" },
+  { crate = "reqwest", wrappers = ["tauri", "tauri-plugin-updater"], reason = "only Tauri and its updater use reqwest" },
+  { crate = "hyper", wrappers = ["reqwest", "hyper-util", "hyper-tls"], reason = "HTTP stays behind the updater's reqwest and ureq (ADR-0006, ADR-0009)" },
+  { crate = "hyper-util", wrappers = ["reqwest", "hyper-tls"], reason = "HTTP stays behind the updater's reqwest and ureq (ADR-0006, ADR-0009)" },
+  { crate = "native-tls", wrappers = ["catch-telemetry", "catch-chat", "ureq", "reqwest", "hyper-tls", "tokio-native-tls"], reason = "TLS connections stay behind the updater's reqwest and ureq (ADR-0006, ADR-0009)" },
+  { crate = "hyper-tls", wrappers = ["reqwest"], reason = "TLS connections stay behind the updater's reqwest and ureq (ADR-0006, ADR-0009)" },
+  { crate = "tokio-native-tls", wrappers = ["reqwest", "hyper-tls"], reason = "TLS connections stay behind the updater's reqwest and ureq (ADR-0006, ADR-0009)" },
+  { crate = "axum", reason = "HTTP servers require an explicit architecture decision; catch-dev-server uses std::net (ADR-0013)" },
+  { crate = "tiny_http", reason = "HTTP servers require an explicit architecture decision; catch-dev-server uses std::net (ADR-0013)" },
+  { crate = "actix-web", reason = "HTTP servers require an explicit architecture decision; catch-dev-server uses std::net (ADR-0013)" },
+  { crate = "warp", reason = "HTTP servers require an explicit architecture decision; catch-dev-server uses std::net (ADR-0013)" },
+  { crate = "rocket", reason = "HTTP servers require an explicit architecture decision; catch-dev-server uses std::net (ADR-0013)" },
+  { crate = "poem", reason = "HTTP servers require an explicit architecture decision; catch-dev-server uses std::net (ADR-0013)" },
+  { crate = "tide", reason = "HTTP servers require an explicit architecture decision; catch-dev-server uses std::net (ADR-0013)" },
+  { crate = "rustls", reason = "no dependency connects with rustls; TLS stays behind the updater's reqwest and ureq (ADR-0006, ADR-0009)" },
+]
+
+# No application currently owns an HTTP server dependency. Introductions require an explicit decision.
+[[bans.features]]
+name = "hyper"
+deny = ["server"]
+
+[[bans.features]]
+name = "hyper-util"
+deny = ["server", "server-auto", "server-graceful"]
+
+[licenses]
+confidence-threshold = 0.9
+# The allow list covers crates added later; an unused entry is not a problem.
+unused-allowed-license = "allow"
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+  "CC0-1.0",
+  "MPL-2.0",
+  "BSL-1.0",
+]
+
+[licenses.private]
+ignore = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

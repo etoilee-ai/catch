@@ -1,0 +1,23 @@
+.grouping-band {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.grouping-band h1 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.grouping-band p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.grouping-notices {
+  padding: var(--space-3) var(--space-4);
+}
+
+.grouping-notices > section + section {
+  margin-top: var(--space-2);
+}

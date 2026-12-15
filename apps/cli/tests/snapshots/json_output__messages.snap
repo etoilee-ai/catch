@@ -1,0 +1,54 @@
+---
+source: apps/cli/tests/json_output.rs
+expression: "both(&[\"messages\", \"codex\", session])"
+---
+$ catch messages codex 01a1f812-8d57-7393-87df-7cfc4fefbfb3
+codex  <repo>  01a1f812-8d57-7393-87df-7cfc4fefbfb3  messages 1-4 of 4
+
+#1  2026-11-20 08:28Z  you:
+  Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence.
+
+#2  2026-11-20 08:28Z  agent:
+  I’ll inspect the repository instructions and target files, then apply each requested file change in order before running the two exact shell commands.
+
+#3  2026-11-20 08:29Z  you:
+  Run the shell command python3 -m unittest discover -s tests and report the result in one sentence. Do not change any files.
+
+#4  2026-11-20 08:29Z  agent:
+  `python3 -m unittest discover -s tests` ran 1 test and failed: `test_add` expected 4 but got 3 (exit status 1).
+--- exit 0
+--- --json
+{
+  "agent": "codex",
+  "session_id": "01a1f812-8d57-7393-87df-7cfc4fefbfb3",
+  "project": "<repo>",
+  "project_pending": false,
+  "total": 4,
+  "messages": [
+    {
+      "message": 1,
+      "at": "2026-11-20T08:28:50.653Z",
+      "said": "prompt",
+      "text": "Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence."
+    },
+    {
+      "message": 2,
+      "at": "2026-11-20T08:28:52.794Z",
+      "said": "reply",
+      "text": "I’ll inspect the repository instructions and target files, then apply each requested file change in order before running the two exact shell commands."
+    },
+    {
+      "message": 3,
+      "at": "2026-11-20T08:29:32.372Z",
+      "said": "prompt",
+      "text": "Run the shell command python3 -m unittest discover -s tests and report the result in one sentence. Do not change any files."
+    },
+    {
+      "message": 4,
+      "at": "2026-11-20T08:29:37.747Z",
+      "said": "reply",
+      "text": "`python3 -m unittest discover -s tests` ran 1 test and failed: `test_add` expected 4 but got 3 (exit status 1)."
+    }
+  ],
+  "masked": 0
+}

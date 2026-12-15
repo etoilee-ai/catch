@@ -1,0 +1,126 @@
+/*
+ * The small marks lists share: a project's colour square, an Agent's colour dot and a file's type
+ * badge. Each names its colour by data attribute, so the theme's roles stay the only colours.
+ */
+
+[data-project-color] {
+  --project-color: var(--color-project-none);
+}
+[data-project-color="red"] {
+  --project-color: var(--color-project-red);
+}
+[data-project-color="orange"] {
+  --project-color: var(--color-project-orange);
+}
+[data-project-color="yellow"] {
+  --project-color: var(--color-project-yellow);
+}
+[data-project-color="green"] {
+  --project-color: var(--color-project-green);
+}
+[data-project-color="teal"] {
+  --project-color: var(--color-project-teal);
+}
+[data-project-color="blue"] {
+  --project-color: var(--color-project-blue);
+}
+[data-project-color="purple"] {
+  --project-color: var(--color-project-purple);
+}
+[data-project-color="pink"] {
+  --project-color: var(--color-project-pink);
+}
+
+/* Squares, not dots: the design keeps dots for Agents. Corners are a third of the side. */
+.project-square {
+  flex-shrink: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-hairline);
+  background: var(--project-color);
+}
+
+.project-square[data-size="small"] {
+  width: var(--space-1-75);
+  height: var(--space-1-75);
+}
+
+.project-square[data-size="large"] {
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  border-radius: var(--radius-square);
+}
+
+/* 全部项目: every project, so no project's colour. */
+.project-square[data-all] {
+  border: 1px solid var(--color-text-faint);
+  background: transparent;
+}
+
+[data-agent] {
+  --agent-color: var(--color-text-faint);
+}
+[data-agent="claude-code"] {
+  --agent-color: var(--color-agent-claude-code);
+}
+[data-agent="codex"] {
+  --agent-color: var(--color-agent-codex);
+}
+
+.agent-dot {
+  flex-shrink: 0;
+  width: var(--space-1-75);
+  height: var(--space-1-75);
+  border-radius: 50%;
+  background: var(--agent-color);
+}
+
+.agent-dot[data-size="small"] {
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+}
+
+.file-badge {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  border: 1px solid var(--kind-edge);
+  border-radius: var(--radius-segment);
+  background: var(--kind-tint);
+  color: var(--kind-color);
+  font-size: var(--text-3xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-badge);
+  overflow: hidden;
+}
+
+/* The badge inside a line of text, such as an artifact's card in a conversation. */
+.file-badge[data-size="small"] {
+  width: auto;
+  height: var(--badge-size-small);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-kbd);
+}
+
+.file-badge[data-kind="document"] {
+  --kind-color: var(--color-kind-document);
+  --kind-tint: var(--color-kind-document-tint);
+  --kind-edge: var(--color-kind-document-edge);
+}
+.file-badge[data-kind="web_page"] {
+  --kind-color: var(--color-kind-web-page);
+  --kind-tint: var(--color-kind-web-page-tint);
+  --kind-edge: var(--color-kind-web-page-edge);
+}
+.file-badge[data-kind="spreadsheet"] {
+  --kind-color: var(--color-kind-spreadsheet);
+  --kind-tint: var(--color-kind-spreadsheet-tint);
+  --kind-edge: var(--color-kind-spreadsheet-edge);
+}
+.file-badge[data-kind="image"] {
+  --kind-color: var(--color-kind-image);
+  --kind-tint: var(--color-kind-image-tint);
+  --kind-edge: var(--color-kind-image-edge);
+}

@@ -1,0 +1,84 @@
+.library-document:has(> .library-message-group:nth-of-type(n + 8)) {
+  padding-block-end: var(--space-8);
+}
+.library-message-group {
+  scroll-margin-block-start: var(--space-3);
+  margin-block: var(--space-3) var(--space-5);
+  padding-inline: var(--space-3);
+}
+.library-message-group[data-role="user"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-2-5);
+  margin-block: var(--space-5) var(--space-3);
+  background: var(--color-library-question);
+  border-radius: var(--radius-row);
+}
+.library-message-group[data-role="user"] .library-author {
+  margin-block: 0;
+  color: var(--color-focus);
+}
+@media (max-width: 760px) {
+  .library-message-group[data-role="user"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}
+.library-message + .library-message {
+  margin-block-start: var(--space-3);
+}
+.library-message[data-clock] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.library-message-group .library-message .library-markdown > :first-child {
+  margin-block-start: 0;
+}
+.library-message-group .library-message .library-markdown > :last-child {
+  margin-block-end: 0;
+}
+.library-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  margin-block: 0 var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.library-author > :not(:first-child) {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-weight: normal;
+}
+.library-message-group[data-role="user"] .library-message > .library-markdown {
+  font-size: var(--text-subtitle);
+}
+
+.library-byline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  padding-inline: var(--space-3);
+}
+.library-byline > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.library-byline > :first-child > p:only-child {
+  margin-block: 0;
+}
+.library-byline > :last-child {
+  padding: 0;
+  flex: 1 0 auto;
+  max-width: 100%;
+  flex-direction: row-reverse;
+}
+.library-byline + [data-first] {
+  margin-block-start: var(--space-3);
+}

@@ -1,0 +1,142 @@
+.chat-handoff {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: var(--space-3) var(--space-4-5);
+  padding: var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--color-pane);
+}
+
+.chat-handoff h2 {
+  flex-shrink: 0;
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.chat-handoff-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  /* Keep the overlay scrollbar off the controls without narrowing the fields. */
+  margin-inline-end: calc(-1 * var(--space-3));
+  padding-inline-end: var(--space-3);
+  overflow: auto;
+  font-size: var(--text-control);
+}
+
+.chat-handoff-content > label {
+  margin-block: var(--space-2);
+}
+
+.chat-handoff-content > label:first-child {
+  margin-block-start: 0;
+}
+
+.chat-handoff p {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.chat-handoff .chat-working-directory {
+  color: var(--color-text-control);
+}
+
+.chat-handoff .chat-unsent {
+  flex: 1;
+  min-height: var(--space-16);
+  max-height: none;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--color-content-subtle);
+}
+
+.chat-handoff .chat-context {
+  flex: 1;
+  min-height: var(--space-16);
+  resize: none;
+}
+
+.chat-handoff .chat-instruction {
+  flex-shrink: 0;
+  min-height: var(--space-16);
+  resize: none;
+}
+
+.chat-handoff-content :is(select, textarea):focus-visible,
+.chat-handoff .chat-unsent:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.chat-handoff-footer {
+  flex-shrink: 0;
+  margin-top: var(--space-3);
+  font-size: var(--text-control);
+}
+
+.chat-handoff-footer .chat-actions {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.chat-handoff-footer .button[data-variant="primary"] {
+  margin-inline-start: auto;
+}
+
+/* The context while it is read: the field's frame, a few text lines and a spinner. */
+.chat-handoff .chat-context-loading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chat-context-line[data-shape] {
+  inline-size: 85%;
+}
+
+.chat-context-spinner {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+}
+
+/* While the agents are read, a spinner turns inside the empty picker, before its arrow. */
+.chat-select {
+  position: relative;
+  display: block;
+}
+
+.chat-handoff .chat-select > select {
+  width: 100%;
+  height: var(--control-height-small);
+  padding-block: var(--space-1);
+  padding-inline-end: var(--space-8);
+  appearance: none;
+}
+
+.chat-select > svg {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--space-2);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.chat-select-spinner {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--space-8);
+  transform: translateY(-50%);
+}

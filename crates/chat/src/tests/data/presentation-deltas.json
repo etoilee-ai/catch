@@ -1,0 +1,598 @@
+{
+  "tools": [
+    {
+      "cursor": 1,
+      "reset": true,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": null,
+        "entries": [
+          {
+            "id": "tool-same",
+            "kind": "tool",
+            "title": "Run command",
+            "text": "{\n  \"command\": \"printf output\"\n}",
+            "status": "in_progress",
+            "detail_bytes": 32,
+            "preview_truncated": false,
+            "detail_revision": "1",
+            "tool": { "kind": "other", "command": "printf output" },
+            "unavailable_bytes": 0,
+            "paths": [],
+            "at": null
+          }
+        ],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": []
+    },
+    {
+      "cursor": 2,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": null,
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [
+        {
+          "kind": "replace",
+          "index": 0,
+          "entry": {
+            "id": "tool-same",
+            "kind": "tool",
+            "title": "Run command",
+            "text": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+            "status": "in_progress",
+            "detail_bytes": 6001,
+            "preview_truncated": true,
+            "detail_revision": "2",
+            "detail_format": "text",
+            "has_file_diff": false,
+            "tool": { "kind": "other", "command": "printf output" },
+            "unavailable_bytes": 0,
+            "paths": [],
+            "at": null
+          }
+        }
+      ]
+    },
+    {
+      "cursor": 3,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": null,
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [
+        {
+          "kind": "replace",
+          "index": 0,
+          "entry": {
+            "id": "tool-same",
+            "kind": "tool",
+            "title": "Run command",
+            "text": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+            "status": "in_progress",
+            "detail_bytes": 6001,
+            "preview_truncated": true,
+            "detail_revision": "2",
+            "detail_format": "text",
+            "has_file_diff": false,
+            "tool": { "kind": "other", "command": "printf output" },
+            "unavailable_bytes": 0,
+            "paths": [],
+            "at": null
+          }
+        }
+      ]
+    },
+    {
+      "cursor": 4,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": null,
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [
+        {
+          "kind": "replace",
+          "index": 0,
+          "entry": {
+            "id": "tool-same",
+            "kind": "tool",
+            "title": "Run command",
+            "text": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+            "status": "in_progress",
+            "detail_bytes": 6001,
+            "preview_truncated": true,
+            "detail_revision": "3",
+            "detail_format": "text",
+            "has_file_diff": false,
+            "tool": { "kind": "other", "command": "printf output" },
+            "unavailable_bytes": 0,
+            "paths": [],
+            "at": null
+          }
+        }
+      ]
+    },
+    {
+      "cursor": 5,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": null,
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [
+        {
+          "kind": "replace",
+          "index": 0,
+          "entry": {
+            "id": "tool-same",
+            "kind": "tool",
+            "title": "Run command",
+            "text": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+            "status": "in_progress",
+            "detail_bytes": 6001,
+            "preview_truncated": true,
+            "detail_revision": "3",
+            "detail_format": "text",
+            "has_file_diff": false,
+            "tool": { "kind": "other", "command": "printf output" },
+            "unavailable_bytes": 0,
+            "paths": [],
+            "at": null
+          }
+        }
+      ]
+    }
+  ],
+  "markdown": [
+    {
+      "cursor": 1,
+      "reset": true,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [
+          {
+            "id": "text-0",
+            "message_id": "answer",
+            "kind": "assistant",
+            "title": "",
+            "text": "**Ready** `",
+            "status": "",
+            "detail_bytes": 0,
+            "unavailable_bytes": 0,
+            "paths": [],
+            "at": null
+          }
+        ],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": []
+    },
+    {
+      "cursor": 2,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "inline" }]
+    },
+    {
+      "cursor": 3,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "`\r" }]
+    },
+    {
+      "cursor": 4,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "\n\r\n`" }]
+    },
+    {
+      "cursor": 5,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "``" }]
+    },
+    {
+      "cursor": 6,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "t" }]
+    },
+    {
+      "cursor": 7,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "s" }]
+    },
+    {
+      "cursor": 8,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "\r" }]
+    },
+    {
+      "cursor": 9,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "\n" }]
+    },
+    {
+      "cursor": 10,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "const label = '" }]
+    },
+    {
+      "cursor": 11,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "🌿" }]
+    },
+    {
+      "cursor": 12,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "';\r\n`" }]
+    },
+    {
+      "cursor": 13,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "``\r\n\r\n[escaped](https://example.test/a\\" }]
+    },
+    {
+      "cursor": 14,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "(b\\" }]
+    },
+    {
+      "cursor": 15,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": ")) and note[^" }]
+    },
+    {
+      "cursor": 16,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "1].\r\n\r\n| Name | Value |\r\n| ---" }]
+    },
+    {
+      "cursor": 17,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": " | --- |\r\n| alpha | 7 |\r\n\r\n[^1]: foot" }]
+    },
+    {
+      "cursor": 18,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "running",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": "text-0",
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "note body\r\n" }]
+    },
+    {
+      "cursor": 19,
+      "reset": false,
+      "snapshot": {
+        "runtime_id": "runtime-1",
+        "agent": "claude-code",
+        "session_id": "session",
+        "cwd": "/worktree/exact",
+        "phase": "ready",
+        "turn": 0,
+        "can_steer": false,
+        "streaming_entry_id": null,
+        "entries": [],
+        "requests": [],
+        "error": null,
+        "auth_required": false,
+        "stop_reason": null
+      },
+      "changes": [{ "kind": "append", "index": 0, "text": "", "reply_stage": "final" }]
+    }
+  ]
+}

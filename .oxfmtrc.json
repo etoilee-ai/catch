@@ -1,0 +1,12 @@
+{
+  "printWidth": 110,
+  "ignorePatterns": [
+    "packages/bindings/src/index.ts",
+    "pnpm-lock.yaml",
+    "target/",
+    "fixtures/",
+    "docs/design/",
+    "**/*.md",
+    "**/*.toml"
+  ]
+}

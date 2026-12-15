@@ -1,0 +1,13 @@
+---
+import { repository } from "../downloads/release";
+import { messages } from "../i18n/messages";
+import type { Locale } from "../i18n/locale";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+const guide = locale === "zh" ? "README.zh-CN.md#markdown-会话库与-skill" : "README.md#markdown-and-skill";
+---
+<section class="agent-section section-wrap reveal" id="agents">
+      <div class="agent-copy"><span class="feature-label">{t.agentLabel}</span><h2>{t.agentFirst}<br>{t.agentSecond}</h2><p>{t.agentBody}</p><a class="button secondary" href={`${repository}/blob/main/${guide}`}>{t.agentDocs}</a><span class="local-tag">{t.forYou}</span></div>
+      <div class="agent-chat"><div class="terminal-head"><span class="terminal-dots">● ● ●</span><span>{t.agentIllustration}</span></div><div class="chat-user">{t.agentPrompt}</div><div class="agent-step"><span class="step-icon">⌕</span><div><strong>{t.agentSearch}</strong><span>{t.agentFound}</span></div><small>{t.agentMethod}</small></div><div class="agent-evidence"><div class="evidence-label">{t.historicalQuote}</div><p>{t.quoteFirst}<br>{t.quoteSecond}</p></div><p class="agent-answer"><b>✧</b> {t.agentAnswer}</p><div class="terminal-bottom"><span>{t.localHistory}</span><span>{t.projectScope}</span><span>{t.originalWords}</span></div></div>
+    </section>

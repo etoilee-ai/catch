@@ -1,0 +1,300 @@
+@media (max-width: 700px) {
+  .section-wrap {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+  .story {
+    padding-top: 79px;
+  }
+  .section-kicker {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 19px;
+  }
+  .story > h2 {
+    font-size: 31px;
+    line-height: 1.55;
+  }
+  .section-lead {
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 18px;
+  }
+  .archive-scene {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .archive-art {
+    height: 293px;
+    max-width: 390px;
+    width: 100%;
+    margin: auto;
+  }
+  .paper {
+    width: 194px;
+    height: 127px;
+    padding: 16px;
+  }
+  .p-one {
+    left: 7px;
+    top: 20px;
+  }
+  .p-two {
+    left: 133px;
+    top: 58px;
+  }
+  .paper strong {
+    font-size: 13px;
+    margin-top: 11px;
+  }
+  .paper p {
+    font-size: 9px;
+  }
+  .paper > span {
+    font-size: 10px;
+  }
+  .archive-box {
+    height: 80px;
+    bottom: 27px;
+    width: 240px;
+    padding: 15px 22px;
+    font-size: 13px;
+  }
+  .archive-box img {
+    width: 31px;
+    height: 31px;
+  }
+  .feature-copy {
+    max-width: 390px;
+    margin: auto;
+    width: 100%;
+  }
+  .feature-label {
+    font-size: 11px;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .feature-copy h3,
+  .find-copy > h2,
+  .trace-title h2,
+  .agent-copy h2 {
+    font-size: 33px;
+    line-height: 1.5;
+  }
+  .feature-copy > p,
+  .find-copy > p,
+  .agent-copy > p {
+    font-size: 14px;
+    margin-top: 17px;
+    line-height: 1.95;
+  }
+  .feature-footnote {
+    font-size: 10px;
+  }
+  .find-section {
+    padding-top: 90px;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .search-art {
+    padding: 20px 0 0 15px;
+  }
+  .mini-search {
+    font-size: 12px;
+    padding: 13px;
+    transform: translateX(-15px);
+  }
+  .search-hit {
+    padding: 19px;
+    margin-top: 12px;
+  }
+  .search-hit h3 {
+    font-size: 15px;
+  }
+  .search-hit > p {
+    font-size: 12px;
+  }
+  .hit-file {
+    font-size: 10px;
+  }
+  .trace-section {
+    padding-top: 95px;
+  }
+  .trace-title {
+    display: block;
+    margin-bottom: 30px;
+  }
+  .trace-title > p {
+    max-width: none;
+    font-size: 12px;
+    margin-top: 20px;
+  }
+  .trace-demo {
+    grid-template-columns: 1fr;
+  }
+  .code-body {
+    font-size: 10px;
+    padding: 20px 0;
+  }
+  .code-body i {
+    width: 29px;
+    margin-right: 12px;
+  }
+  .cli-command {
+    font-size: 9px;
+    padding: 13px 12px;
+    gap: 8px;
+  }
+  .trace-connector {
+    width: 1px;
+    height: 35px;
+    justify-self: center;
+  }
+  .trace-connector > span {
+    font-size: 15px;
+  }
+  .origin-content {
+    padding: 20px;
+  }
+  .origin-content h3 {
+    font-size: 16px;
+  }
+  .origin-content blockquote {
+    font-size: 13px;
+  }
+  .trace-note {
+    font-size: 10px;
+    margin-top: 17px;
+  }
+  .agent-section {
+    padding-top: 95px;
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .agent-copy p {
+    margin-bottom: 21px;
+  }
+  .local-tag {
+    font-size: 10px;
+    margin-top: 16px;
+  }
+  .agent-chat {
+    padding: 0 18px;
+  }
+  .chat-user {
+    font-size: 12px;
+    width: 94%;
+  }
+  .agent-step strong {
+    font-size: 11px;
+  }
+  .agent-step small {
+    font-size: 8px;
+  }
+  .agent-evidence p {
+    font-size: 12px;
+  }
+  .agent-answer {
+    font-size: 11px;
+  }
+  .trust-section {
+    margin-top: 95px;
+    padding-top: 53px;
+  }
+  .trust-heading h2 {
+    font-size: 29px;
+  }
+  .trust-points {
+    grid-template-columns: 1fr;
+    gap: 29px;
+    margin-top: 37px;
+  }
+  .trust-points article {
+    padding-left: 43px;
+    position: relative;
+  }
+  .trust-icon {
+    position: absolute;
+    left: 0;
+    top: -4px;
+    font-size: 23px;
+  }
+  .trust-points h3 {
+    font-size: 16px;
+  }
+  .trust-points p {
+    font-size: 13px;
+    margin-top: 7px;
+  }
+  .diagnostic-note {
+    font-size: 10px;
+    text-align: left;
+    line-height: 1.9;
+    margin-top: 27px;
+  }
+  .faq-section {
+    padding-top: 88px;
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .faq-section h2 {
+    font-size: 30px;
+  }
+  .faq-list summary {
+    font-size: 13px;
+    padding: 17px 0;
+  }
+  .faq-list p {
+    font-size: 12px;
+    padding-right: 15px;
+  }
+  .closing {
+    margin-top: 75px;
+    padding: 50px 24px 65px;
+  }
+  .closing > img {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 20px;
+  }
+  .closing h2 {
+    font-size: 37px;
+  }
+  .closing p {
+    font-size: 13px;
+    margin-top: 15px;
+  }
+  .closing .button {
+    margin-top: 22px;
+    padding: 11px 27px;
+  }
+  .footer {
+    flex-wrap: wrap;
+    gap: 17px;
+    padding-top: 23px;
+    padding-bottom: 23px;
+  }
+  .footer .brand {
+    font-size: 20px;
+  }
+  .footer > span {
+    font-size: 10px;
+  }
+  .footer > div {
+    margin: 0;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 10px;
+    gap: 10px;
+  }
+  dialog {
+    padding: 30px;
+  }
+  dialog h2 {
+    font-size: 25px;
+  }
+  dialog p {
+    font-size: 13px;
+  }
+}

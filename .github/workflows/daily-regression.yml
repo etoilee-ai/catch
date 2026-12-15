@@ -1,0 +1,42 @@
+name: Daily website, reviewed agent formats and macOS tests including WebKit
+
+# Keep the reviewed baseline separate from upstream latest/preview drift reporting.
+on:
+  schedule:
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    uses: ./.github/workflows/website.yml
+
+  agent-format:
+    uses: ./.github/workflows/agent-format-drift.yml
+    with:
+      mode: reviewed
+
+  webkit:
+    uses: ./.github/workflows/engine-flows.yml
+    with:
+      shards: >-
+        [{"browser":"webkit","os":"macos-latest","shard":"1/2"},
+         {"browser":"webkit","os":"macos-latest","shard":"2/2"}]
+
+  macos-native:
+    # Run core and desktop together so the daily check builds shared dependencies once.
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-nextest
+      - run: cargo nextest run --workspace --locked

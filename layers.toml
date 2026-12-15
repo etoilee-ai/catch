@@ -1,0 +1,57 @@
+# Layers of the Rust workspace. A crate may depend only on crates in strictly lower layers; crates
+# in the same layer never depend on each other. `only` narrows a layer further. Every workspace
+# crate must be listed here or under `tooling`, and every name here must match a workspace crate.
+# `cargo xtask check` enforces this file and `cargo xtask gen` renders it into docs/ARCHITECTURE.md.
+# `forbid` removes specific edges that the layers would otherwise allow.
+
+tooling = ["xtask"]
+
+[[layer]]
+level = 0
+name = "domain"
+crates = ["catch-domain"]
+purpose = "Plain types shared by every layer. No IO."
+
+[[layer]]
+level = 1
+name = "foundation"
+crates = ["catch-source", "catch-store", "catch-redact", "catch-telemetry"]
+purpose = "Source reading/parsing traits and helpers; SQLite storage; secret redaction; anonymous telemetry."
+
+[[layer]]
+level = 2
+name = "adapters"
+crates = ["catch-adapter-*"]
+only = ["catch-domain", "catch-source"]
+purpose = "One adapter per agent. Adapters never depend on each other or on storage."
+
+[[layer]]
+level = 3
+name = "read models"
+crates = ["catch-query"]
+only = ["catch-domain", "catch-source", "catch-store"]
+purpose = "Synchronous read models shared by the engine and native chat."
+
+[[layer]]
+level = 3
+name = "development fixtures"
+crates = ["catch-fixture"]
+only = ["catch-domain", "catch-store"]
+purpose = "Parsed-conversation fixture loading for development tools and contract tests."
+
+[[layer]]
+level = 4
+name = "core"
+crates = ["catch-engine", "catch-chat", "catch-registry"]
+purpose = "Use cases over the source traits and the store; native chat over ACP; the one list of all adapters."
+
+[[layer]]
+level = 5
+name = "apps"
+crates = ["catch-desktop", "catch-cli", "catch-maintain", "catch-core-tests", "catch-dev-server"]
+purpose = "Composition for applications and integration tests: connect the registry's adapters to the core."
+
+[[forbid]]
+from = "catch-engine"
+to = ["catch-adapter-*"]
+reason = "the engine works through the source traits; adapters reach it only through the registry"

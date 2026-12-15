@@ -1,0 +1,1217 @@
+---
+source: crates/adapters/codex/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "sessions/2026/11/25/rollout-2026-11-25T06-26-56-00000000-0000-4000-8000-000000000001.jsonl",
+    "records": [
+      {
+        "agent_version": "0.169.0",
+        "archived": {
+          "ordinal": 0,
+          "payload": {
+            "account_scoped": true,
+            "base_instructions": {
+              "provenance": {
+                "model": {
+                  "$stripped": {
+                    "len": 11,
+                    "xxh3": "1a7a5d403a0dd6b0"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 5,
+                    "xxh3": "72347b00c5cd9f16"
+                  }
+                }
+              },
+              "text": {
+                "$stripped": {
+                  "len": 24,
+                  "xxh3": "014ee9c0fa283a78"
+                }
+              }
+            },
+            "cli_version": "0.169.0",
+            "context_window": {
+              "window_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "ac6936fd58360581"
+                }
+              }
+            },
+            "creator_account_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "6e34df01591a61ec"
+              }
+            },
+            "creator_user_id": {
+              "$stripped": {
+                "len": 16,
+                "xxh3": "3f45dff639cee2aa"
+              }
+            },
+            "cwd": "/example/content",
+            "git": {},
+            "history_mode": "paginated",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "model_provider": {
+              "$stripped": {
+                "len": 6,
+                "xxh3": "e532f13a1bdb200d"
+              }
+            },
+            "originator": {
+              "$stripped": {
+                "len": 13,
+                "xxh3": "b00591739bd8f086"
+              }
+            },
+            "runtime_workspace_roots": [
+              {
+                "$stripped": {
+                  "len": 16,
+                  "xxh3": "f290ca7b89672bc8"
+                }
+              }
+            ],
+            "session_id": "00000000-0000-4000-8000-000000000001",
+            "source": "exec",
+            "thread_source": "user",
+            "timestamp": "2026-11-25T06:26:56.868Z"
+          },
+          "timestamp": "2026-11-25T06:26:56.977Z",
+          "type": "session_meta"
+        },
+        "at": 1795588016977,
+        "cwd": "/example/content",
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 7,
+            "mcp_attribution": {
+              "status": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "3356b483afc5064e"
+                }
+              }
+            },
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 40,
+                    "xxh3": "e8c3125ef7299dda"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 4,
+                    "xxh3": "99e389d25c10af32"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "deef6f0cacc7ecae"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "3b2c704d7aa9b8d6"
+                }
+              }
+            },
+            "sampled_through_sequence": 0,
+            "user_input_order": 0
+          },
+          "ordinal": 11,
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 28,
+                    "xxh3": "0ce7de43331478ae"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "id": "msg_00000000-0000-4000-8000-000000000004",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "c6e6a9be02e0bf92"
+                  }
+                }
+              ],
+              "content_item_metadata": [
+                {
+                  "provenance": {
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "99e389d25c10af32"
+                      }
+                    }
+                  }
+                }
+              ],
+              "create_time": 1795588020.391547,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "deef6f0cacc7ecae"
+                }
+              }
+            },
+            "role": "user",
+            "type": "message"
+          },
+          "timestamp": "2026-11-25T06:27:00.392Z",
+          "type": "response_item"
+        },
+        "at": 1795588020392,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 12,
+          "payload": {
+            "completed_at_ms": 1795588020393,
+            "item": {
+              "content": [
+                {
+                  "text": "Reply exactly: CONTENT-SEED.",
+                  "text_elements": [],
+                  "type": "text"
+                }
+              ],
+              "id": "00000000-0000-4000-8000-000000000005",
+              "type": "UserMessage"
+            },
+            "started_at_ms": 1795588020392,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "703e28f876f666f2"
+              }
+            },
+            "turn_id": "00000000-0000-4000-8000-000000000003",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-25T06:27:00.393Z",
+          "type": "event_msg"
+        },
+        "at": 1795588020393,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "Reply exactly: CONTENT-SEED."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "input": {
+          "evidence": "legacy_user_record",
+          "origin": "unknown",
+          "source_input_id": "00000000-0000-4000-8000-000000000005"
+        },
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 13,
+          "payload": {
+            "completed_at_ms": 1795588022187,
+            "content_token_count": 5,
+            "item": {
+              "content": [
+                {
+                  "text": {
+                    "$stripped": {
+                      "len": 13,
+                      "xxh3": "c6cb343689b60b83"
+                    }
+                  },
+                  "type": "Text"
+                }
+              ],
+              "id": "msg_content_023",
+              "phase": "final_answer",
+              "type": "AgentMessage"
+            },
+            "started_at_ms": 1795588021983,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "703e28f876f666f2"
+              }
+            },
+            "turn_id": "00000000-0000-4000-8000-000000000003",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-25T06:27:02.187Z",
+          "type": "event_msg"
+        },
+        "at": 1795588022187,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 8,
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 15,
+                    "xxh3": "fcbb2643a6c33d0f"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "f70a426ecd61058b"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "deef6f0cacc7ecae"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "61dad02cfed6ec37"
+                }
+              }
+            },
+            "sampled_through_sequence": 7,
+            "user_input_order": 1
+          },
+          "ordinal": 14,
+          "payload": {
+            "content": [
+              {
+                "annotations": [],
+                "logprobs": [],
+                "text": "CONTENT-SEED.",
+                "type": "output_text"
+              }
+            ],
+            "id": "msg_content_023",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "6c5944d53f484bfe"
+                  }
+                }
+              ],
+              "create_time": 1795588021.8540473,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "deef6f0cacc7ecae"
+                }
+              }
+            },
+            "phase": "final_answer",
+            "role": "assistant",
+            "status": "completed",
+            "type": "message"
+          },
+          "timestamp": "2026-11-25T06:27:02.188Z",
+          "type": "response_item"
+        },
+        "at": 1795588022188,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "reply",
+            "text": "CONTENT-SEED."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 17,
+          "payload": {
+            "completed_at": 1795588022,
+            "duration_ms": 5285,
+            "last_agent_message": {
+              "$stripped": {
+                "len": 13,
+                "xxh3": "c6cb343689b60b83"
+              }
+            },
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "deef6f0cacc7ecae"
+              }
+            },
+            "started_at": 1795588016,
+            "time_to_first_token_ms": 5024,
+            "turn_id": "00000000-0000-4000-8000-000000000003",
+            "type": "task_complete"
+          },
+          "timestamp": "2026-11-25T06:27:02.245Z",
+          "type": "event_msg"
+        },
+        "at": 1795588022245,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 19,
+          "payload": {
+            "collaboration_mode_kind": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "6c5b964d9473ac1a"
+              }
+            },
+            "model_context_window": 475000,
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "e05b78dce3994c74"
+              }
+            },
+            "started_at": 1795588474,
+            "turn_attribution": {
+              "initiating_agent_path": null,
+              "parent_turn_id": null,
+              "root_turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "e05b78dce3994c74"
+                }
+              },
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "e05b78dce3994c74"
+                }
+              },
+              "turn_trigger": null
+            },
+            "turn_id": "00000000-0000-4000-8000-000000000008",
+            "type": "task_started"
+          },
+          "timestamp": "2026-11-25T06:34:34.008Z",
+          "type": "event_msg"
+        },
+        "at": 1795588474008,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 11,
+            "mcp_attribution": {
+              "status": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "3356b483afc5064e"
+                }
+              }
+            },
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 40,
+                    "xxh3": "4c3e351f76edc865"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 4,
+                    "xxh3": "99e389d25c10af32"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "e05b78dce3994c74"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "3f14f4481ad10fc3"
+                }
+              }
+            },
+            "sampled_through_sequence": 7,
+            "user_input_order": 2
+          },
+          "ordinal": 24,
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 103,
+                    "xxh3": "66289545e87f3ed7"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "id": "msg_00000000-0000-4000-8000-000000000009",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "c6e6a9be02e0bf92"
+                  }
+                }
+              ],
+              "content_item_metadata": [
+                {
+                  "provenance": {
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "99e389d25c10af32"
+                      }
+                    }
+                  }
+                }
+              ],
+              "create_time": 1795588477.224699,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "e05b78dce3994c74"
+                }
+              }
+            },
+            "role": "user",
+            "type": "message"
+          },
+          "timestamp": "2026-11-25T06:34:37.224Z",
+          "type": "response_item"
+        },
+        "at": 1795588477224,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 25,
+          "payload": {
+            "completed_at_ms": 1795588477225,
+            "item": {
+              "content": [
+                {
+                  "text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+                  "text_elements": [],
+                  "type": "text"
+                }
+              ],
+              "id": "00000000-0000-4000-8000-000000000010",
+              "type": "UserMessage"
+            },
+            "started_at_ms": 1795588477225,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "703e28f876f666f2"
+              }
+            },
+            "turn_id": "00000000-0000-4000-8000-000000000008",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-25T06:34:37.225Z",
+          "type": "event_msg"
+        },
+        "at": 1795588477225,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "input": {
+          "evidence": "legacy_user_record",
+          "origin": "unknown",
+          "source_input_id": "00000000-0000-4000-8000-000000000010"
+        },
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 26,
+          "payload": {
+            "completed_at_ms": 1795588479431,
+            "content_token_count": 15,
+            "item": {
+              "content": [
+                {
+                  "text": {
+                    "$stripped": {
+                      "len": 47,
+                      "xxh3": "09f5d9782dd463c1"
+                    }
+                  },
+                  "type": "Text"
+                }
+              ],
+              "id": "msg_content_024",
+              "phase": "commentary",
+              "type": "AgentMessage"
+            },
+            "started_at_ms": 1795588478999,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "703e28f876f666f2"
+              }
+            },
+            "turn_id": "00000000-0000-4000-8000-000000000008",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-25T06:34:39.431Z",
+          "type": "event_msg"
+        },
+        "at": 1795588479431,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 12,
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 15,
+                    "xxh3": "ee2aa1ac5506abf4"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "f70a426ecd61058b"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "e05b78dce3994c74"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "f2fb1584f76cb76f"
+                }
+              }
+            },
+            "sampled_through_sequence": 11,
+            "user_input_order": 3
+          },
+          "ordinal": 27,
+          "payload": {
+            "content": [
+              {
+                "annotations": [],
+                "logprobs": [],
+                "text": "I’ll read `src/view.tsx` and run the command.",
+                "type": "output_text"
+              }
+            ],
+            "id": "msg_content_024",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "6c5944d53f484bfe"
+                  }
+                }
+              ],
+              "create_time": 1795588478.885074,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "e05b78dce3994c74"
+                }
+              }
+            },
+            "phase": "commentary",
+            "role": "assistant",
+            "status": "completed",
+            "type": "message"
+          },
+          "timestamp": "2026-11-25T06:34:39.434Z",
+          "type": "response_item"
+        },
+        "at": 1795588479434,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "reply",
+            "text": "I’ll read `src/view.tsx` and run the command."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 13,
+            "sampled_through_sequence": 11
+          },
+          "ordinal": 28,
+          "payload": {
+            "call_id": "call_content_017",
+            "id": "ctc_content_018",
+            "input": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "0b8ef80845497aec"
+              }
+            },
+            "internal_chat_message_metadata_passthrough": {
+              "create_time": 1795588479.3172004,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "e05b78dce3994c74"
+                }
+              }
+            },
+            "name": "exec",
+            "status": "completed",
+            "type": "custom_tool_call"
+          },
+          "timestamp": "2026-11-25T06:34:40.328Z",
+          "type": "response_item"
+        },
+        "at": 1795588480328,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 30,
+          "payload": {
+            "completed_at_ms": 1795588480561,
+            "item": {
+              "aggregated_output": {
+                "$stripped": {
+                  "len": 93,
+                  "xxh3": "565bdc07329f1ad1"
+                }
+              },
+              "command": [
+                "/bin/zsh",
+                "-lc",
+                "cat src/view.tsx"
+              ],
+              "cwd": "file:///example/content",
+              "duration": {
+                "nanos": 8125,
+                "secs": 0
+              },
+              "exit_code": 0,
+              "id": "exec-00000000-0000-4000-8000-000000000016",
+              "parsed_cmd": [
+                {
+                  "cmd": {
+                    "$stripped": {
+                      "len": 16,
+                      "xxh3": "0db994c60902ce46"
+                    }
+                  },
+                  "name": {
+                    "$stripped": {
+                      "len": 8,
+                      "xxh3": "cd3672f2cbbdea49"
+                    }
+                  },
+                  "path": {
+                    "$stripped": {
+                      "len": 12,
+                      "xxh3": "8abeba4d241352db"
+                    }
+                  },
+                  "type": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  }
+                }
+              ],
+              "process_id": {
+                "$stripped": {
+                  "len": 5,
+                  "xxh3": "010fc3ffdaa107ea"
+                }
+              },
+              "source": {
+                "$stripped": {
+                  "len": 20,
+                  "xxh3": "f53b3b1f6efbd856"
+                }
+              },
+              "status": "completed",
+              "type": "CommandExecution"
+            },
+            "started_at_ms": 1795588480561,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "703e28f876f666f2"
+              }
+            },
+            "turn_id": "00000000-0000-4000-8000-000000000008",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-25T06:34:40.561Z",
+          "type": "event_msg"
+        },
+        "at": 1795588480561,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "exec_command",
+            "target": "cat src/view.tsx",
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 31,
+          "payload": {
+            "completed_at_ms": 1795588480563,
+            "item": {
+              "aggregated_output": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "19610cac9b051784"
+                }
+              },
+              "command": [
+                "/bin/zsh",
+                "-lc",
+                "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'"
+              ],
+              "cwd": "file:///example/content",
+              "duration": {
+                "nanos": 8917,
+                "secs": 0
+              },
+              "exit_code": 7,
+              "id": "exec-00000000-0000-4000-8000-000000000020",
+              "parsed_cmd": [
+                {
+                  "cmd": {
+                    "$stripped": {
+                      "len": 35,
+                      "xxh3": "4810dd8f72fc7dcc"
+                    }
+                  },
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "6c5944d53f484bfe"
+                    }
+                  }
+                }
+              ],
+              "process_id": {
+                "$stripped": {
+                  "len": 5,
+                  "xxh3": "05d441d400698660"
+                }
+              },
+              "source": {
+                "$stripped": {
+                  "len": 20,
+                  "xxh3": "f53b3b1f6efbd856"
+                }
+              },
+              "status": "failed",
+              "type": "CommandExecution"
+            },
+            "started_at_ms": 1795588480562,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "703e28f876f666f2"
+              }
+            },
+            "turn_id": "00000000-0000-4000-8000-000000000008",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-25T06:34:40.563Z",
+          "type": "event_msg"
+        },
+        "at": 1795588480563,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "exec_command",
+            "target": "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'",
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "fallback_token_limit_override": 12000,
+            "history_sequence": 14,
+            "sampled_through_sequence": 11
+          },
+          "ordinal": 32,
+          "payload": {
+            "call_id": "call_content_017",
+            "id": "ctco_00000000-0000-4000-8000-000000000013",
+            "internal_chat_message_metadata_passthrough": {
+              "create_time": 1795588480.567886,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "e05b78dce3994c74"
+                }
+              }
+            },
+            "output": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 47,
+                    "xxh3": "d1a8a046ac984414"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "41584f09db7c0bfc"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 22,
+                    "xxh3": "0b8ef80845497aec"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "41584f09db7c0bfc"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 141,
+                    "xxh3": "c75b55c3caddb428"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "41584f09db7c0bfc"
+                  }
+                }
+              }
+            ],
+            "type": "custom_tool_call_output"
+          },
+          "timestamp": "2026-11-25T06:34:40.567Z",
+          "type": "response_item"
+        },
+        "at": 1795588480567,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 34,
+          "payload": {
+            "completed_at_ms": 1795588483364,
+            "content_token_count": 11,
+            "item": {
+              "content": [
+                {
+                  "text": {
+                    "$stripped": {
+                      "len": 22,
+                      "xxh3": "78dab8553d58caf2"
+                    }
+                  },
+                  "type": "Text"
+                }
+              ],
+              "id": "msg_content_025",
+              "phase": "final_answer",
+              "type": "AgentMessage"
+            },
+            "started_at_ms": 1795588483293,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "703e28f876f666f2"
+              }
+            },
+            "turn_id": "00000000-0000-4000-8000-000000000008",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-25T06:34:43.364Z",
+          "type": "event_msg"
+        },
+        "at": 1795588483364,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 15,
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 15,
+                    "xxh3": "a331db8b829d2620"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "f70a426ecd61058b"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "e05b78dce3994c74"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "8c8cbdee38de2b94"
+                }
+              }
+            },
+            "sampled_through_sequence": 14,
+            "user_input_order": 4
+          },
+          "ordinal": 35,
+          "payload": {
+            "content": [
+              {
+                "annotations": [],
+                "logprobs": [],
+                "text": "[view](src/view.tsx:3)",
+                "type": "output_text"
+              }
+            ],
+            "id": "msg_content_025",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "6c5944d53f484bfe"
+                  }
+                }
+              ],
+              "create_time": 1795588483.1788285,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "e05b78dce3994c74"
+                }
+              }
+            },
+            "phase": "final_answer",
+            "role": "assistant",
+            "status": "completed",
+            "type": "message"
+          },
+          "timestamp": "2026-11-25T06:34:43.365Z",
+          "type": "response_item"
+        },
+        "at": 1795588483365,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "reply",
+            "text": "[view](src/view.tsx:3)"
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 38,
+          "payload": {
+            "completed_at": 1795588483,
+            "duration_ms": 9414,
+            "last_agent_message": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "78dab8553d58caf2"
+              }
+            },
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "e05b78dce3994c74"
+              }
+            },
+            "started_at": 1795588474,
+            "time_to_first_token_ms": 4991,
+            "turn_id": "00000000-0000-4000-8000-000000000008",
+            "type": "task_complete"
+          },
+          "timestamp": "2026-11-25T06:34:43.422Z",
+          "type": "event_msg"
+        },
+        "at": 1795588483422,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      }
+    ],
+    "role": "main"
+  }
+]

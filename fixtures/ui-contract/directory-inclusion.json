@@ -1,0 +1,27 @@
+{
+  "afterExclude": {
+    "excluded": true,
+    "sessions": []
+  },
+  "afterInclude": {
+    "excluded": false,
+    "sessions": []
+  },
+  "afterRescan": {
+    "excluded": false,
+    "sessions": [
+      "kept-source"
+    ]
+  },
+  "availableSources": [
+    "kept-source"
+  ],
+  "excludedCount": 2,
+  "initial": {
+    "excluded": false,
+    "sessions": [
+      "deleted-source",
+      "kept-source"
+    ]
+  }
+}

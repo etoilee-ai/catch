@@ -1,0 +1,93 @@
+.message-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.message-image {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: var(--space-1-5);
+}
+
+.message-image-thumbnail {
+  display: block;
+  max-inline-size: min(100%, var(--chat-image-width));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+  cursor: zoom-in;
+}
+
+.message-image-thumbnail img {
+  display: block;
+  max-block-size: var(--chat-image-height);
+  max-inline-size: 100%;
+}
+
+.message-image[data-compact] .message-image-thumbnail {
+  max-inline-size: min(100%, var(--tool-image-width));
+}
+
+.message-image[data-compact] .message-image-thumbnail img {
+  max-block-size: var(--tool-image-height);
+}
+
+.message-image-thumbnail:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.message-image-fallback {
+  width: fit-content;
+  max-inline-size: 100%;
+  padding: var(--space-1-75) var(--space-2-5);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+  font-size: var(--text-sm);
+}
+
+.message-image-fallback p,
+.message-image-status {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.message-image-fallback .button {
+  margin-top: var(--space-1);
+}
+
+.message-image-viewer {
+  max-block-size: calc(100dvh - 2 * var(--space-5));
+  max-inline-size: calc(100vw - 2 * var(--space-5));
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-dialog);
+  color: var(--color-text);
+  box-shadow: var(--shadow-dialog);
+}
+
+.message-image-viewer::backdrop {
+  background: var(--color-dialog-backdrop);
+}
+
+.message-image-viewer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-control);
+}
+
+.message-image-viewer img {
+  display: block;
+  max-block-size: calc(100dvh - var(--control-height) - 4 * var(--space-5));
+  max-inline-size: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+}

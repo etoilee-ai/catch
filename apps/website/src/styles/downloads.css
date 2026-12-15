@@ -1,0 +1,67 @@
+.download-meta,
+.closing .download-meta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 12px auto 0;
+}
+.other-versions {
+  color: #a9ac9e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.download-versions {
+  padding-top: 65px;
+  padding-bottom: 30px;
+}
+.download-versions h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+.release-status {
+  color: #a9ac9e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+.download-grid > div {
+  padding: 24px;
+  border: 1px solid #ffffff12;
+  border-radius: 18px;
+  background: #ffffff03;
+}
+.download-grid h3 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+.download-grid .button {
+  display: flex;
+  border-color: #ffffff12;
+  margin-top: 10px;
+}
+.download-grid p {
+  color: #a9ac9e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media (max-width: 700px) {
+  .download-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-download {
+    max-width: 150px;
+    text-align: center;
+    font-size: 11px;
+  }
+  .download-meta {
+    max-width: 290px;
+  }
+}

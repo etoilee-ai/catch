@@ -1,0 +1,52 @@
+.no-projects {
+  max-width: var(--first-run-width);
+  margin: var(--space-16) auto;
+  text-align: center;
+}
+
+/* Three project colours, faint: the design's sign that projects will show here. */
+.no-projects-marks {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1-5);
+  margin-bottom: var(--space-4);
+}
+
+.no-projects-marks span {
+  height: var(--space-2-5);
+  border-radius: var(--radius-square);
+}
+
+.no-projects-marks [data-mark="violet"] {
+  width: 34px;
+  background: var(--color-empty-mark-violet);
+}
+
+.no-projects-marks [data-mark="blue"] {
+  width: 22px;
+  background: var(--color-empty-mark-blue);
+}
+
+.no-projects-marks [data-mark="rose"] {
+  width: 28px;
+  background: var(--color-empty-mark-rose);
+}
+
+.no-projects-title {
+  margin: 0 0 var(--space-1-5);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.no-projects-hint {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+/* Where Catch reads, below the invitation, reads left to right like the rest of the app. */
+
+/* The hint is centred; so is the line that holds its place. */
+.no-projects-hint .no-projects-hint-skeleton {
+  inline-size: 50%;
+  margin-inline: auto;
+}

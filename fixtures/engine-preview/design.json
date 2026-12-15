@@ -1,0 +1,95 @@
+{
+  "agent_home": [
+    {
+      "from": "design/home/.claude",
+      "to": ".claude",
+      "replace": {
+        "/Users/me": "{home}"
+      }
+    },
+    {
+      "from": "design/home/.codex",
+      "to": ".codex",
+      "replace": {
+        "/Users/me": "{home}"
+      }
+    },
+    {
+      "from": "design/home/Downloads",
+      "to": "Downloads"
+    },
+    {
+      "from": "design/home/catch",
+      "to": "catch"
+    },
+    {
+      "from": "design/home/notes",
+      "to": "notes"
+    }
+  ],
+  "first_run_done": true,
+  "directories": [
+    "Desktop"
+  ],
+  "edits": [
+    {
+      "method": "changeProject",
+      "args": {
+        "projectId": "{home}/Downloads/示例/client/catch-playground",
+        "changes": [
+          {
+            "kind": "color",
+            "value": "purple"
+          }
+        ]
+      }
+    },
+    {
+      "method": "changeProject",
+      "args": {
+        "projectId": "{home}/catch",
+        "changes": [
+          {
+            "kind": "color",
+            "value": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "method": "changeProject",
+      "args": {
+        "projectId": "{home}/notes/research",
+        "changes": [
+          {
+            "kind": "color",
+            "value": "pink"
+          }
+        ]
+      }
+    },
+    {
+      "method": "setPromptCommon",
+      "args": {
+        "sentence": "8c09925bba1517b2d3eb43ab072c9db4",
+        "common": true
+      }
+    },
+    {
+      "method": "setPromptCommon",
+      "args": {
+        "sentence": "531c6ed8db1629c6480078713f90075f",
+        "common": true
+      }
+    },
+    {
+      "method": "excludeDir",
+      "args": {
+        "dir": "{home}/code/client-confidential"
+      }
+    }
+  ],
+  "folders_allowed": [
+    "downloads"
+  ]
+}

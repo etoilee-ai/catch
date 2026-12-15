@@ -1,0 +1,402 @@
+.home {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.home-content {
+  /* The design's column is its width plus the padding on either side. */
+  max-width: calc(var(--content-width) + 2 * var(--space-11));
+  margin: 0 auto;
+  padding: var(--space-11-5) var(--space-11) var(--space-10);
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-1-5);
+}
+
+.home-date {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-control);
+}
+
+.home-title .home-title-skeleton {
+  inline-size: 50%;
+  block-size: calc(var(--text-display) * 0.7);
+  margin-block: var(--space-2);
+}
+
+.home-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.home-title {
+  /* Keeps its height while today's count is read, so the page does not jump. */
+  min-height: calc(var(--text-display) * var(--line-height-tight));
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--line-height-tight);
+}
+
+/* With an icon after it, the headline takes only its words so the icon stays beside them. */
+.home-title:not(:only-child) {
+  flex: 0 1 auto;
+}
+
+.home-title-problem {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-danger);
+  cursor: pointer;
+}
+
+.home-title-problem:hover,
+.home-title-problem[aria-expanded="true"] {
+  background: var(--color-hover);
+}
+
+.home-title-problem:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.home-subline {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+}
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  margin: var(--space-7) 0 var(--space-3);
+}
+
+.home-projects .home-section-head {
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.home-range {
+  flex: 1 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+  max-width: 100%;
+}
+
+.home-range .home-section-title {
+  flex: none;
+}
+
+.home-range-summary {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-section-title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.home-section-count {
+  margin-inline-start: var(--space-1);
+  color: var(--color-text-faint);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-problem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  color: var(--color-danger);
+}
+
+.home-table {
+  border-top: 1px solid var(--color-divider);
+}
+
+.home-table-head,
+.home-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--home-chart-width) var(--home-count-width) var(
+      --home-count-width
+    ) var(--home-last-width);
+  column-gap: var(--space-5);
+  align-items: center;
+  padding: 0 var(--space-3);
+}
+
+.home-table-head {
+  height: var(--field-height);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.home-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-row {
+  width: 100%;
+  padding-top: var(--space-2-75);
+  padding-bottom: var(--space-2-75);
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.home-project {
+  min-width: 0;
+}
+
+.home-project-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.home-name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-purpose {
+  display: block;
+  margin: var(--space-0-5) 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-number {
+  text-align: right;
+}
+
+.home-count {
+  color: var(--color-text-control);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-last {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+@container (max-width: 800px) {
+  .home-content {
+    padding-inline: var(--space-5);
+  }
+
+  .home-table-head,
+  .home-row {
+    grid-template-columns: minmax(var(--home-project-min-width), 1fr) repeat(2, var(--home-count-width)) var(
+        --home-last-width
+      );
+    column-gap: var(--space-3);
+    row-gap: var(--space-1);
+  }
+
+  .home-table-head {
+    height: auto;
+    padding-block: var(--space-2);
+  }
+
+  .home-activity-label,
+  .home-row > .activity-chart {
+    grid-area: 2 / 1 / auto / -1;
+    margin-inline-start: var(--space-4);
+  }
+
+  .home-row > .activity-chart {
+    width: min(calc(100% - var(--space-4)), var(--home-chart-width));
+  }
+}
+
+/* The activity chart: a column per day, week or month, a cell per Agent, the first Agent lowest. */
+.activity-chart {
+  position: relative;
+  display: flex;
+  gap: var(--space-0-75);
+  align-items: flex-end;
+  height: var(--chart-height);
+}
+
+.activity-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: var(--space-0-5);
+  height: 100%;
+  border-radius: var(--radius-square);
+}
+
+.activity-column[data-hovered] {
+  background: var(--color-chart-hover);
+  box-shadow: 0 0 0 2px var(--color-chart-hover);
+}
+
+.activity-cell {
+  display: block;
+  border-radius: var(--radius-hairline);
+  background: var(--color-chart-empty);
+}
+
+.activity-cell[data-lit] {
+  background: var(--agent-color);
+}
+
+/* Days share a fixed frame; adjacent segments divide one total, including its visibility floor. */
+.activity-chart[data-range="day"] .activity-column {
+  gap: 0;
+}
+
+.activity-chart[data-range="day"] .activity-column > .activity-cell {
+  height: 1px;
+  flex: none;
+}
+
+.activity-stack {
+  display: flex;
+  flex: none;
+  flex-direction: column-reverse;
+  height: max(var(--space-0-5), calc(var(--chart-height) * var(--activity-share)));
+}
+
+.activity-stack > .activity-cell {
+  flex: none;
+  border-radius: 0;
+}
+
+/* The hovered column's card, over the chart and as wide as it, pointing at the column. */
+.activity-card {
+  position: absolute;
+  left: calc(-1 * var(--space-1-5));
+  right: calc(-1 * var(--space-1-5));
+  bottom: calc(100% + var(--space-2-5));
+  z-index: 20;
+  display: block;
+  padding: var(--space-2-5) var(--space-3-25) var(--space-2-75);
+  border: 1px solid var(--color-tooltip-border);
+  border-radius: var(--radius-card);
+  background: var(--color-tooltip);
+  box-shadow: var(--shadow-tooltip);
+  text-align: left;
+  pointer-events: none;
+}
+
+.activity-card::before {
+  content: "";
+  position: absolute;
+  bottom: calc(-1 * var(--space-1-5));
+  left: calc(var(--space-1-5) + var(--column-middle) * (100% - var(--space-3)) - var(--space-1-25));
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  border-right: 1px solid var(--color-tooltip-border);
+  border-bottom: 1px solid var(--color-tooltip-border);
+  background: var(--color-tooltip);
+  transform: rotate(45deg);
+}
+
+.activity-card-title {
+  display: block;
+  color: var(--color-tooltip-title);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.activity-card-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-75);
+  margin-top: var(--space-1-25);
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.activity-card-count {
+  margin-left: auto;
+  color: var(--color-tooltip-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-card-count[data-none] {
+  color: var(--color-text-faint);
+}
+
+/* 未归类 is no project of its own, so its row reads a little quieter than theirs. */
+.home-row[data-unclassified] {
+  opacity: 0.85;
+}
+
+/* A project in a folder macOS protects that Catch does not read yet: the step that changes it sits
+   under the row, outside the row's button, with the row's divider below both (ADR-0011). */
+.home-folder-row .home-row {
+  padding-bottom: var(--space-1);
+  border-bottom: 0;
+}
+
+.home-folder-line {
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-2-75) calc(var(--space-3) + var(--space-4));
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* A range not read yet, or not readable: one placeholder bar instead of cells that would read as zero. */
+.activity-unknown[data-shape="line"] {
+  flex: 1;
+  block-size: 10px;
+  margin-block: 0;
+}
+
+.activity-chart[data-failed] > .activity-unknown {
+  animation: none;
+}

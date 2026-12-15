@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!fake-model.ts
+!record.ts
+!desktop.ts
+!versions.ts
+!contract.json
+!acp-install.ts
+!acp-record.ts
+!acp-client.ts

@@ -1,0 +1,11 @@
+---
+source: apps/cli/tests/json_output.rs
+expression: "both(&[\"artifacts\"])"
+---
+$ catch artifacts
+your agents have written no documents, pages, sheets or images yet
+--- exit 1
+--- --json
+{
+  "artifacts": []
+}

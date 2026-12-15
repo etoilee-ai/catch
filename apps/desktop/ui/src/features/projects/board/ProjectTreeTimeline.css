@@ -1,0 +1,147 @@
+/* The timeline. */
+.tree-timeline {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.timeline-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding-left: var(--space-1-25);
+  white-space: nowrap;
+}
+
+.timeline-tick[data-crowded] {
+  visibility: hidden;
+}
+
+.timeline-now-label {
+  position: absolute;
+  top: var(--space-1-5);
+  left: clamp(var(--space-8), var(--timeline-now-position), 100% - var(--space-8));
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-now-label);
+  color: var(--color-now-text);
+  font-size: var(--text-2xs);
+  line-height: var(--tag-height);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.timeline-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--color-timeline-band);
+}
+
+.timeline-now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--color-now);
+  pointer-events: none;
+}
+
+.timeline-track,
+.timeline-capsule {
+  position: absolute;
+  top: 50%;
+  border-radius: var(--radius-pill);
+  background: var(--agent-color);
+  transform: translateY(-50%);
+}
+
+.timeline-track {
+  height: var(--track-height);
+  opacity: 0.18;
+}
+
+.timeline-capsule {
+  min-width: var(--space-2);
+  height: var(--space-2);
+  box-shadow: inset 0 1px 0 var(--color-capsule-light);
+  opacity: 0.78;
+}
+
+.tree-row:hover .timeline-track,
+.tree-row[aria-current="true"] .timeline-track {
+  opacity: 0.33;
+}
+
+.tree-row:not([data-located]):hover .timeline-capsule,
+.tree-row[aria-current="true"] .timeline-capsule,
+.timeline-capsule[data-located] {
+  opacity: 1;
+}
+
+/* When the conversation ran, beside its bars while it is pointed at. */
+.timeline-span-label {
+  position: absolute;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  top: 50%;
+  display: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.tree-row:hover .timeline-span-label {
+  display: block;
+}
+
+.timeline-earlier {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  color: var(--color-text-disabled);
+  font-size: var(--text-xs);
+  transform: translateY(-50%);
+}
+
+button.timeline-earlier {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.timeline-earlier:hover {
+  color: var(--color-text);
+}
+
+button.timeline-earlier:focus-visible {
+  outline: 1px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 50%;
+  width: var(--space-1-75);
+  height: var(--space-1-75);
+  border-radius: 50%;
+  background: var(--color-timeline-dot);
+  box-shadow: 0 0 0 2px var(--color-bg);
+  transform: translate(-50%, -50%);
+}
+
+/* While the activity is read: one spinner at the start of the time axis, lanes left empty. */
+.timeline-reading {
+  position: absolute;
+  top: 50%;
+  left: var(--space-1);
+  display: flex;
+  transform: translateY(-50%);
+}

@@ -1,0 +1,24 @@
+---
+import { messages } from "../i18n/messages";
+import type { Locale } from "../i18n/locale";
+import { release } from "../downloads/release";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+{release && <>
+<section class="download-versions section-wrap" id="downloads" aria-labelledby="downloads-heading">
+  <h2 id="downloads-heading">{t.otherVersions}</h2>
+  <p class="release-status">v{release.version} · {t.stableRelease}</p>
+  <div class="download-grid">
+    <div><h3>macOS</h3><a class="button secondary" href={release.mac.arm64}>{t.appleDownload}</a><a class="button secondary" href={release.mac.x64}>{t.intelDownload}</a></div>
+    <div><h3>Windows</h3>{release.windows ? <><a class="button secondary" href={release.windows}>{t.windowsDownload}</a><p>{t.windowsNote}</p></> : <p>{t.windowsUnavailable}</p>}</div>
+  </div>
+</section>
+<dialog id="download-dialog" aria-labelledby="download-title">
+  <button class="close-dialog" aria-label={t.close}>×</button><img src="/catch.png" width="48" height="48" alt="">
+  <h2 id="download-title">{t.downloadTitle}</h2><p>{t.downloadBody}</p>
+  <a class="button primary" href={release.mac.arm64}>{t.appleDownload}</a><a class="button secondary" href={release.mac.x64}>{t.intelDownload}</a>
+  <small>{t.chipHelp}</small><small>v{release.version} · {t.stableRelease}</small>
+</dialog>
+</>}

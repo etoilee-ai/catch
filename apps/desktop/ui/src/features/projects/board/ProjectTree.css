@@ -1,0 +1,443 @@
+/*
+ * The projects page's list and timeline (docs/design/v1, source/Conversations.dc.html): project
+ * headings, conversations and the artifacts hanging off them, beside one shared timeline.
+ */
+
+.tree {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tree-head {
+  display: flex;
+  flex-shrink: 0;
+  height: var(--control-height);
+  margin: 0 var(--space-2);
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-disabled);
+  font-size: var(--text-xs);
+}
+
+.tree-head,
+.tree-rows {
+  scrollbar-gutter: stable;
+}
+
+.tree-head {
+  overflow: hidden;
+  scrollbar-width: thin;
+}
+
+.tree-head > .tree-name {
+  display: flex;
+  align-items: center;
+  padding-left: var(--space-3);
+}
+
+.tree-head > .tree-recent {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.tree-rows {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-1) var(--space-2) var(--space-4);
+}
+
+.tree-rows > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pending-chats {
+  padding: var(--space-2-5) var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pending-chats h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-control);
+}
+
+.pending-chats ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pending-chats-problem {
+  margin: 0 0 var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--text-meta);
+}
+
+/* A card that opens its conversation; an ended one has 忽略 in a column every card keeps. */
+.pending-chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pending-chat-ignore-width);
+  align-items: center;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+}
+
+.pending-chat:hover {
+  background: var(--color-row-hover);
+}
+
+.pending-chat-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-2) var(--space-2-5);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-control);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pending-chat-open:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.pending-chat-title {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-control);
+}
+
+.pending-chat-title > strong,
+.pending-chat small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The same colours as the home page's 要处理 dots. */
+.pending-chat-title > span {
+  flex-shrink: 0;
+  color: var(--color-status-warning);
+  white-space: nowrap;
+}
+
+.pending-chat-title > span[data-state="failed"] {
+  color: var(--color-danger);
+}
+
+.pending-chat-title > span[data-state="finished"] {
+  color: var(--color-status-ok);
+}
+
+.pending-chat-title > span[data-state="running"] {
+  color: var(--color-focus);
+}
+
+.pending-chat small {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  height: var(--row-conversation);
+  border-radius: var(--radius-segment);
+}
+
+.tree-row[data-kind="project"] {
+  height: var(--row-project);
+  margin-top: var(--space-3);
+}
+
+.tree-row[data-grouping] {
+  height: calc(var(--row-conversation) + var(--row-artifact));
+}
+
+.tree-row[data-kind="artifact"],
+.tree-row[data-kind="more"] {
+  height: var(--row-artifact);
+}
+
+.tree-row:where([data-kind="conversation"], [data-kind="artifact"]):hover {
+  background: var(--color-row-hover);
+}
+
+.tree-row[aria-current="true"],
+.tree-row[data-kind="conversation"][data-located] {
+  background: var(--color-row-selected);
+}
+
+/* The name column: as wide as the design's while the timeline shows, the whole list beside a pane. */
+.tree-name {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-2-5);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tree-artifact-anchor {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.tree[data-timeline] :is(.tree-head, .tree-row) > :is(.tree-name, .tree-artifact-anchor) {
+  flex: none;
+  width: min(var(--tree-name-width), 45%);
+}
+
+.tree-name:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-segment);
+}
+
+.tree-row[data-kind="conversation"] > .tree-name {
+  padding-left: var(--space-4-5);
+}
+
+.tree-row[data-kind="artifact"] .tree-name,
+.tree-row[data-kind="more"] > .tree-name {
+  gap: var(--space-1-5);
+  padding-left: var(--space-10);
+  cursor: pointer;
+}
+
+.tree-row[data-kind="more"] > .tree-name {
+  cursor: default;
+}
+
+/* One project's page has no project rows, so its rows sit closer to the edge. */
+.board .project-band ~ .board-body .tree-row[data-kind="conversation"] > .tree-name {
+  padding-left: var(--space-2-5);
+}
+
+.board .project-band ~ .board-body .tree-row[data-kind="artifact"] .tree-name,
+.board .project-band ~ .board-body .tree-row[data-kind="more"] > .tree-name {
+  padding-left: var(--space-8);
+}
+
+.board .project-band ~ .board-body .tree-branch {
+  left: var(--space-4);
+}
+
+.tree-project-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-row[data-kind="project"] svg {
+  flex-shrink: 0;
+  color: var(--color-text-disabled);
+}
+
+.tree-meta {
+  flex-shrink: 0;
+  color: var(--color-text-disabled);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.tree-row[data-kind="project"] .tree-meta {
+  font-size: var(--text-meta);
+}
+
+.tree-conversation-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-conversation-name);
+  font-size: var(--text-control);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-row[aria-current="true"] .tree-conversation-name {
+  color: var(--color-conversation-current);
+  font-weight: var(--weight-medium);
+}
+
+.tree-conversation-name mark {
+  background: var(--color-search-title-match);
+}
+
+.tree-hits {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* An artifact hangs off its conversation like a fork: an elbow, and a stem to the next one. */
+.tree-branch {
+  position: absolute;
+  top: calc(-1 * var(--space-1-5));
+  left: var(--space-6);
+  width: var(--space-2-25);
+  height: var(--space-4-5);
+  border-bottom: 1px solid var(--color-branch);
+  border-left: 1px solid var(--color-branch);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.tree-row:not([data-end]) .tree-branch::after {
+  position: absolute;
+  top: var(--space-4-5);
+  left: -1px;
+  height: var(--row-artifact);
+  border-left: 1px solid var(--color-branch);
+  content: "";
+}
+
+.tree-row[data-kind="artifact"] svg {
+  flex-shrink: 0;
+  color: var(--color-text-faint);
+}
+
+.tree-artifact-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-artifact-name);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-kind {
+  flex-shrink: 0;
+  color: var(--color-text-disabled);
+  font-size: var(--text-2xs);
+}
+
+.tree-more {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.tree-recent {
+  flex-shrink: 0;
+  width: var(--recent-width);
+  padding-inline-end: var(--space-3);
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tree-recent:lang(en) {
+  width: var(--recent-width-en);
+}
+
+@container project-board (max-width: 760px) {
+  .tree-conversation-name + .tree-meta {
+    position: relative;
+    max-inline-size: 35%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Keep the duration in the row's accessible name while giving its visual space to the title. */
+  .tree-duration {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+.tree-empty {
+  margin: 0;
+  padding: var(--space-12) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-control);
+  text-align: center;
+}
+
+.tree-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: 0 var(--space-2-5);
+}
+
+.tree-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-control);
+}
+
+.tree-artifacts-empty {
+  width: 100%;
+  color: var(--color-text-soft);
+}
+
+.tree-artifacts-empty h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.tree-artifacts-empty > div {
+  padding: var(--space-6) var(--space-3);
+  border: 1px dashed var(--color-border-control);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  font-size: var(--text-control);
+  text-align: center;
+}
+
+.tree-artifacts-empty p {
+  margin: 0;
+}
+
+.tree-artifacts-empty p + p {
+  margin-top: var(--space-1);
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+/* A project's artifact count while the artifacts are read: a short bar after the conversations. */
+.tree-meta-skeleton[data-shape] {
+  display: inline-block;
+  inline-size: 40px;
+  block-size: 8px;
+  margin-block: 0;
+  margin-inline-start: var(--space-1-5);
+  vertical-align: middle;
+}

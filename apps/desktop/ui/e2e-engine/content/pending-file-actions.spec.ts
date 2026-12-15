@@ -1,0 +1,32 @@
+import { openConversation, titles } from "./conversation";
+import { control, expect, test } from "./test";
+
+test("file history keeps menu focus, suppresses hover and recovers after failure", async ({ page }) => {
+  await control({ method: "chatFileHistory", hold: true });
+  await openConversation(page, titles.references);
+  await page.getByRole("radio", { name: "完整", exact: true }).click();
+  await page.locator("details.message-tool > summary").first().click();
+  const trigger = page.getByRole("button", { name: / 的文件操作$/ }).first();
+  await trigger.click();
+  await page.getByRole("menuitem", { name: "查看 Git 历史", exact: true }).press("Enter");
+  await expect(trigger).toHaveAttribute("aria-busy", "true");
+  await expect(trigger).toHaveAttribute("aria-disabled", "true");
+  await expect(trigger).toHaveJSProperty("disabled", false);
+  await expect(trigger).toBeFocused();
+  await expect(trigger.locator(".spinner")).toBeVisible();
+  await trigger.hover();
+  await expect(trigger).toHaveCSS("cursor", "progress");
+  await expect(trigger).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await trigger.click({ force: true });
+  await trigger.press("ArrowDown");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await control({ method: "chatFileHistory", error: { kind: "store_busy" } });
+  await expect(trigger).not.toHaveAttribute("aria-busy", "true");
+  await expect(trigger).toBeFocused();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await trigger.press("ArrowDown");
+  await page.getByRole("menuitem", { name: "在文件夹中显示", exact: true }).press("Enter");
+  await expect(trigger).not.toHaveAttribute("aria-busy", "true");
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});

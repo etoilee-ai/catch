@@ -1,0 +1,30 @@
+.project-match-card {
+  position: fixed;
+  z-index: 20;
+  max-width: var(--tooltip-width);
+  padding: var(--space-3) var(--space-4);
+  pointer-events: none;
+  border: 1px solid var(--color-tooltip-border);
+  border-radius: var(--radius-card);
+  background: var(--color-tooltip);
+  box-shadow: var(--shadow-tooltip);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--line-height);
+}
+
+.project-match-text {
+  color: var(--color-text);
+  font-size: var(--text-control);
+  overflow-wrap: anywhere;
+  margin-block: var(--space-2);
+}
+
+.project-match-text mark {
+  color: var(--color-find-ink);
+  background: var(--color-find-active);
+}
+
+.project-match-card > :last-child {
+  color: var(--color-link);
+}

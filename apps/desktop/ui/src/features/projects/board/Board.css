@@ -1,0 +1,321 @@
+/*
+ * The projects page as the design draws it (docs/design/v1, source/Conversations.dc.html and
+ * Project.dc.html): a toolbar, then the list of projects, conversations and artifacts beside one
+ * timeline, which an open conversation or artifact replaces with its pane.
+ */
+
+.board {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  container: project-board / inline-size;
+}
+
+/* Lists scroll in place; their scrollbars show only while the pointer is over them. */
+.board-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.board-scroll:hover {
+  scrollbar-color: var(--color-scrollbar) transparent;
+}
+
+.board-toolbar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-2);
+  min-height: var(--toolbar-height);
+  padding: var(--space-2-5) var(--space-4);
+  border-bottom: 1px solid var(--color-board-line);
+}
+
+.board-toolbar > .search-field {
+  /* Wrap the filters before they clip the search scope. */
+  min-width: min(100%, var(--board-search-min-width));
+}
+
+.board-toolbar-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: var(--space-2);
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.board-title {
+  margin: 0 var(--space-1-5) 0 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-toolbar);
+  white-space: nowrap;
+}
+
+.board-history {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-4);
+  border-bottom: 1px solid var(--color-board-line);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.board-total {
+  margin-right: var(--space-1-5);
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.board-problems {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-board-line);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.board-problems p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.board-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.board-tree {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.board-body:has(> .board-splitter) > .board-tree {
+  flex: 0 1 auto;
+}
+
+.board-splitter {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: var(--space-2-25);
+  margin: 0 calc(-1 * var(--space-1));
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.board-splitter > span {
+  width: 1px;
+  height: 100%;
+  background: var(--color-border-subtle);
+}
+
+.board-splitter:hover > span,
+.board-splitter[data-dragging] > span,
+.board-splitter:focus-visible > span {
+  background: var(--color-splitter-active);
+}
+
+.board-splitter:focus-visible {
+  outline: none;
+}
+
+/* What an open pane shares: the conversation and the artifact both use it. */
+
+.pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: min(50%, var(--project-pane-min-width));
+  min-height: 0;
+  background: var(--color-pane);
+}
+
+.pane.conversation-pane {
+  min-width: var(--conversation-pane-min-width);
+  container: conversation-pane / inline-size;
+}
+
+.pane-header {
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-3-5) var(--space-2-5);
+  border-bottom: 1px solid var(--color-board-line);
+}
+
+.pane-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.conversation-header {
+  position: relative;
+}
+
+.conversation-header,
+.conversation-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.conversation-header-mode {
+  position: relative;
+}
+
+.conversation-mode-tabs {
+  width: max-content;
+}
+
+/* Keep the full control measurable without reserving space or accepting input. */
+.conversation-mode-tabs[inert] {
+  position: absolute;
+  visibility: hidden;
+}
+
+.conversation-header-actions {
+  flex: none;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.board-return-to-chat,
+.conversation-context,
+.board [data-conversation-list-action] {
+  display: none;
+}
+
+.conversation-context {
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-0-5);
+  font-size: var(--text-control);
+}
+
+.conversation-context > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-context small {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.board[data-chat-layout="focus"] :is(.board-toolbar, .project-band, .board-tree, .board-splitter) {
+  display: none;
+}
+
+.conversation-context[data-excluded],
+.conversation-header[data-handoff] .conversation-context,
+.board[data-chat-layout="focus"] .conversation-context {
+  display: flex;
+}
+
+.conversation-library-entry {
+  display: none;
+  min-width: 0;
+}
+
+.board[data-chat-layout="focus"] .conversation-library-entry:not(:empty) {
+  display: flex;
+}
+
+@container project-board (width > 760px) {
+  .board[data-chat-layout="auto"]
+    .conversation-header:not([data-handoff])
+    .conversation-context[data-excluded] {
+    flex-basis: 100%;
+  }
+}
+
+@container project-board (max-width: 760px) {
+  .board[data-chat-layout="auto"] :is(.board-toolbar, .project-band, .board-tree, .board-splitter),
+  .board .conversation-focus-action,
+  .board[data-chat-layout="list"] :is(.board-body > .pane, .board-splitter, .board-toolbar, .project-band) {
+    display: none;
+  }
+
+  .board[data-chat-layout="auto"] .conversation-context {
+    display: flex;
+    grid-area: 1 / 2;
+  }
+
+  .board[data-chat-layout="auto"] .conversation-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  /* In the single-pane view, close belongs with the title and the way back to the list. */
+  .board[data-chat-layout="auto"] .conversation-header-actions {
+    display: contents;
+  }
+
+  .board[data-chat-layout="auto"] .conversation-header > [data-conversation-list-action] {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .board[data-chat-layout="auto"] .conversation-header-actions > .pane-close {
+    grid-area: 1 / 4;
+    justify-self: end;
+  }
+
+  .board[data-chat-layout="auto"] .conversation-library-entry {
+    display: flex;
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+
+  .board[data-chat-layout="auto"] .conversation-header-mode {
+    grid-area: 2 / 1 / auto / 3;
+    justify-self: start;
+  }
+
+  .board[data-chat-layout="auto"] .conversation-resume {
+    grid-area: 2 / 3 / auto / 5;
+    justify-self: end;
+  }
+
+  .board [data-conversation-list-action] {
+    display: inline-flex;
+  }
+
+  .board[data-chat-layout="list"] .board-body > .board-tree {
+    flex: 1;
+  }
+
+  .board[data-chat-layout="list"] .board-return-to-chat {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3-5);
+    border-bottom: 1px solid var(--color-board-line);
+  }
+}

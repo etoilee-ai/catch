@@ -1,0 +1,3221 @@
+---
+source: crates/adapters/codex/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "sessions/2026/11/20/rollout-2026-11-20T08-28-47-01a1f812-8d57-7393-87df-7cfc4fefbfb3.jsonl",
+    "records": [
+      {
+        "agent_version": "0.170.0",
+        "archived": {
+          "ordinal": 0,
+          "payload": {
+            "account_scoped": true,
+            "base_instructions": {
+              "provenance": {
+                "model": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "a4f3df1c7b2e5376"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 5,
+                    "xxh3": "72347b00c5cd9f16"
+                  }
+                }
+              },
+              "text": {
+                "$stripped": {
+                  "len": 48,
+                  "xxh3": "5a67041f795ed869"
+                }
+              }
+            },
+            "cli_version": "0.170.0",
+            "context_window": {
+              "window_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "2cbcb4d1eb9dc7af"
+                }
+              }
+            },
+            "creator_account_id": {
+              "$stripped": {
+                "len": 13,
+                "xxh3": "43ffd6b889f74a84"
+              }
+            },
+            "creator_user_id": {
+              "$stripped": {
+                "len": 13,
+                "xxh3": "43ffd6b889f74a84"
+              }
+            },
+            "cwd": "/TMP/fixture-repo",
+            "git": {
+              "branch": "main",
+              "commit_hash": "7bf9bed591acd02a5fba7ef0cf3f89f5f2451aba"
+            },
+            "history_mode": "paginated",
+            "id": "01a1f812-8d57-7393-87df-7cfc4fefbfb3",
+            "model_provider": {
+              "$stripped": {
+                "len": 6,
+                "xxh3": "e532f13a1bdb200d"
+              }
+            },
+            "originator": {
+              "$stripped": {
+                "len": 10,
+                "xxh3": "f60cd653e9954726"
+              }
+            },
+            "runtime_workspace_roots": [
+              {
+                "$stripped": {
+                  "len": 17,
+                  "xxh3": "6cc39f1aed84bcf6"
+                }
+              }
+            ],
+            "session_id": "01a1f812-8d57-7393-87df-7cfc4fefbfb3",
+            "source": "exec",
+            "thread_source": "user",
+            "timestamp": "2026-11-20T08:28:47.841Z"
+          },
+          "timestamp": "2026-11-20T08:28:48.218Z",
+          "type": "session_meta"
+        },
+        "at": 1795163328218,
+        "cwd": "/TMP/fixture-repo",
+        "events": [],
+        "forked_from": null,
+        "git_branch": "main",
+        "repository_url": null,
+        "session": "01a1f812-8d57-7393-87df-7cfc4fefbfb3"
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 1,
+          "payload": {
+            "collaboration_mode_kind": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "6c5b964d9473ac1a"
+              }
+            },
+            "model_context_window": 258400,
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "8bde62f62ae02ca0"
+              }
+            },
+            "started_at": 1795163328,
+            "turn_attribution": {
+              "initiating_agent_path": null,
+              "parent_turn_id": null,
+              "root_turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              },
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              },
+              "turn_trigger": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "ed147441059ac5c8"
+                }
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "task_started"
+          },
+          "timestamp": "2026-11-20T08:28:48.218Z",
+          "type": "event_msg"
+        },
+        "at": 1795163328218,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 1,
+            "mcp_attribution": {
+              "status": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "3356b483afc5064e"
+                }
+              }
+            },
+            "sampled_through_sequence": 0
+          },
+          "ordinal": 2,
+          "payload": {
+            "id": "at_01a1f812-97d4-7492-bc08-ce6342730961",
+            "role": "developer",
+            "tools": {
+              "$stripped": {
+                "len": 26,
+                "xxh3": "b8931c2aa0b80bd2"
+              }
+            },
+            "type": "additional_tools"
+          },
+          "timestamp": "2026-11-20T08:28:50.516Z",
+          "type": "response_item"
+        },
+        "at": 1795163330516,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 2,
+            "sampled_through_sequence": 0
+          },
+          "ordinal": 3,
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 48,
+                    "xxh3": "5a67041f795ed869"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "id": "msg_01a1f812-97d4-7492-bc08-ce75e61a06fa",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 23,
+                    "xxh3": "e62af649b5fed136"
+                  }
+                }
+              ],
+              "content_item_metadata": [
+                {
+                  "provenance": {
+                    "hook": false,
+                    "type": {
+                      "$stripped": {
+                        "len": 7,
+                        "xxh3": "4536aa119a43de7b"
+                      }
+                    }
+                  }
+                }
+              ],
+              "create_time": 1795163330.516271,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              }
+            },
+            "role": "developer",
+            "type": "message"
+          },
+          "timestamp": "2026-11-20T08:28:50.516Z",
+          "type": "response_item"
+        },
+        "at": 1795163330516,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 6,
+            "sampled_through_sequence": 0
+          },
+          "ordinal": 7,
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 46,
+                    "xxh3": "15eaf736b981346c"
+                  }
+                },
+                "type": "input_text"
+              },
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 22,
+                    "xxh3": "43c016df1265736a"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "id": "msg_01a1f812-97d4-7492-bc08-ceb0ccfaee85",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 22,
+                    "xxh3": "82a99808c116bc10"
+                  }
+                },
+                {
+                  "$stripped": {
+                    "len": 32,
+                    "xxh3": "bdb6e273ab0d48e0"
+                  }
+                }
+              ],
+              "content_item_metadata": [
+                {
+                  "provenance": {
+                    "type": {
+                      "$stripped": {
+                        "len": 9,
+                        "xxh3": "372b8c8402e5933a"
+                      }
+                    }
+                  }
+                },
+                {
+                  "provenance": {
+                    "hook": false,
+                    "type": {
+                      "$stripped": {
+                        "len": 7,
+                        "xxh3": "4536aa119a43de7b"
+                      }
+                    }
+                  }
+                }
+              ],
+              "create_time": 1795163330.516274,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              }
+            },
+            "role": "user",
+            "type": "message"
+          },
+          "timestamp": "2026-11-20T08:28:50.517Z",
+          "type": "response_item"
+        },
+        "at": 1795163330517,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 8,
+          "payload": {
+            "full": true,
+            "state": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "65883c13e8fa1285"
+              }
+            }
+          },
+          "timestamp": "2026-11-20T08:28:50.520Z",
+          "type": "world_state"
+        },
+        "at": 1795163330520,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 9,
+          "payload": {
+            "approval_policy": {
+              "$stripped": {
+                "len": 5,
+                "xxh3": "d17b302a1b3c6978"
+              }
+            },
+            "approvals_reviewer": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "99e389d25c10af32"
+              }
+            },
+            "collaboration_mode": {
+              "mode": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "6c5b964d9473ac1a"
+                }
+              },
+              "settings": {
+                "developer_instructions": null,
+                "model": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "a4f3df1c7b2e5376"
+                  }
+                },
+                "reasoning_effort": {
+                  "$stripped": {
+                    "len": 3,
+                    "xxh3": "8486ac25c29ddcf3"
+                  }
+                }
+              }
+            },
+            "comp_hash": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "2116816a4a39daf8"
+              }
+            },
+            "cwd": "/TMP/fixture-repo",
+            "cyber_access_program": {
+              "$stripped": {
+                "len": 8,
+                "xxh3": "edc980728c6c3d57"
+              }
+            },
+            "disabled_plugin_ids": [],
+            "effort": {
+              "$stripped": {
+                "len": 3,
+                "xxh3": "8486ac25c29ddcf3"
+              }
+            },
+            "file_system_sandbox_policy": {
+              "entries": [
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "path": {
+                    "type": {
+                      "$stripped": {
+                        "len": 7,
+                        "xxh3": "18184f6b872a896a"
+                      }
+                    },
+                    "value": {
+                      "kind": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "0a5cf7b99ae76577"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 5,
+                      "xxh3": "3ec2ad5c308c53da"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 17,
+                        "xxh3": "6cc39f1aed84bcf6"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 5,
+                      "xxh3": "3ec2ad5c308c53da"
+                    }
+                  },
+                  "path": {
+                    "type": {
+                      "$stripped": {
+                        "len": 7,
+                        "xxh3": "18184f6b872a896a"
+                      }
+                    },
+                    "value": {
+                      "kind": {
+                        "$stripped": {
+                          "len": 9,
+                          "xxh3": "9084ee8ee0d471e8"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 5,
+                      "xxh3": "3ec2ad5c308c53da"
+                    }
+                  },
+                  "path": {
+                    "type": {
+                      "$stripped": {
+                        "len": 7,
+                        "xxh3": "18184f6b872a896a"
+                      }
+                    },
+                    "value": {
+                      "kind": {
+                        "$stripped": {
+                          "len": 6,
+                          "xxh3": "131c9af9a4e017d7"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "missing_path_behavior": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "c421c2ad6f5a9c6c"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 22,
+                        "xxh3": "d55b318207e75eff"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "missing_path_behavior": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "c421c2ad6f5a9c6c"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 25,
+                        "xxh3": "9174f4c13159fe5f"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "missing_path_behavior": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "c421c2ad6f5a9c6c"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 24,
+                        "xxh3": "1e2f04714c032775"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "missing_path_behavior": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "c421c2ad6f5a9c6c"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 22,
+                        "xxh3": "52dacc0c9082fdc9"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                }
+              ],
+              "kind": {
+                "$stripped": {
+                  "len": 10,
+                  "xxh3": "170cd44abd5a5665"
+                }
+              }
+            },
+            "model": "gpt-6-luna",
+            "multi_agent_version": {
+              "$stripped": {
+                "len": 2,
+                "xxh3": "2225df3932692638"
+              }
+            },
+            "permission_profile": {
+              "file_system": {
+                "entries": [
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "path": {
+                      "type": {
+                        "$stripped": {
+                          "len": 7,
+                          "xxh3": "18184f6b872a896a"
+                        }
+                      },
+                      "value": {
+                        "kind": {
+                          "$stripped": {
+                            "len": 4,
+                            "xxh3": "0a5cf7b99ae76577"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 5,
+                        "xxh3": "3ec2ad5c308c53da"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 17,
+                          "xxh3": "6cc39f1aed84bcf6"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 5,
+                        "xxh3": "3ec2ad5c308c53da"
+                      }
+                    },
+                    "path": {
+                      "type": {
+                        "$stripped": {
+                          "len": 7,
+                          "xxh3": "18184f6b872a896a"
+                        }
+                      },
+                      "value": {
+                        "kind": {
+                          "$stripped": {
+                            "len": 9,
+                            "xxh3": "9084ee8ee0d471e8"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 5,
+                        "xxh3": "3ec2ad5c308c53da"
+                      }
+                    },
+                    "path": {
+                      "type": {
+                        "$stripped": {
+                          "len": 7,
+                          "xxh3": "18184f6b872a896a"
+                        }
+                      },
+                      "value": {
+                        "kind": {
+                          "$stripped": {
+                            "len": 6,
+                            "xxh3": "131c9af9a4e017d7"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "missing_path_behavior": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "c421c2ad6f5a9c6c"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 22,
+                          "xxh3": "d55b318207e75eff"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "missing_path_behavior": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "c421c2ad6f5a9c6c"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 25,
+                          "xxh3": "9174f4c13159fe5f"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "missing_path_behavior": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "c421c2ad6f5a9c6c"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 24,
+                          "xxh3": "1e2f04714c032775"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "missing_path_behavior": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "c421c2ad6f5a9c6c"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 22,
+                          "xxh3": "52dacc0c9082fdc9"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "170cd44abd5a5665"
+                  }
+                }
+              },
+              "network": {
+                "$stripped": {
+                  "len": 10,
+                  "xxh3": "170cd44abd5a5665"
+                }
+              },
+              "type": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "518ee5a5d5a331e9"
+                }
+              }
+            },
+            "realtime_active": false,
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "8bde62f62ae02ca0"
+              }
+            },
+            "sandbox_policy": {
+              "exclude_slash_tmp": false,
+              "exclude_tmpdir_env_var": false,
+              "network_access": false,
+              "type": {
+                "$stripped": {
+                  "len": 15,
+                  "xxh3": "e325587847d3b33b"
+                }
+              }
+            },
+            "summary": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "3356b483afc5064e"
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc"
+          },
+          "timestamp": "2026-11-20T08:28:50.521Z",
+          "type": "turn_context"
+        },
+        "at": 1795163330521,
+        "cwd": "/TMP/fixture-repo",
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 10,
+          "payload": {
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "thread_settings": {
+              "approval_policy": {
+                "$stripped": {
+                  "len": 5,
+                  "xxh3": "d17b302a1b3c6978"
+                }
+              },
+              "approvals_reviewer": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "99e389d25c10af32"
+                }
+              },
+              "collaboration_mode": {
+                "mode": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "6c5b964d9473ac1a"
+                  }
+                },
+                "settings": {
+                  "developer_instructions": null,
+                  "model": {
+                    "$stripped": {
+                      "len": 10,
+                      "xxh3": "a4f3df1c7b2e5376"
+                    }
+                  },
+                  "reasoning_effort": {
+                    "$stripped": {
+                      "len": 3,
+                      "xxh3": "8486ac25c29ddcf3"
+                    }
+                  }
+                }
+              },
+              "cwd": {
+                "$stripped": {
+                  "len": 17,
+                  "xxh3": "6cc39f1aed84bcf6"
+                }
+              },
+              "disabled_plugin_ids": [],
+              "model": {
+                "$stripped": {
+                  "len": 10,
+                  "xxh3": "a4f3df1c7b2e5376"
+                }
+              },
+              "model_provider_id": {
+                "$stripped": {
+                  "len": 6,
+                  "xxh3": "e532f13a1bdb200d"
+                }
+              },
+              "permission_profile": {
+                "file_system": {
+                  "entries": [
+                    {
+                      "access": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "2c2622a151f2cdf2"
+                        }
+                      },
+                      "path": {
+                        "type": {
+                          "$stripped": {
+                            "len": 7,
+                            "xxh3": "18184f6b872a896a"
+                          }
+                        },
+                        "value": {
+                          "kind": {
+                            "$stripped": {
+                              "len": 4,
+                              "xxh3": "0a5cf7b99ae76577"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "access": {
+                        "$stripped": {
+                          "len": 5,
+                          "xxh3": "3ec2ad5c308c53da"
+                        }
+                      },
+                      "path": {
+                        "path": {
+                          "$stripped": {
+                            "len": 17,
+                            "xxh3": "6cc39f1aed84bcf6"
+                          }
+                        },
+                        "type": {
+                          "$stripped": {
+                            "len": 4,
+                            "xxh3": "7986113da4b2d899"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "access": {
+                        "$stripped": {
+                          "len": 5,
+                          "xxh3": "3ec2ad5c308c53da"
+                        }
+                      },
+                      "path": {
+                        "type": {
+                          "$stripped": {
+                            "len": 7,
+                            "xxh3": "18184f6b872a896a"
+                          }
+                        },
+                        "value": {
+                          "kind": {
+                            "$stripped": {
+                              "len": 9,
+                              "xxh3": "9084ee8ee0d471e8"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "access": {
+                        "$stripped": {
+                          "len": 5,
+                          "xxh3": "3ec2ad5c308c53da"
+                        }
+                      },
+                      "path": {
+                        "type": {
+                          "$stripped": {
+                            "len": 7,
+                            "xxh3": "18184f6b872a896a"
+                          }
+                        },
+                        "value": {
+                          "kind": {
+                            "$stripped": {
+                              "len": 6,
+                              "xxh3": "131c9af9a4e017d7"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "access": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "2c2622a151f2cdf2"
+                        }
+                      },
+                      "missing_path_behavior": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "c421c2ad6f5a9c6c"
+                        }
+                      },
+                      "path": {
+                        "path": {
+                          "$stripped": {
+                            "len": 22,
+                            "xxh3": "d55b318207e75eff"
+                          }
+                        },
+                        "type": {
+                          "$stripped": {
+                            "len": 4,
+                            "xxh3": "7986113da4b2d899"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "access": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "2c2622a151f2cdf2"
+                        }
+                      },
+                      "missing_path_behavior": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "c421c2ad6f5a9c6c"
+                        }
+                      },
+                      "path": {
+                        "path": {
+                          "$stripped": {
+                            "len": 25,
+                            "xxh3": "9174f4c13159fe5f"
+                          }
+                        },
+                        "type": {
+                          "$stripped": {
+                            "len": 4,
+                            "xxh3": "7986113da4b2d899"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "access": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "2c2622a151f2cdf2"
+                        }
+                      },
+                      "missing_path_behavior": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "c421c2ad6f5a9c6c"
+                        }
+                      },
+                      "path": {
+                        "path": {
+                          "$stripped": {
+                            "len": 24,
+                            "xxh3": "1e2f04714c032775"
+                          }
+                        },
+                        "type": {
+                          "$stripped": {
+                            "len": 4,
+                            "xxh3": "7986113da4b2d899"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "access": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "2c2622a151f2cdf2"
+                        }
+                      },
+                      "missing_path_behavior": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "c421c2ad6f5a9c6c"
+                        }
+                      },
+                      "path": {
+                        "path": {
+                          "$stripped": {
+                            "len": 22,
+                            "xxh3": "52dacc0c9082fdc9"
+                          }
+                        },
+                        "type": {
+                          "$stripped": {
+                            "len": 4,
+                            "xxh3": "7986113da4b2d899"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "type": {
+                    "$stripped": {
+                      "len": 10,
+                      "xxh3": "170cd44abd5a5665"
+                    }
+                  }
+                },
+                "network": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "170cd44abd5a5665"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "518ee5a5d5a331e9"
+                  }
+                }
+              },
+              "reasoning_effort": {
+                "$stripped": {
+                  "len": 3,
+                  "xxh3": "8486ac25c29ddcf3"
+                }
+              },
+              "requested_approvals_reviewer": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "99e389d25c10af32"
+                }
+              },
+              "runtime_workspace_roots": [
+                {
+                  "$stripped": {
+                    "len": 17,
+                    "xxh3": "6cc39f1aed84bcf6"
+                  }
+                }
+              ],
+              "service_tier": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "6c5b964d9473ac1a"
+                }
+              }
+            },
+            "type": "thread_settings_applied"
+          },
+          "timestamp": "2026-11-20T08:28:50.521Z",
+          "type": "event_msg"
+        },
+        "at": 1795163330521,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 7,
+            "mcp_attribution": {
+              "status": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "3356b483afc5064e"
+                }
+              }
+            },
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 40,
+                    "xxh3": "4d931e81ca769579"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 4,
+                    "xxh3": "99e389d25c10af32"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "8bde62f62ae02ca0"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "a5817e658a280ddb"
+                }
+              }
+            },
+            "sampled_through_sequence": 0,
+            "user_input_order": 0
+          },
+          "ordinal": 11,
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 129,
+                    "xxh3": "a9dd37d31b3892e6"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "id": "msg_01a1f812-985b-71f1-bb8b-9106a57901bb",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "c6e6a9be02e0bf92"
+                  }
+                }
+              ],
+              "content_item_metadata": [
+                {
+                  "provenance": {
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "99e389d25c10af32"
+                      }
+                    }
+                  }
+                }
+              ],
+              "create_time": 1795163330.6516118,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              }
+            },
+            "role": "user",
+            "type": "message"
+          },
+          "timestamp": "2026-11-20T08:28:50.651Z",
+          "type": "response_item"
+        },
+        "at": 1795163330651,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 12,
+          "payload": {
+            "completed_at_ms": 1795163330653,
+            "item": {
+              "content": [
+                {
+                  "text": "Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence.",
+                  "text_elements": [],
+                  "type": "text"
+                }
+              ],
+              "id": "01a1f812-985b-71f1-bb8b-9117d0f50810",
+              "type": "UserMessage"
+            },
+            "started_at_ms": 1795163330653,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:28:50.653Z",
+          "type": "event_msg"
+        },
+        "at": 1795163330653,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "Create src/notes.py with NOTE = 1, edit src/calc.py, delete src/sub.py with apply_patch, run the tests and reply in one sentence."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "input": {
+          "evidence": "legacy_user_record",
+          "origin": "unknown",
+          "source_input_id": "01a1f812-985b-71f1-bb8b-9117d0f50810"
+        },
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 13,
+          "payload": {
+            "completed_at_ms": 1795163332791,
+            "content_token_count": 27,
+            "item": {
+              "content": [
+                {
+                  "text": {
+                    "$stripped": {
+                      "len": 152,
+                      "xxh3": "070f1d82351df3d0"
+                    }
+                  },
+                  "type": "Text"
+                }
+              ],
+              "id": "msg_0b22f58cfa3195ec016b0004c40bb087d083ae101fb37c1c60",
+              "phase": "commentary",
+              "type": "AgentMessage"
+            },
+            "started_at_ms": 1795163332103,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:28:52.791Z",
+          "type": "event_msg"
+        },
+        "at": 1795163332791,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 8,
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 54,
+                    "xxh3": "a87e26148b57c43c"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "f70a426ecd61058b"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "8bde62f62ae02ca0"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "71d385c875a7f12c"
+                }
+              }
+            },
+            "sampled_through_sequence": 7,
+            "user_input_order": 1
+          },
+          "ordinal": 14,
+          "payload": {
+            "content": [
+              {
+                "annotations": [],
+                "logprobs": [],
+                "text": "I’ll inspect the repository instructions and target files, then apply each requested file change in order before running the two exact shell commands.",
+                "type": "output_text"
+              }
+            ],
+            "id": "msg_0b22f58cfa3195ec016b0004c40bb087d083ae101fb37c1c60",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "6c5944d53f484bfe"
+                  }
+                }
+              ],
+              "create_time": 1795163332.050666,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              }
+            },
+            "phase": "commentary",
+            "role": "assistant",
+            "status": "completed",
+            "type": "message"
+          },
+          "timestamp": "2026-11-20T08:28:52.794Z",
+          "type": "response_item"
+        },
+        "at": 1795163332794,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "reply",
+            "text": "I’ll inspect the repository instructions and target files, then apply each requested file change in order before running the two exact shell commands."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 9,
+            "sampled_through_sequence": 7
+          },
+          "ordinal": 15,
+          "payload": {
+            "call_id": "call_bde31e32c714447c8ce31e21cd6a55d0",
+            "id": "ctc_0b22f58cfa3195ec016b0004c4c40887d0969de27cccf8f7d9",
+            "input": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "5676dc265b3f19ab"
+              }
+            },
+            "internal_chat_message_metadata_passthrough": {
+              "create_time": 1795163332.7686372,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              }
+            },
+            "name": "exec",
+            "status": "completed",
+            "type": "custom_tool_call"
+          },
+          "timestamp": "2026-11-20T08:28:54.500Z",
+          "type": "response_item"
+        },
+        "at": 1795163334500,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 16,
+          "payload": {
+            "response_id": {
+              "$stripped": {
+                "len": 55,
+                "xxh3": "6819c643b68d33f3"
+              }
+            },
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "8bde62f62ae02ca0"
+              }
+            },
+            "session_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "thread_token_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 7936,
+              "input_tokens": 21658,
+              "output_tokens": 136,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 21794
+            },
+            "turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "8bde62f62ae02ca0"
+              }
+            },
+            "turn_token_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 7936,
+              "input_tokens": 21658,
+              "output_tokens": 136,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 21794
+            },
+            "usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 7936,
+              "input_tokens": 21658,
+              "output_tokens": 136,
+              "reasoning_output_tokens": 0,
+              "total_tokens": 21794
+            }
+          },
+          "timestamp": "2026-11-20T08:28:54.509Z",
+          "type": "token_usage_record"
+        },
+        "at": 1795163334509,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 17,
+          "payload": {
+            "completed_at_ms": 1795163334841,
+            "item": {
+              "aggregated_output": {
+                "$stripped": {
+                  "len": 154,
+                  "xxh3": "020d3fafdf33b9ae"
+                }
+              },
+              "command": [
+                "/usr/bin/zsh",
+                "-lc",
+                "pwd && rg --files -g 'AGENTS.md' -g '.codegraph' -g 'src/calc.py' -g 'src/sub.py' -g 'tests/**' -g 'src/**'"
+              ],
+              "cwd": "file:///TMP/fixture-repo",
+              "duration": {
+                "nanos": 3831,
+                "secs": 0
+              },
+              "exit_code": 0,
+              "id": "exec-84bdc286-66bc-42cc-af08-3b9bf606b9bf",
+              "parsed_cmd": [
+                {
+                  "cmd": {
+                    "$stripped": {
+                      "len": 107,
+                      "xxh3": "595ca7a8e797a819"
+                    }
+                  },
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "6c5944d53f484bfe"
+                    }
+                  }
+                }
+              ],
+              "process_id": {
+                "$stripped": {
+                  "len": 5,
+                  "xxh3": "be9ae3777f5ed551"
+                }
+              },
+              "source": {
+                "$stripped": {
+                  "len": 20,
+                  "xxh3": "f53b3b1f6efbd856"
+                }
+              },
+              "status": "completed",
+              "type": "CommandExecution"
+            },
+            "started_at_ms": 1795163334841,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:28:54.841Z",
+          "type": "event_msg"
+        },
+        "at": 1795163334841,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "exec_command",
+            "target": "pwd && rg --files -g 'AGENTS.md' -g '.codegraph' -g 'src/calc.py' -g 'src/sub.py' -g 'tests/**' -g 'src/**'",
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "fallback_token_limit_override": 12000,
+            "history_sequence": 10,
+            "sampled_through_sequence": 7
+          },
+          "ordinal": 18,
+          "payload": {
+            "call_id": "call_bde31e32c714447c8ce31e21cd6a55d0",
+            "id": "ctco_01a1f812-a8f9-7fc3-bdb8-ca12a9ef4542",
+            "internal_chat_message_metadata_passthrough": {
+              "create_time": 1795163334.9052672,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              }
+            },
+            "output": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 47,
+                    "xxh3": "faf204807ee6f64b"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "41584f09db7c0bfc"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 154,
+                    "xxh3": "020d3fafdf33b9ae"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "41584f09db7c0bfc"
+                  }
+                }
+              }
+            ],
+            "type": "custom_tool_call_output"
+          },
+          "timestamp": "2026-11-20T08:28:54.905Z",
+          "type": "response_item"
+        },
+        "at": 1795163334905,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 19,
+          "payload": {
+            "info": {
+              "last_token_usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7936,
+                "input_tokens": 21658,
+                "output_tokens": 136,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 21794
+              },
+              "last_usage_includes_reasoning": true,
+              "model_context_window": 258400,
+              "total_token_usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7936,
+                "input_tokens": 21658,
+                "output_tokens": 136,
+                "reasoning_output_tokens": 0,
+                "total_tokens": 21794
+              }
+            },
+            "rate_limits": {
+              "$stripped": {
+                "len": 31,
+                "xxh3": "f4048e353a446fa8"
+              }
+            },
+            "type": "token_count"
+          },
+          "timestamp": "2026-11-20T08:28:54.907Z",
+          "type": "event_msg"
+        },
+        "at": 1795163334907,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 14,
+            "sampled_through_sequence": 12
+          },
+          "ordinal": 27,
+          "payload": {
+            "call_id": "call_95a620f08fa84a1daa8288c33cce12ff",
+            "id": "ctc_0b22f58cfa3195ec016b0004cf0a7c87d08297f6d159859c1e",
+            "input": {
+              "$stripped": {
+                "len": 135,
+                "xxh3": "73f78331d04a8e25"
+              }
+            },
+            "internal_chat_message_metadata_passthrough": {
+              "create_time": 1795163343.0433636,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              }
+            },
+            "name": "exec",
+            "status": "completed",
+            "type": "custom_tool_call"
+          },
+          "timestamp": "2026-11-20T08:29:04.033Z",
+          "type": "response_item"
+        },
+        "at": 1795163344033,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "$fingerprint": {
+            "/TMP/fixture-repo/src/notes.py": [
+              {
+                "added": 1,
+                "lines": [
+                  "+d3b5a8623b7db9fb"
+                ],
+                "new": [
+                  1,
+                  1
+                ],
+                "old": [
+                  0,
+                  0
+                ],
+                "removed": 0
+              }
+            ]
+          },
+          "ordinal": 29,
+          "payload": {
+            "completed_at_ms": 1795163344257,
+            "item": {
+              "changes": {
+                "/TMP/fixture-repo/src/notes.py": {
+                  "content": {
+                    "$stripped": {
+                      "len": 9,
+                      "xxh3": "67d2043d786c6548"
+                    }
+                  },
+                  "type": "add"
+                }
+              },
+              "id": "exec-b4db6862-4c6f-436d-b632-2c296fb30a66",
+              "status": "completed",
+              "stderr": {
+                "$stripped": {
+                  "len": 0,
+                  "xxh3": "2d06800538d394c2"
+                }
+              },
+              "stdout": {
+                "$stripped": {
+                  "len": 71,
+                  "xxh3": "b734e7b601bd48e7"
+                }
+              },
+              "type": "FileChange"
+            },
+            "started_at_ms": 1795163344212,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:29:04.257Z",
+          "type": "event_msg"
+        },
+        "at": 1795163344257,
+        "cwd": null,
+        "events": [
+          {
+            "action": "created",
+            "kind": "file_written",
+            "path": "/TMP/fixture-repo/src/notes.py"
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "fallback_token_limit_override": 12000,
+            "history_sequence": 15,
+            "sampled_through_sequence": 12
+          },
+          "ordinal": 30,
+          "payload": {
+            "call_id": "call_95a620f08fa84a1daa8288c33cce12ff",
+            "id": "ctco_01a1f812-cdc5-7041-b85a-3e6a3578d859",
+            "internal_chat_message_metadata_passthrough": {
+              "create_time": 1795163344.3253512,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8bde62f62ae02ca0"
+                }
+              }
+            },
+            "output": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 47,
+                    "xxh3": "dd8f765d7df3e468"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "41584f09db7c0bfc"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 2,
+                    "xxh3": "1349cde127705c16"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "41584f09db7c0bfc"
+                  }
+                }
+              }
+            ],
+            "type": "custom_tool_call_output"
+          },
+          "timestamp": "2026-11-20T08:29:04.325Z",
+          "type": "response_item"
+        },
+        "at": 1795163344325,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "$fingerprint": {
+            "/TMP/fixture-repo/src/calc.py": [
+              {
+                "added": 4,
+                "lines": [
+                  " 664ebd12fd6befd6",
+                  "+",
+                  "+",
+                  "+2b054819dff18c28",
+                  "+664ebd12fd6befd6"
+                ],
+                "new": [
+                  6,
+                  5
+                ],
+                "old": [
+                  6,
+                  1
+                ],
+                "removed": 0
+              }
+            ]
+          },
+          "ordinal": 34,
+          "payload": {
+            "completed_at_ms": 1795163347327,
+            "item": {
+              "changes": {
+                "/TMP/fixture-repo/src/calc.py": {
+                  "move_path": null,
+                  "type": "update",
+                  "unified_diff": {
+                    "$stripped": {
+                      "len": 75,
+                      "xxh3": "11ed3d8e5fb5910e"
+                    }
+                  }
+                }
+              },
+              "id": "exec-e79f255c-0a1d-44c7-b4f7-9109f8cb1bed",
+              "status": "completed",
+              "stderr": {
+                "$stripped": {
+                  "len": 0,
+                  "xxh3": "2d06800538d394c2"
+                }
+              },
+              "stdout": {
+                "$stripped": {
+                  "len": 70,
+                  "xxh3": "afe0a2a82931f536"
+                }
+              },
+              "type": "FileChange"
+            },
+            "started_at_ms": 1795163347283,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:29:07.327Z",
+          "type": "event_msg"
+        },
+        "at": 1795163347327,
+        "cwd": null,
+        "events": [
+          {
+            "action": "modified",
+            "kind": "file_written",
+            "path": "/TMP/fixture-repo/src/calc.py"
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 39,
+          "payload": {
+            "completed_at_ms": 1795163350384,
+            "item": {
+              "changes": {
+                "/TMP/fixture-repo/src/sub.py": {
+                  "content": {
+                    "$stripped": {
+                      "len": 31,
+                      "xxh3": "1fc9e3b5b096ffb8"
+                    }
+                  },
+                  "type": "delete"
+                }
+              },
+              "id": "exec-ded79901-fa4a-4a62-a201-ef4ba0689400",
+              "status": "completed",
+              "stderr": {
+                "$stripped": {
+                  "len": 0,
+                  "xxh3": "2d06800538d394c2"
+                }
+              },
+              "stdout": {
+                "$stripped": {
+                  "len": 69,
+                  "xxh3": "48928dd034955659"
+                }
+              },
+              "type": "FileChange"
+            },
+            "started_at_ms": 1795163350339,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:29:10.384Z",
+          "type": "event_msg"
+        },
+        "at": 1795163350384,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 46,
+          "payload": {
+            "completed_at_ms": 1795163353424,
+            "item": {
+              "aggregated_output": {
+                "$stripped": {
+                  "len": 108,
+                  "xxh3": "c5f3db24fd6389de"
+                }
+              },
+              "command": [
+                "/usr/bin/zsh",
+                "-lc",
+                "python3 -m unittest discover -s tests ."
+              ],
+              "cwd": "file:///TMP/fixture-repo",
+              "duration": {
+                "nanos": 4277,
+                "secs": 0
+              },
+              "exit_code": 5,
+              "id": "exec-66426901-f66d-46f0-9d72-b07658d67571",
+              "parsed_cmd": [
+                {
+                  "cmd": {
+                    "$stripped": {
+                      "len": 39,
+                      "xxh3": "98692957fa304a67"
+                    }
+                  },
+                  "type": {
+                    "$stripped": {
+                      "len": 7,
+                      "xxh3": "6c5944d53f484bfe"
+                    }
+                  }
+                }
+              ],
+              "process_id": {
+                "$stripped": {
+                  "len": 5,
+                  "xxh3": "8f385e5c3247e9ee"
+                }
+              },
+              "source": {
+                "$stripped": {
+                  "len": 20,
+                  "xxh3": "f53b3b1f6efbd856"
+                }
+              },
+              "status": "failed",
+              "type": "CommandExecution"
+            },
+            "started_at_ms": 1795163353424,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:29:13.424Z",
+          "type": "event_msg"
+        },
+        "at": 1795163353424,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "tool_call",
+            "name": "exec_command",
+            "target": "python3 -m unittest discover -s tests .",
+            "writes": null
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 58,
+          "payload": {
+            "completed_at": 1795163357,
+            "duration_ms": 29753,
+            "last_agent_message": {
+              "$stripped": {
+                "len": 22,
+                "xxh3": "688f20756ea7b6d8"
+              }
+            },
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "8bde62f62ae02ca0"
+              }
+            },
+            "started_at": 1795163328,
+            "time_to_first_token_ms": 3893,
+            "turn_id": "01a1f812-8eb3-7732-9caa-21c0b36398fc",
+            "type": "task_complete"
+          },
+          "timestamp": "2026-11-20T08:29:17.963Z",
+          "type": "event_msg"
+        },
+        "at": 1795163357963,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 60,
+          "payload": {
+            "collaboration_mode_kind": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "6c5b964d9473ac1a"
+              }
+            },
+            "model_context_window": 258400,
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "8b2f3afcbcb8f7fb"
+              }
+            },
+            "started_at": 1795163369,
+            "turn_attribution": {
+              "initiating_agent_path": null,
+              "parent_turn_id": null,
+              "root_turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8b2f3afcbcb8f7fb"
+                }
+              },
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8b2f3afcbcb8f7fb"
+                }
+              },
+              "turn_trigger": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "ed147441059ac5c8"
+                }
+              }
+            },
+            "turn_id": "01a1f813-3059-70a2-8b37-f7ad14b20d38",
+            "type": "task_started"
+          },
+          "timestamp": "2026-11-20T08:29:29.579Z",
+          "type": "event_msg"
+        },
+        "at": 1795163369579,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 63,
+          "payload": {
+            "approval_policy": {
+              "$stripped": {
+                "len": 5,
+                "xxh3": "d17b302a1b3c6978"
+              }
+            },
+            "approvals_reviewer": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "99e389d25c10af32"
+              }
+            },
+            "collaboration_mode": {
+              "mode": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "6c5b964d9473ac1a"
+                }
+              },
+              "settings": {
+                "developer_instructions": null,
+                "model": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "a4f3df1c7b2e5376"
+                  }
+                },
+                "reasoning_effort": {
+                  "$stripped": {
+                    "len": 3,
+                    "xxh3": "8486ac25c29ddcf3"
+                  }
+                }
+              }
+            },
+            "comp_hash": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "2116816a4a39daf8"
+              }
+            },
+            "cwd": "/TMP/fixture-repo",
+            "cyber_access_program": {
+              "$stripped": {
+                "len": 8,
+                "xxh3": "edc980728c6c3d57"
+              }
+            },
+            "disabled_plugin_ids": [],
+            "effort": {
+              "$stripped": {
+                "len": 3,
+                "xxh3": "8486ac25c29ddcf3"
+              }
+            },
+            "file_system_sandbox_policy": {
+              "entries": [
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "path": {
+                    "type": {
+                      "$stripped": {
+                        "len": 7,
+                        "xxh3": "18184f6b872a896a"
+                      }
+                    },
+                    "value": {
+                      "kind": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "0a5cf7b99ae76577"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 5,
+                      "xxh3": "3ec2ad5c308c53da"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 17,
+                        "xxh3": "6cc39f1aed84bcf6"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 5,
+                      "xxh3": "3ec2ad5c308c53da"
+                    }
+                  },
+                  "path": {
+                    "type": {
+                      "$stripped": {
+                        "len": 7,
+                        "xxh3": "18184f6b872a896a"
+                      }
+                    },
+                    "value": {
+                      "kind": {
+                        "$stripped": {
+                          "len": 9,
+                          "xxh3": "9084ee8ee0d471e8"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 5,
+                      "xxh3": "3ec2ad5c308c53da"
+                    }
+                  },
+                  "path": {
+                    "type": {
+                      "$stripped": {
+                        "len": 7,
+                        "xxh3": "18184f6b872a896a"
+                      }
+                    },
+                    "value": {
+                      "kind": {
+                        "$stripped": {
+                          "len": 6,
+                          "xxh3": "131c9af9a4e017d7"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "missing_path_behavior": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "c421c2ad6f5a9c6c"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 22,
+                        "xxh3": "d55b318207e75eff"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "missing_path_behavior": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "c421c2ad6f5a9c6c"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 25,
+                        "xxh3": "9174f4c13159fe5f"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "missing_path_behavior": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "c421c2ad6f5a9c6c"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 24,
+                        "xxh3": "1e2f04714c032775"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                },
+                {
+                  "access": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "2c2622a151f2cdf2"
+                    }
+                  },
+                  "missing_path_behavior": {
+                    "$stripped": {
+                      "len": 4,
+                      "xxh3": "c421c2ad6f5a9c6c"
+                    }
+                  },
+                  "path": {
+                    "path": {
+                      "$stripped": {
+                        "len": 22,
+                        "xxh3": "52dacc0c9082fdc9"
+                      }
+                    },
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "7986113da4b2d899"
+                      }
+                    }
+                  }
+                }
+              ],
+              "kind": {
+                "$stripped": {
+                  "len": 10,
+                  "xxh3": "170cd44abd5a5665"
+                }
+              }
+            },
+            "model": "gpt-6-luna",
+            "multi_agent_version": {
+              "$stripped": {
+                "len": 2,
+                "xxh3": "2225df3932692638"
+              }
+            },
+            "permission_profile": {
+              "file_system": {
+                "entries": [
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "path": {
+                      "type": {
+                        "$stripped": {
+                          "len": 7,
+                          "xxh3": "18184f6b872a896a"
+                        }
+                      },
+                      "value": {
+                        "kind": {
+                          "$stripped": {
+                            "len": 4,
+                            "xxh3": "0a5cf7b99ae76577"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 5,
+                        "xxh3": "3ec2ad5c308c53da"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 17,
+                          "xxh3": "6cc39f1aed84bcf6"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 5,
+                        "xxh3": "3ec2ad5c308c53da"
+                      }
+                    },
+                    "path": {
+                      "type": {
+                        "$stripped": {
+                          "len": 7,
+                          "xxh3": "18184f6b872a896a"
+                        }
+                      },
+                      "value": {
+                        "kind": {
+                          "$stripped": {
+                            "len": 9,
+                            "xxh3": "9084ee8ee0d471e8"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 5,
+                        "xxh3": "3ec2ad5c308c53da"
+                      }
+                    },
+                    "path": {
+                      "type": {
+                        "$stripped": {
+                          "len": 7,
+                          "xxh3": "18184f6b872a896a"
+                        }
+                      },
+                      "value": {
+                        "kind": {
+                          "$stripped": {
+                            "len": 6,
+                            "xxh3": "131c9af9a4e017d7"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "missing_path_behavior": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "c421c2ad6f5a9c6c"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 22,
+                          "xxh3": "d55b318207e75eff"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "missing_path_behavior": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "c421c2ad6f5a9c6c"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 25,
+                          "xxh3": "9174f4c13159fe5f"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "missing_path_behavior": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "c421c2ad6f5a9c6c"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 24,
+                          "xxh3": "1e2f04714c032775"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "access": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "2c2622a151f2cdf2"
+                      }
+                    },
+                    "missing_path_behavior": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "c421c2ad6f5a9c6c"
+                      }
+                    },
+                    "path": {
+                      "path": {
+                        "$stripped": {
+                          "len": 22,
+                          "xxh3": "52dacc0c9082fdc9"
+                        }
+                      },
+                      "type": {
+                        "$stripped": {
+                          "len": 4,
+                          "xxh3": "7986113da4b2d899"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "type": {
+                  "$stripped": {
+                    "len": 10,
+                    "xxh3": "170cd44abd5a5665"
+                  }
+                }
+              },
+              "network": {
+                "$stripped": {
+                  "len": 10,
+                  "xxh3": "170cd44abd5a5665"
+                }
+              },
+              "type": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "518ee5a5d5a331e9"
+                }
+              }
+            },
+            "realtime_active": false,
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "8b2f3afcbcb8f7fb"
+              }
+            },
+            "sandbox_policy": {
+              "exclude_slash_tmp": false,
+              "exclude_tmpdir_env_var": false,
+              "network_access": false,
+              "type": {
+                "$stripped": {
+                  "len": 15,
+                  "xxh3": "e325587847d3b33b"
+                }
+              }
+            },
+            "summary": {
+              "$stripped": {
+                "len": 4,
+                "xxh3": "3356b483afc5064e"
+              }
+            },
+            "turn_id": "01a1f813-3059-70a2-8b37-f7ad14b20d38"
+          },
+          "timestamp": "2026-11-20T08:29:32.249Z",
+          "type": "turn_context"
+        },
+        "at": 1795163372249,
+        "cwd": "/TMP/fixture-repo",
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 27,
+            "mcp_attribution": {
+              "status": {
+                "$stripped": {
+                  "len": 4,
+                  "xxh3": "3356b483afc5064e"
+                }
+              }
+            },
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 40,
+                    "xxh3": "ef34ace70cf9831f"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 4,
+                    "xxh3": "99e389d25c10af32"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "8b2f3afcbcb8f7fb"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "f783ad552cffc582"
+                }
+              }
+            },
+            "sampled_through_sequence": 24,
+            "user_input_order": 5
+          },
+          "ordinal": 64,
+          "payload": {
+            "content": [
+              {
+                "text": {
+                  "$stripped": {
+                    "len": 123,
+                    "xxh3": "8180e1d9e4858208"
+                  }
+                },
+                "type": "input_text"
+              }
+            ],
+            "id": "msg_01a1f813-3b51-73a1-af81-190130e2a2bb",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "c6e6a9be02e0bf92"
+                  }
+                }
+              ],
+              "content_item_metadata": [
+                {
+                  "provenance": {
+                    "type": {
+                      "$stripped": {
+                        "len": 4,
+                        "xxh3": "99e389d25c10af32"
+                      }
+                    }
+                  }
+                }
+              ],
+              "create_time": 1795163372.3699598,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8b2f3afcbcb8f7fb"
+                }
+              }
+            },
+            "role": "user",
+            "type": "message"
+          },
+          "timestamp": "2026-11-20T08:29:32.370Z",
+          "type": "response_item"
+        },
+        "at": 1795163372370,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 65,
+          "payload": {
+            "completed_at_ms": 1795163372372,
+            "item": {
+              "content": [
+                {
+                  "text": "Run the shell command python3 -m unittest discover -s tests and report the result in one sentence. Do not change any files.",
+                  "text_elements": [],
+                  "type": "text"
+                }
+              ],
+              "id": "01a1f813-3b51-73a1-af81-191632987634",
+              "type": "UserMessage"
+            },
+            "started_at_ms": 1795163372372,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f813-3059-70a2-8b37-f7ad14b20d38",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:29:32.372Z",
+          "type": "event_msg"
+        },
+        "at": 1795163372372,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "prompt",
+            "text": "Run the shell command python3 -m unittest discover -s tests and report the result in one sentence. Do not change any files."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "input": {
+          "evidence": "legacy_user_record",
+          "origin": "unknown",
+          "source_input_id": "01a1f813-3b51-73a1-af81-191632987634"
+        },
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 73,
+          "payload": {
+            "completed_at_ms": 1795163377744,
+            "content_token_count": 36,
+            "item": {
+              "content": [
+                {
+                  "text": {
+                    "$stripped": {
+                      "len": 111,
+                      "xxh3": "ef230e8507157b64"
+                    }
+                  },
+                  "type": "Text"
+                }
+              ],
+              "id": "msg_0a9b10e977869065016b0004f1000c87d099422ff40dfb5094",
+              "phase": "final_answer",
+              "type": "AgentMessage"
+            },
+            "started_at_ms": 1795163377030,
+            "thread_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "11a5f37a5212f95c"
+              }
+            },
+            "turn_id": "01a1f813-3059-70a2-8b37-f7ad14b20d38",
+            "type": "item_completed"
+          },
+          "timestamp": "2026-11-20T08:29:37.744Z",
+          "type": "event_msg"
+        },
+        "at": 1795163377744,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "metadata": {
+            "client_authored": false,
+            "history_sequence": 31,
+            "retained_source": {
+              "complete": true,
+              "id": {
+                "message_id": {
+                  "$stripped": {
+                    "len": 54,
+                    "xxh3": "393c446758e86ab9"
+                  }
+                },
+                "role": {
+                  "$stripped": {
+                    "len": 9,
+                    "xxh3": "f70a426ecd61058b"
+                  }
+                },
+                "turn_id": {
+                  "$stripped": {
+                    "len": 36,
+                    "xxh3": "8b2f3afcbcb8f7fb"
+                  }
+                }
+              },
+              "revision": {
+                "$stripped": {
+                  "len": 45,
+                  "xxh3": "23a5f0066f98c29b"
+                }
+              }
+            },
+            "sampled_through_sequence": 30,
+            "user_input_order": 6
+          },
+          "ordinal": 74,
+          "payload": {
+            "content": [
+              {
+                "annotations": [],
+                "logprobs": [],
+                "text": "`python3 -m unittest discover -s tests` ran 1 test and failed: `test_add` expected 4 but got 3 (exit status 1).",
+                "type": "output_text"
+              }
+            ],
+            "id": "msg_0a9b10e977869065016b0004f1000c87d099422ff40dfb5094",
+            "internal_chat_message_metadata_passthrough": {
+              "content_item_kinds": [
+                {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "6c5944d53f484bfe"
+                  }
+                }
+              ],
+              "create_time": 1795163377.0046337,
+              "turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "8b2f3afcbcb8f7fb"
+                }
+              }
+            },
+            "phase": "final_answer",
+            "role": "assistant",
+            "status": "completed",
+            "type": "message"
+          },
+          "timestamp": "2026-11-20T08:29:37.747Z",
+          "type": "response_item"
+        },
+        "at": 1795163377747,
+        "cwd": null,
+        "events": [
+          {
+            "kind": "reply",
+            "text": "`python3 -m unittest discover -s tests` ran 1 test and failed: `test_add` expected 4 but got 3 (exit status 1)."
+          }
+        ],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 77,
+          "payload": {
+            "completed_at": 1795163377,
+            "duration_ms": 8295,
+            "last_agent_message": {
+              "$stripped": {
+                "len": 111,
+                "xxh3": "ef230e8507157b64"
+              }
+            },
+            "root_turn_id": {
+              "$stripped": {
+                "len": 36,
+                "xxh3": "8b2f3afcbcb8f7fb"
+              }
+            },
+            "started_at": 1795163369,
+            "time_to_first_token_ms": 4369,
+            "turn_id": "01a1f813-3059-70a2-8b37-f7ad14b20d38",
+            "type": "task_complete"
+          },
+          "timestamp": "2026-11-20T08:29:37.874Z",
+          "type": "event_msg"
+        },
+        "at": 1795163377874,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      }
+    ],
+    "role": "main"
+  }
+]

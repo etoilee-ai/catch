@@ -1,0 +1,399 @@
+{
+  "interface": "catch search <query>, default limit",
+  "unit": "conversation, at the rank of its first hit",
+  "cutoff": 10,
+  "summary": [
+    {
+      "slice": "all",
+      "queries": 29,
+      "recall_at_10": 0.862,
+      "mrr_at_10": 0.805
+    },
+    {
+      "slice": "split:dev",
+      "queries": 29,
+      "recall_at_10": 0.862,
+      "mrr_at_10": 0.805
+    },
+    {
+      "slice": "kind:artifact",
+      "queries": 3,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0
+    },
+    {
+      "slice": "kind:cross_session",
+      "queries": 2,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0
+    },
+    {
+      "slice": "kind:cut",
+      "queries": 2,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0
+    },
+    {
+      "slice": "kind:decision",
+      "queries": 9,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.889
+    },
+    {
+      "slice": "kind:exact",
+      "queries": 5,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0
+    },
+    {
+      "slice": "kind:fuzzy",
+      "queries": 8,
+      "recall_at_10": 0.75,
+      "mrr_at_10": 0.667
+    },
+    {
+      "slice": "language:en",
+      "queries": 4,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.5
+    },
+    {
+      "slice": "language:mixed",
+      "queries": 19,
+      "recall_at_10": 0.895,
+      "mrr_at_10": 0.842
+    },
+    {
+      "slice": "language:zh",
+      "queries": 6,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.889
+    }
+  ],
+  "no_answer": {
+    "queries": 4,
+    "returned_any": 1,
+    "returned_every_word": 1
+  },
+  "attribution": {
+    "excluded": 0,
+    "found": 27,
+    "not_found": 2,
+    "not_indexed": 0,
+    "not_retained": 2
+  },
+  "queries": [
+    {
+      "task": "pilot-01",
+      "query": "流式读取",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-01",
+      "query": "Codex 适配器",
+      "returned": 3,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-02",
+      "query": "nginx 502",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-03",
+      "query": "nginx 502",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-03",
+      "query": "502 原因",
+      "returned": 3,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-03",
+      "query": "upstream 端口",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-04",
+      "query": "截图 改名",
+      "returned": 3,
+      "evidence": [
+        {
+          "found": 3
+        }
+      ]
+    },
+    {
+      "task": "pilot-04",
+      "query": "截图 重命名",
+      "returned": 3,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-05",
+      "query": "screenshot rename",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-05",
+      "query": "rename-shots",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-06",
+      "query": "Windows 打包 失败",
+      "returned": 3,
+      "evidence": [
+        {
+          "found": 2
+        }
+      ]
+    },
+    {
+      "task": "pilot-06",
+      "query": "打包 原因",
+      "returned": 2,
+      "evidence": [
+        {
+          "found": 2
+        }
+      ]
+    },
+    {
+      "task": "pilot-07",
+      "query": "Windows 打包",
+      "returned": 3,
+      "evidence": [
+        {
+          "found": 2
+        },
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-08",
+      "query": "竞品 issue",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-08",
+      "query": "竞品 归纳",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-08",
+      "query": "competitors.md",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-09",
+      "query": "Google 登录",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-09",
+      "query": "邀请码",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-10",
+      "query": "PRD 数据源",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-10",
+      "query": "数据源",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-11",
+      "query": "save_note 并发",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-11",
+      "query": "幂等",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-12",
+      "query": "Codex 样本",
+      "returned": 3,
+      "evidence": [
+        "not_retained"
+      ]
+    },
+    {
+      "task": "pilot-12",
+      "query": "会话样本",
+      "returned": 1,
+      "evidence": [
+        "not_retained"
+      ]
+    },
+    {
+      "task": "pilot-13",
+      "query": "时区",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-13",
+      "query": "时间 8 小时",
+      "returned": 1,
+      "evidence": [
+        {
+          "found": 1
+        }
+      ]
+    },
+    {
+      "task": "pilot-14",
+      "query": "Kubernetes",
+      "returned": 0,
+      "evidence": []
+    },
+    {
+      "task": "pilot-14",
+      "query": "k8s 部署",
+      "returned": 0,
+      "evidence": []
+    },
+    {
+      "task": "pilot-15",
+      "query": "手机号 验证码",
+      "returned": 0,
+      "evidence": []
+    },
+    {
+      "task": "pilot-15",
+      "query": "登录页",
+      "returned": 1,
+      "evidence": []
+    },
+    {
+      "task": "pilot-16",
+      "query": "three column layout",
+      "returned": 0,
+      "evidence": [
+        "not_found"
+      ]
+    },
+    {
+      "task": "pilot-16",
+      "query": "main window",
+      "returned": 0,
+      "evidence": [
+        "not_found"
+      ]
+    },
+    {
+      "task": "pilot-17",
+      "query": "Codex 适配器",
+      "returned": 3,
+      "evidence": [
+        {
+          "found": 2
+        },
+        {
+          "found": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+.settings-page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.settings-content {
+  /* The design's column is its width plus the padding on either side. */
+  max-width: calc(var(--settings-width) + 2 * var(--space-11));
+  margin: 0 auto;
+  padding: var(--space-11-5) var(--space-11) var(--space-10);
+}
+
+.settings-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-title);
+}
+
+.settings-intro {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+}
+
+.settings-subtitle {
+  margin: var(--space-7) 0 var(--space-2);
+  font-size: var(--text-subtitle);
+  font-weight: var(--weight-semibold);
+}
+
+.settings-subtitle:has(+ .settings-description) {
+  margin-bottom: 0;
+}
+
+.settings-description {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* A heading with a faint note at its right, such as 项目's. */
+.settings-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: var(--space-7-5) 0 var(--space-2);
+}
+
+.settings-heading .settings-subtitle {
+  flex: 1;
+  margin: 0;
+}
+
+.settings-heading-note {
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.settings-hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.settings-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.settings-problem {
+  margin: var(--space-2) 0 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+/* A card of rows: Agents, projects and the directories not read. */
+.settings-card {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-section);
+}
+
+/*
+ * A row's ··· menu reaches past the card's edge, so the card cannot clip its rows to its corners:
+ * the first and last rows round their own backgrounds, and a row alone in it does both.
+ */
+.settings-card > .settings-row:first-child,
+.settings-card > :first-child > .settings-row:first-child {
+  border-top-left-radius: var(--radius-inner);
+  border-top-right-radius: var(--radius-inner);
+}
+
+.settings-card > .settings-row:last-child,
+.settings-card > :last-child > :is(.settings-row, .settings-panel):last-child {
+  border-bottom-left-radius: var(--radius-inner);
+  border-bottom-right-radius: var(--radius-inner);
+}
+
+.settings-card > li + li {
+  border-top: 1px solid var(--color-card-divider);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+}
+
+.settings-row[data-kind="agent"] {
+  padding: var(--space-3-25) var(--space-4);
+}
+
+.settings-source-status {
+  display: contents;
+}
+
+@container (max-width: 630px) {
+  .settings-row[data-kind="agent"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    row-gap: var(--space-1);
+    padding-block: var(--space-2-5);
+  }
+
+  .settings-row[data-kind="agent"] > .agent-dot {
+    margin-block-start: var(--space-1-5);
+  }
+
+  .settings-source-status {
+    display: flex;
+    grid-column: 2;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .settings-source-status > :is(.settings-link, .settings-meta) {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+}
+
+/* 未归类 is no project of its own, so the design leaves its row on the page's background. */
+.settings-row[data-quiet] {
+  background: transparent;
+}
+
+.settings-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-row-name {
+  display: block;
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.settings-row[data-quiet] .settings-row-name {
+  color: var(--color-text-secondary);
+  font-weight: inherit;
+}
+
+.settings-path {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-text-faint);
+  overflow-wrap: anywhere;
+}
+
+.settings-row-hint {
+  display: block;
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+}
+
+.settings-meta {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.settings-row .agent-dot {
+  width: var(--space-2);
+  height: var(--space-2);
+}
+
+.settings-row .project-square {
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  border-radius: var(--radius-square);
+}
+
+.settings-agents {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-1);
+}
+
+.settings-row .settings-agents .agent-dot {
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+}
+
+/* Faint words that open what they count, such as 2 个目录已合并. */
+.settings-link {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-faint);
+  font: inherit;
+  font-size: var(--text-meta);
+  cursor: pointer;
+}
+
+.settings-link:hover {
+  color: var(--color-text-secondary);
+}
+
+.settings-link[data-tone="warning"] {
+  color: var(--color-status-warning);
+  font-size: var(--text-sm);
+}
+
+.settings-link[data-tone="accent"] {
+  color: var(--color-link);
+  font-size: var(--text-control);
+}
+
+.settings-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+/* What opens under a row: a form, a confirmation or a list of what can be undone. */
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--color-surface);
+}
+
+.settings-row[data-quiet] + .settings-panel {
+  background: transparent;
+}
+
+.settings-panel-title {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.settings-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+
+.settings-subrow-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The States board's card for records that could not be read. */
+.unreadable {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-5-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-section);
+  background: var(--color-bg);
+}
+
+.unreadable-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-subtitle);
+  font-weight: var(--weight-semibold);
+}
+
+.unreadable-title .agent-dot {
+  width: var(--space-2);
+  height: var(--space-2);
+}
+
+.unreadable-body {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-control);
+}
+
+.unreadable-files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3);
+  list-style: none;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--color-text-muted);
+}
+
+.unreadable-files li {
+  overflow-wrap: anywhere;
+}
+
+.unreadable-cause {
+  display: block;
+  color: var(--color-text-faint);
+  font-family: var(--font-sans);
+}
+
+.unreadable .settings-actions {
+  margin-top: 0;
+}
+
+.diagnostics {
+  margin-top: var(--space-4);
+}
+
+.diagnostics-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.diagnostics-copy {
+  flex-shrink: 0;
+  max-inline-size: 50%;
+}
+
+.diagnostics-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.excluded-path {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.excluded-row {
+  padding: var(--space-2-5) var(--space-4);
+  background: transparent;
+  gap: var(--space-2-5);
+}
+
+.settings-text-button {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.settings-text-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.confirm {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.confirm .settings-actions {
+  justify-content: flex-end;
+}
+
+.confirm p {
+  margin: 0;
+}
+
+.confirm-title {
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.confirm-body {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.hidden-list {
+  margin-top: var(--space-2);
+}
+
+/* Conversations listed in a panel keep the list's own rows; the panel only frames them. */
+.settings-panel .conversation-list {
+  margin: 0;
+}
+
+/* What macOS answered for a protected folder (ADR-0011), beside the step that changes it. */
+.settings-folder-state {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.settings-folder-state[data-state="allowed"] {
+  color: var(--color-status-ok);
+}
+
+.settings-folder-state[data-state="denied"] {
+  color: var(--color-danger);
+}
+
+.settings-row-folder {
+  display: block;
+  margin-top: var(--space-0-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

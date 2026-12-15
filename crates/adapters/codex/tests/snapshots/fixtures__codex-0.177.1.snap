@@ -1,0 +1,152 @@
+---
+source: crates/adapters/codex/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "sessions/2026/12/12/rollout-2026-12-12T00-00-00-00000000-0000-4000-8000-000000000001.jsonl",
+    "records": [
+      {
+        "agent_version": "0.177.1",
+        "archived": {
+          "ordinal": 0,
+          "payload": {
+            "account_scoped": true,
+            "base_instructions": {
+              "provenance": {
+                "model": {
+                  "$stripped": {
+                    "len": 7,
+                    "xxh3": "7e79da3729c14f2e"
+                  }
+                },
+                "type": {
+                  "$stripped": {
+                    "len": 5,
+                    "xxh3": "72347b00c5cd9f16"
+                  }
+                }
+              },
+              "text": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            },
+            "cli_version": "0.177.1",
+            "context_window": {
+              "window_id": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              }
+            },
+            "creator_account_id": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "creator_user_id": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "cwd": "/work/demo",
+            "git": {
+              "commit_hash": "fixture",
+              "repository_url": "fixture"
+            },
+            "history_mode": "fixture",
+            "id": "00000000-0000-4000-8000-000000000001",
+            "model_provider": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "originator": {
+              "$stripped": {
+                "len": 7,
+                "xxh3": "7e79da3729c14f2e"
+              }
+            },
+            "runtime_workspace_roots": [
+              {
+                "$stripped": {
+                  "len": 10,
+                  "xxh3": "ef28ec5b39ddc802"
+                }
+              }
+            ],
+            "session_id": "00000000-0000-4000-8000-000000000001",
+            "source": "fixture",
+            "thread_source": "user",
+            "timestamp": "2026-12-12T00:00:00Z"
+          },
+          "timestamp": "2026-12-12T00:00:00Z",
+          "type": "session_meta"
+        },
+        "at": 1797033600000,
+        "cwd": "/work/demo",
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": "fixture",
+        "session": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "agent_version": null,
+        "archived": {
+          "ordinal": 1,
+          "payload": {
+            "guardian": {
+              "incomplete_error": false,
+              "model": {
+                "$stripped": {
+                  "len": 7,
+                  "xxh3": "7e79da3729c14f2e"
+                }
+              },
+              "parent_turn_id": {
+                "$stripped": {
+                  "len": 36,
+                  "xxh3": "ac6936fd58360581"
+                }
+              }
+            },
+            "response_id": {
+              "$stripped": {
+                "len": 12,
+                "xxh3": "8ce42e4ed0e93372"
+              }
+            },
+            "token_usage": {
+              "cache_write_input_tokens": 0,
+              "cached_input_tokens": 10,
+              "input_tokens": 100,
+              "output_tokens": 20,
+              "reasoning_output_tokens": 5,
+              "total_tokens": 120
+            },
+            "type": "raw_response_completed",
+            "usage_metadata": null
+          },
+          "timestamp": "2026-12-12T00:00:01Z",
+          "type": "event_msg"
+        },
+        "at": 1797033601000,
+        "cwd": null,
+        "events": [],
+        "forked_from": null,
+        "git_branch": null,
+        "repository_url": null,
+        "session": null
+      }
+    ],
+    "role": "main"
+  }
+]

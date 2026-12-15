@@ -1,0 +1,42 @@
+{
+  "agent_home": [
+    {
+      "from": "../claude-code/2.1.328/projects",
+      "to": ".claude/projects"
+    },
+    {
+      "from": "../claude-code/2.1.325/projects/example-demo/00000000-0000-4000-8000-000000000003.jsonl",
+      "to": ".claude/projects/-home-user-work-demo/00000000-0000-4000-8000-000000000003.jsonl",
+      "replace": {
+        "/home/user/work/demo": "{home}/work/demo"
+      }
+    },
+    {
+      "from": "../codex/0.118.0/sessions",
+      "to": ".codex/sessions"
+    },
+    {
+      "from": "../codex/0.170.0/sessions",
+      "to": ".codex/sessions",
+      "replace": {
+        "/TMP/fixture-repo": "{home}/work/fixture-repo"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "agent": "claude-code",
+      "session_id": "4f6a2b1e-1d3c-4e8a-9b7f-2c5d8e0a1b3c",
+      "started_at": 0,
+      "ended_at": 60000,
+      "end": {
+        "kind": "completed"
+      }
+    }
+  ],
+  "first_run_done": true,
+  "directories": [
+    "work/demo",
+    "work/fixture-repo"
+  ]
+}

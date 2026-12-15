@@ -1,0 +1,51 @@
+---
+source: crates/adapters/claude-code/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "projects/example-controls/autocompact.jsonl",
+    "records": [
+      {
+        "agent_version": "2.1.335",
+        "archived": {
+          "clientPlatform": {
+            "$stripped": {
+              "len": 11,
+              "xxh3": "a55383c28006b719"
+            }
+          },
+          "cwd": "/Users/user/work/example-controls",
+          "entrypoint": "claude-desktop",
+          "gitBranch": "example-autocompact-gitbranch",
+          "isSidechain": false,
+          "message": {
+            "content": "<command-name>/autocompact</command-name>\n            <command-message>autocompact</command-message>\n            <command-args>auto all</command-args>",
+            "role": "user"
+          },
+          "parentUuid": "example-autocompact-parentuuid",
+          "promptId": "example-autocompact-promptid",
+          "rowSource": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "f6a8e84f2fb3cb31"
+            }
+          },
+          "sessionId": "example-autocompact-sessionid",
+          "timestamp": "2026-11-20T10:00:00Z",
+          "turnAttributionKey": "example-autocompact-turnattributionkey",
+          "type": "user",
+          "userType": "external",
+          "uuid": "example-autocompact-turnattributionkey",
+          "version": "2.1.335"
+        },
+        "at": 1795168800000,
+        "cwd": "/Users/user/work/example-controls",
+        "events": [],
+        "git_branch": "example-autocompact-gitbranch",
+        "session": "example-autocompact-sessionid"
+      }
+    ],
+    "role": "main"
+  }
+]

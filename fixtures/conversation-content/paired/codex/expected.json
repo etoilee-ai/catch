@@ -1,0 +1,538 @@
+{
+  "archive": [
+    {
+      "copy_text": "Reply exactly: CONTENT-SEED.",
+      "detail": null,
+      "entry": {
+        "at": 1795588020393,
+        "detail_bytes": 0,
+        "kind": "user",
+        "paths": [],
+        "status": "",
+        "text": "Reply exactly: CONTENT-SEED.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "CONTENT-SEED.",
+      "detail": null,
+      "entry": {
+        "at": 1795588022188,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_023",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "CONTENT-SEED.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+      "detail": null,
+      "entry": {
+        "at": 1795588477225,
+        "detail_bytes": 0,
+        "kind": "user",
+        "paths": [],
+        "status": "",
+        "text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "I’ll read `src/view.tsx` and run the command.",
+      "detail": null,
+      "entry": {
+        "at": 1795588479434,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_024",
+        "paths": [],
+        "reply_stage": "interim",
+        "status": "",
+        "text": "I’ll read `src/view.tsx` and run the command.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": null,
+      "detail": null,
+      "entry": {
+        "at": 1795588480567,
+        "detail_bytes": 0,
+        "kind": "tool",
+        "paths": [],
+        "source_aliases": [
+          "1/11",
+          "1/14"
+        ],
+        "status": "completed",
+        "text": "",
+        "title": "exec",
+        "tool": {
+          "kind": "other",
+          "name": "exec"
+        },
+        "unavailable_bytes": 240
+      }
+    },
+    {
+      "copy_text": null,
+      "detail": null,
+      "entry": {
+        "at": 1795588480561,
+        "detail_bytes": 0,
+        "kind": "tool",
+        "paths": [],
+        "source_aliases": [
+          "1/12"
+        ],
+        "status": "completed",
+        "terminal": {
+          "exit_code": 0
+        },
+        "text": "",
+        "title": "exec_command",
+        "tool": {
+          "command": "[\"/bin/zsh\",\"-lc\",\"cat src/view.tsx\"]",
+          "kind": "execute",
+          "name": "exec_command"
+        },
+        "unavailable_bytes": 93
+      }
+    },
+    {
+      "copy_text": null,
+      "detail": null,
+      "entry": {
+        "at": 1795588480563,
+        "detail_bytes": 0,
+        "kind": "tool",
+        "paths": [],
+        "source_aliases": [
+          "1/13"
+        ],
+        "status": "failed",
+        "terminal": {
+          "exit_code": 7
+        },
+        "text": "",
+        "title": "exec_command",
+        "tool": {
+          "command": "[\"/bin/zsh\",\"-lc\",\"sh -c 'printf \\\"A\\\\nB\\\\n\\\" >&2; exit 7'\"]",
+          "kind": "execute",
+          "name": "exec_command"
+        },
+        "unavailable_bytes": 4
+      }
+    },
+    {
+      "copy_text": "[view](src/view.tsx:3)",
+      "detail": null,
+      "entry": {
+        "at": 1795588483365,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_025",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "[view](src/view.tsx:3)",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "copy_text": "Reply exactly: CONTENT-SEED.",
+      "detail": null,
+      "entry": {
+        "at": 1795588020393,
+        "detail_bytes": 0,
+        "kind": "user",
+        "paths": [],
+        "status": "",
+        "text": "Reply exactly: CONTENT-SEED.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "CONTENT-SEED.",
+      "detail": null,
+      "entry": {
+        "at": 1795588022188,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_023",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "CONTENT-SEED.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+      "detail": null,
+      "entry": {
+        "at": null,
+        "detail_bytes": 0,
+        "kind": "user",
+        "paths": [],
+        "status": "",
+        "text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "I’ll read `src/view.tsx` and run the command.",
+      "detail": null,
+      "entry": {
+        "at": null,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_024",
+        "paths": [],
+        "reply_stage": "interim",
+        "status": "",
+        "text": "I’ll read `src/view.tsx` and run the command.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "export const item = \"content\";\nexport const enabled = true;\nexport const label = \"baseline\";\n",
+      "detail": {
+        "copy": {
+          "kind": "raw"
+        },
+        "raw": "export const item = \"content\";\nexport const enabled = true;\nexport const label = \"baseline\";\n",
+        "view": {
+          "kind": "text",
+          "terminal": {
+            "output_utf16": 93
+          },
+          "text": {
+            "kind": "raw"
+          }
+        }
+      },
+      "entry": {
+        "at": null,
+        "detail_bytes": 93,
+        "detail_format": "text",
+        "detail_revision": "1",
+        "has_file_diff": false,
+        "kind": "tool",
+        "paths": [
+          "/example/content/src/view.tsx"
+        ],
+        "preview_truncated": false,
+        "status": "completed",
+        "terminal": {
+          "output_utf16": 93
+        },
+        "text": "export const item = \"content\";\nexport const enabled = true;\nexport const label = \"baseline\";\n",
+        "title": "Read file '/example/content/src/view.tsx'",
+        "tool": {
+          "kind": "read",
+          "name": "exec_command",
+          "target": "/example/content/src/view.tsx"
+        },
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "A\nB\n",
+      "detail": {
+        "copy": {
+          "kind": "prefix",
+          "utf16": 4
+        },
+        "raw": "A\nB\n\n\n{\"exit_code\":7,\"signal\":null}",
+        "view": {
+          "kind": "text",
+          "terminal": {
+            "exit_code": 7,
+            "output_utf16": 4
+          },
+          "text": {
+            "kind": "prefix",
+            "utf16": 4
+          }
+        }
+      },
+      "entry": {
+        "at": null,
+        "detail_bytes": 35,
+        "detail_format": "text",
+        "detail_revision": "3",
+        "has_file_diff": false,
+        "kind": "tool",
+        "paths": [],
+        "preview_truncated": false,
+        "status": "failed",
+        "terminal": {
+          "exit_code": 7,
+          "output_utf16": 4
+        },
+        "text": "A\nB\n",
+        "title": "printf \"A\\nB\\n\" >&2; exit 7",
+        "tool": {
+          "command": "sh -c 'printf \"A\\nB\\n\" >&2; exit 7'",
+          "kind": "execute",
+          "name": "exec_command"
+        },
+        "unavailable_bytes": 0
+      },
+      "full_texts": [
+        "A\nB\n"
+      ],
+      "raw_copy_text": "A\nB\n\n\n{\"exit_code\":7,\"signal\":null}"
+    },
+    {
+      "copy_text": "[view](src/view.tsx:3)",
+      "detail": null,
+      "entry": {
+        "at": null,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_025",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "[view](src/view.tsx:3)",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    }
+  ],
+  "source": [
+    {
+      "copy_text": "Reply exactly: CONTENT-SEED.",
+      "detail": null,
+      "entry": {
+        "at": 1795588020393,
+        "detail_bytes": 0,
+        "kind": "user",
+        "paths": [],
+        "status": "",
+        "text": "Reply exactly: CONTENT-SEED.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "CONTENT-SEED.",
+      "detail": null,
+      "entry": {
+        "at": 1795588022188,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_023",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "CONTENT-SEED.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+      "detail": null,
+      "entry": {
+        "at": 1795588477225,
+        "detail_bytes": 0,
+        "kind": "user",
+        "paths": [],
+        "status": "",
+        "text": "Read src/view.tsx. Run `sh -c 'printf \"A\\nB\\n\" >&2; exit 7'`. Then reply only `[view](src/view.tsx:3)`.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "I’ll read `src/view.tsx` and run the command.",
+      "detail": null,
+      "entry": {
+        "at": 1795588479434,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_024",
+        "paths": [],
+        "reply_stage": "interim",
+        "status": "",
+        "text": "I’ll read `src/view.tsx` and run the command.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "Script completed\nWall time 0.1 seconds\nOutput:\n\n\n[sanitized: 236 bytes]\n\n{\"status\":\"fulfilled\",\"value\":{\"chunk_id\":\"3fb75a\",\"wall_time_seconds\":0.000008917,\"exit_code\":7,\"original_token_count\":1,\"output\":\"A\\nB\\n\"}}",
+      "detail": {
+        "copy": {
+          "kind": "text_blocks"
+        },
+        "raw": "[{\"text\":\"Script completed\\nWall time 0.1 seconds\\nOutput:\\n\",\"type\":\"input_text\"},{\"text\":\"[sanitized: 236 bytes]\",\"type\":\"input_text\"},{\"text\":\"{\\\"status\\\":\\\"fulfilled\\\",\\\"value\\\":{\\\"chunk_id\\\":\\\"3fb75a\\\",\\\"wall_time_seconds\\\":0.000008917,\\\"exit_code\\\":7,\\\"original_token_count\\\":1,\\\"output\\\":\\\"A\\\\nB\\\\n\\\"}}\",\"type\":\"input_text\"}]",
+        "view": {
+          "blocks": [
+            {
+              "kind": "text",
+              "text": "Script completed\nWall time 0.1 seconds\nOutput:\n"
+            },
+            {
+              "kind": "text",
+              "text": "[sanitized: 236 bytes]"
+            },
+            {
+              "kind": "text",
+              "text": "{\"status\":\"fulfilled\",\"value\":{\"chunk_id\":\"3fb75a\",\"wall_time_seconds\":0.000008917,\"exit_code\":7,\"original_token_count\":1,\"output\":\"A\\nB\\n\"}}"
+            }
+          ],
+          "kind": "blocks",
+          "render_raw": false
+        }
+      },
+      "entry": {
+        "at": 1795588480567,
+        "detail_bytes": 332,
+        "detail_format": "source_text_blocks",
+        "kind": "tool",
+        "paths": [],
+        "preview_truncated": false,
+        "source_aliases": [
+          "1/11",
+          "1/14"
+        ],
+        "status": "completed",
+        "text": "Script completed\nWall time 0.1 seconds\nOutput:\n\n\n[sanitized: 236 bytes]\n\n{\"status\":\"fulfilled\",\"value\":{\"chunk_id\":\"3fb75a\",\"wall_time_seconds\":0.000008917,\"exit_code\":7,\"original_token_count\":1,\"output\":\"A\\nB\\n\"}}",
+        "title": "exec",
+        "tool": {
+          "kind": "other",
+          "name": "exec"
+        },
+        "unavailable_bytes": 0
+      },
+      "full_texts": [
+        "Script completed\nWall time 0.1 seconds\nOutput:\n",
+        "[sanitized: 236 bytes]",
+        "{\"status\":\"fulfilled\",\"value\":{\"chunk_id\":\"3fb75a\",\"wall_time_seconds\":0.000008917,\"exit_code\":7,\"original_token_count\":1,\"output\":\"A\\nB\\n\"}}"
+      ]
+    },
+    {
+      "copy_text": "export const item = \"content\";\nexport const enabled = true;\nexport const label = \"baseline\";\n",
+      "detail": {
+        "copy": {
+          "kind": "raw"
+        },
+        "raw": "export const item = \"content\";\nexport const enabled = true;\nexport const label = \"baseline\";\n",
+        "view": {
+          "kind": "text",
+          "terminal": {
+            "exit_code": 0,
+            "output_utf16": 93
+          },
+          "text": {
+            "kind": "raw"
+          }
+        }
+      },
+      "entry": {
+        "at": 1795588480561,
+        "detail_bytes": 93,
+        "detail_format": "text",
+        "has_file_diff": false,
+        "kind": "tool",
+        "paths": [],
+        "preview_truncated": false,
+        "source_aliases": [
+          "1/12"
+        ],
+        "status": "completed",
+        "terminal": {
+          "exit_code": 0,
+          "output_utf16": 93
+        },
+        "text": "export const item = \"content\";\nexport const enabled = true;\nexport const label = \"baseline\";\n",
+        "title": "exec_command",
+        "tool": {
+          "command": "[\"/bin/zsh\",\"-lc\",\"cat src/view.tsx\"]",
+          "kind": "execute",
+          "name": "exec_command"
+        },
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "A\nB\n",
+      "detail": {
+        "copy": {
+          "kind": "raw"
+        },
+        "raw": "A\nB\n",
+        "view": {
+          "kind": "text",
+          "terminal": {
+            "exit_code": 7,
+            "output_utf16": 4
+          },
+          "text": {
+            "kind": "raw"
+          }
+        }
+      },
+      "entry": {
+        "at": 1795588480563,
+        "detail_bytes": 4,
+        "detail_format": "text",
+        "has_file_diff": false,
+        "kind": "tool",
+        "paths": [],
+        "preview_truncated": false,
+        "source_aliases": [
+          "1/13"
+        ],
+        "status": "failed",
+        "terminal": {
+          "exit_code": 7,
+          "output_utf16": 4
+        },
+        "text": "A\nB\n",
+        "title": "exec_command",
+        "tool": {
+          "command": "[\"/bin/zsh\",\"-lc\",\"sh -c 'printf \\\"A\\\\nB\\\\n\\\" >&2; exit 7'\"]",
+          "kind": "execute",
+          "name": "exec_command"
+        },
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "[view](src/view.tsx:3)",
+      "detail": null,
+      "entry": {
+        "at": 1795588483365,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "msg_content_025",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "[view](src/view.tsx:3)",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    }
+  ]
+}

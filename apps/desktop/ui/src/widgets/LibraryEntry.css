@@ -1,0 +1,5 @@
+.library-entry-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3) var(--space-4);
+}

@@ -1,0 +1,35 @@
+[package]
+name = "catch-store"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Other searches the retrieval evaluation measures against `Reader::search`
+# (src/search_candidates.rs). Only dev-dependencies enable it: shipped search stays as it is.
+retrieval-candidates = []
+
+[dependencies]
+catch-domain.workspace = true
+rusqlite.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+unicode-normalization.workspace = true
+xxhash-rust.workspace = true
+zstd.workspace = true
+
+# The free space of the data's volume, which a backup checks first (ADR-0008).
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["fs"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+rusqlite = { workspace = true, features = ["trace"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

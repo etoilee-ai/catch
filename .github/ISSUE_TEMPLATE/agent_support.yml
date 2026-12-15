@@ -1,0 +1,28 @@
+name: Agent support
+description: Propose support for another local agent format.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Link to public documentation only. Do not upload agent histories, authentication data or private paths.
+        请只提供公开文档，不要上传个人会话或登录信息。
+  - type: input
+    id: agent
+    attributes:
+      label: Agent name, version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Which workflow should Catch support?
+      description: Describe the need for browsing, search, file history or continuing a session.
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: How does the agent store sessions locally?
+      description: Link public format documentation or a redistributable synthetic example if available. Mention its license.
+    validations:
+      required: true

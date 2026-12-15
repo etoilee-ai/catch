@@ -1,0 +1,189 @@
+:root {
+  --palette-grey-25: #f7f8fa;
+  --palette-grey-65: #f0f1f4;
+  --palette-grey-120: #e9ecf1;
+  --palette-grey-175: #dfe2e8;
+  --palette-grey-275: #b7bdc9;
+  --palette-grey-425: #969da9;
+  --palette-grey-575: #646b76;
+  --palette-grey-625: #565d69;
+  --palette-grey-685: #383b45;
+  --palette-grey-820: #202127;
+  --palette-blue-75: #e3eaf8;
+  --palette-blue-150: #d7e4fa;
+  --palette-blue-500: #6e89c3;
+  --palette-blue-700: #3463c8;
+  --palette-blue-750: #2b57b6;
+  --palette-orange-700: #a64527;
+  --palette-teal-700: #087368;
+  --palette-green-700: #2c704b;
+  --palette-yellow-700: #795416;
+  --palette-violet-700: #7355ad;
+  --palette-rose-700: #a04866;
+  --palette-red-700: #b23c37;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: var(--palette-grey-25);
+  --color-bg-rail: var(--palette-grey-65);
+  --color-rail-border: var(--palette-grey-175);
+  --color-rail-field: var(--palette-grey-25);
+  --color-kbd-border: var(--palette-grey-275);
+  --color-rail-hover: var(--palette-grey-120);
+  --color-field: var(--palette-grey-25);
+  --color-field-prominent: var(--palette-white);
+  --color-field-prominent-border: var(--palette-grey-425);
+  --color-surface: var(--palette-white);
+  --color-content-subtle: var(--palette-grey-25);
+  --color-skeleton: var(--palette-grey-120);
+  --color-raised: var(--palette-white);
+  --color-hover: var(--palette-grey-120);
+  --color-board-line: var(--palette-grey-175);
+  --color-row-hover: var(--palette-grey-120);
+  --color-row-selected: var(--palette-blue-75);
+  --color-pane: var(--palette-white);
+  --color-splitter-active: var(--palette-blue-500);
+  --color-scrollbar: var(--palette-grey-425);
+  --color-conversation-name: var(--palette-grey-685);
+  --color-conversation-current: var(--palette-grey-820);
+  --color-artifact-name: var(--palette-grey-625);
+  --color-branch: var(--palette-grey-275);
+  --color-timeline-band: var(--palette-grey-65);
+  --color-timeline-dot: var(--palette-grey-575);
+  --color-capsule-light: var(--palette-white-20);
+  --color-now: var(--palette-blue-500);
+  --color-now-label: var(--palette-blue-150);
+  --color-now-text: var(--palette-blue-750);
+  --color-segment-small: var(--palette-grey-65);
+  --color-card: var(--palette-grey-65);
+  --color-card-border: var(--palette-grey-175);
+  --color-trail-slash: var(--palette-grey-425);
+  --color-sheet-head: var(--palette-grey-65);
+  --color-web-canvas: var(--palette-white);
+  --color-dialog: var(--palette-white);
+  --color-dialog-backdrop: var(--palette-black-40);
+  --color-selected: var(--palette-blue-75);
+  --color-library-question: color-mix(in srgb, var(--color-selected) 60%, var(--color-bg));
+  --color-find-active: var(--palette-project-yellow);
+  --color-find-ink: var(--palette-grey-950);
+  --color-library-current: color-mix(in srgb, var(--palette-project-yellow) 62%, transparent);
+  --color-search-title-match: color-mix(in srgb, var(--palette-yellow-700) 18%, transparent);
+  --color-selected-border: var(--palette-blue-500);
+  --color-action: var(--palette-blue-75);
+  --color-action-border: var(--palette-blue-500);
+  --color-action-tonal-hover: var(--palette-blue-150);
+  --color-action-hover: var(--palette-white-18);
+  --color-menu: var(--palette-white);
+  --color-menu-border: var(--palette-grey-275);
+  --color-tooltip: var(--palette-white);
+  --color-tooltip-border: var(--palette-grey-275);
+  --color-tooltip-divider: var(--palette-grey-175);
+  --color-hint: var(--palette-white);
+  --color-hint-border: var(--palette-grey-275);
+  --color-hint-text: var(--palette-grey-685);
+  --color-inset: var(--palette-grey-25);
+  --color-inset-border: var(--palette-grey-175);
+  --color-empty-border: var(--palette-grey-275);
+  --color-card-divider: var(--palette-grey-175);
+  --color-menu-divider: var(--palette-grey-175);
+  --color-divider: var(--palette-grey-175);
+  --color-divider-strong: var(--palette-grey-275);
+  --color-chart-empty: var(--palette-grey-175);
+  --color-chart-hover: var(--palette-grey-120);
+  --color-progress-track: var(--palette-grey-175);
+  --color-empty-mark-violet: color-mix(in srgb, var(--palette-violet-700) 20%, transparent);
+  --color-empty-mark-blue: color-mix(in srgb, var(--palette-blue-700) 20%, transparent);
+  --color-empty-mark-rose: color-mix(in srgb, var(--palette-rose-700) 20%, transparent);
+  --color-border-subtle: var(--palette-grey-175);
+  --color-border-control: var(--palette-grey-425);
+  --color-border: var(--palette-grey-275);
+
+  --color-text: var(--palette-grey-820);
+  --color-text-control: var(--palette-grey-820);
+  --color-text-soft: var(--palette-grey-685);
+  --color-quote: var(--palette-grey-820);
+  --color-text-secondary: var(--palette-grey-625);
+  --color-text-muted: var(--palette-grey-575);
+  --color-text-faint: var(--palette-grey-575);
+  --color-text-disabled: var(--palette-grey-575);
+  --color-on-accent: var(--palette-white);
+  --color-on-accent-divider: var(--palette-white-25);
+  --color-said: var(--palette-grey-820);
+  --color-agent-said: var(--palette-grey-685);
+
+  --color-link: var(--palette-blue-700);
+  --color-link-hover: var(--palette-blue-750);
+  --color-focus: var(--palette-blue-700);
+  --color-focus-ring: color-mix(in srgb, var(--palette-blue-700) 20%, transparent);
+  --color-update-tint: color-mix(in srgb, var(--palette-blue-700) 8%, transparent);
+  --color-update-tint-hover: color-mix(in srgb, var(--palette-blue-700) 14%, transparent);
+  --color-update-edge: color-mix(in srgb, var(--palette-blue-700) 50%, transparent);
+  --color-danger: var(--palette-red-700);
+  --color-status-ok: var(--palette-green-700);
+  --color-status-warning: var(--palette-yellow-700);
+  --color-preview-notice: color-mix(in srgb, var(--palette-yellow-700) 11%, var(--palette-white));
+  --gradient-brand: linear-gradient(
+    110deg,
+    var(--palette-blue-700) 0%,
+    var(--palette-violet-700) 52%,
+    var(--palette-rose-700) 100%
+  );
+  --gradient-first-run: radial-gradient(
+    ellipse at 30% 20%,
+    var(--palette-blue-150) 0%,
+    var(--palette-grey-25) 55%
+  );
+
+  /* Code colours share a palette across Markdown, diffs and file previews. */
+  --color-syntax-keyword: var(--palette-violet-700);
+  --color-syntax-string: var(--palette-teal-700);
+  --color-syntax-constant: var(--palette-orange-700);
+  --color-syntax-comment: var(--palette-grey-575);
+  --color-syntax-function: var(--palette-blue-700);
+  --color-syntax-parameter: var(--palette-yellow-700);
+  --color-syntax-punctuation: var(--palette-grey-625);
+  --color-syntax-link: var(--palette-blue-700);
+
+  /* Added lines and counts in a change. */
+  --color-diff-added-line: color-mix(in srgb, var(--color-diff-added) 10%, transparent);
+  --color-diff-added-emphasis: color-mix(in srgb, var(--color-diff-added) 25%, transparent);
+  --color-diff-removed-line: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  --color-diff-removed-emphasis: color-mix(in srgb, var(--color-danger) 25%, transparent);
+  --color-diff-added: var(--palette-teal-700);
+
+  /* Agent colours appear as both chart marks and text in conversations. */
+  --color-agent-claude-code: var(--palette-orange-700);
+  --color-agent-codex: var(--palette-teal-700);
+  --color-kind-document: var(--palette-blue-700);
+  --color-kind-web-page: var(--palette-violet-700);
+  --color-kind-spreadsheet: var(--palette-green-700);
+  --color-kind-image: var(--palette-yellow-700);
+  --color-kind-document-tint: color-mix(in srgb, var(--palette-blue-700) 8%, transparent);
+  --color-kind-document-edge: color-mix(in srgb, var(--palette-blue-700) 19%, transparent);
+  --color-kind-web-page-tint: color-mix(in srgb, var(--palette-violet-700) 8%, transparent);
+  --color-kind-web-page-edge: color-mix(in srgb, var(--palette-violet-700) 19%, transparent);
+  --color-kind-spreadsheet-tint: color-mix(in srgb, var(--palette-green-700) 8%, transparent);
+  --color-kind-spreadsheet-edge: color-mix(in srgb, var(--palette-green-700) 19%, transparent);
+  --color-kind-image-tint: color-mix(in srgb, var(--palette-yellow-700) 8%, transparent);
+  --color-kind-image-edge: color-mix(in srgb, var(--palette-yellow-700) 19%, transparent);
+
+  --color-project-none: var(--palette-grey-575);
+  --color-project-red: var(--palette-red-700);
+  --color-project-orange: var(--palette-orange-700);
+  --color-project-yellow: var(--palette-yellow-700);
+  --color-project-green: var(--palette-green-700);
+  --color-project-teal: var(--palette-teal-700);
+  --color-project-blue: var(--palette-blue-700);
+  --color-project-purple: var(--palette-violet-700);
+  --color-project-pink: var(--palette-rose-700);
+
+  --shadow-switch: 0 1px 3px var(--palette-black-15);
+  --shadow-menu: 0 16px 48px var(--palette-black-15);
+  --shadow-tooltip: 0 18px 48px var(--palette-black-15), 0 2px 6px var(--palette-black-15);
+  --shadow-hint: 0 6px 18px var(--palette-black-15);
+  --shadow-dialog: 0 24px 80px var(--palette-black-15);
+  --color-toast: var(--palette-white);
+  --shadow-toast: 0 12px 40px var(--palette-black-15);
+}

@@ -1,0 +1,106 @@
+.data-meter,
+.data-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+.data-meter {
+  height: var(--space-1-5);
+  overflow: hidden;
+  border-radius: var(--radius-section);
+  gap: var(--space-0-5);
+}
+.data-meter span {
+  height: 100%;
+}
+.data-row i {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+}
+.data-meter [data-item="archive"],
+.data-row [data-item="archive"] {
+  background: var(--color-project-blue);
+}
+.data-meter [data-item="index"],
+.data-row [data-item="index"] {
+  background: var(--color-project-purple);
+}
+.data-meter [data-item="markdown"],
+.data-row [data-item="markdown"] {
+  background: var(--color-project-yellow);
+}
+.data-meter [data-item="backups"],
+.data-row [data-item="backups"] {
+  background: var(--color-project-green);
+}
+.data-heading {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+}
+.data-heading h2 {
+  margin: 0 auto 0 0;
+  flex-shrink: 0;
+}
+.data-heading span,
+.data-amount,
+.data-detail,
+.data-confirm p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.data-heading span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.data-amount {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.data-row {
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-block: var(--space-2-5);
+}
+.data-gap {
+  width: var(--space-7);
+}
+.data-link {
+  background: none;
+  border: 0;
+  color: var(--color-link);
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 0;
+  cursor: pointer;
+}
+.data-link:hover {
+  text-decoration: underline;
+}
+.data-source {
+  margin-top: var(--space-4);
+}
+.data-confirm {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+.data-confirm p {
+  margin: var(--space-2) 0;
+}
+.data-confirm p[data-warn="true"] {
+  color: var(--color-status-warning);
+}
+.data-delete button {
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+}
+.data-clear[data-warn="true"] button {
+  color: var(--color-danger);
+}
+
+.data-confirm .data-actions {
+  justify-content: flex-end;
+}

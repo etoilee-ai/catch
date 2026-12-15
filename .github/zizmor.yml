@@ -1,0 +1,6 @@
+# zizmor audits the workflows in CI (ci.yml, job `workflows`).
+rules:
+  self-repository:
+    # actionlint does not know the `$/` self-repository syntax yet; `./` calls the workflow of the
+    # same commit, which is what the reusable agent-format check needs.
+    disable: true

@@ -1,0 +1,490 @@
+/*
+ * Catch's look in one place (PRD NFR-18); the brand's name and mark are in brand.tsx beside this file.
+ * The standard is the v1 design in docs/design/v1: its renders, its board sources (exact values) and
+ * its notes. Values come in two layers:
+ *
+ * - The palette (`--palette-*`): the raw values the design uses, named by what they are. Only the
+ *   theme blocks below read it.
+ * - The theme: what each role uses (page, field, border, text, Agent, status…), picked from the
+ *   palette. Components use only these roles and the shared sizes; tests/tokens.test.ts fails on a
+ *   literal colour, font size or spacing anywhere else, and on a component reading the palette.
+ *
+ * The light theme uses the same roles in theme-light.css. The startup script resolves the
+ * preference to a theme on <html> before the styles are applied.
+ */
+@import "./theme-light.css";
+@import "./global.css";
+
+:root {
+  /* Greys, darkest first. */
+  --palette-grey-950: #111113;
+  --palette-grey-925: #131315;
+  --palette-grey-900: #161618;
+  --palette-grey-890: #18181b;
+  --palette-grey-875: #19191c;
+  --palette-grey-850: #1b1b1e;
+  --palette-grey-842: #1d1d20;
+  --palette-grey-845: #1c1c1f;
+  --palette-grey-840: #1d1d21;
+  --palette-grey-815: #202023;
+  --palette-grey-800: #222225;
+  --palette-grey-780: #242427;
+  --palette-grey-770: #222226;
+  --palette-grey-775: #232326;
+  --palette-grey-765: #252528;
+  --palette-grey-760: #252529;
+  --palette-grey-755: #26262a;
+  --palette-grey-750: #2a2a2e;
+  --palette-grey-735: #2c2d33;
+  --palette-grey-745: #2c2c31;
+  --palette-grey-725: #2f2f33;
+  --palette-grey-720: #303138;
+  --palette-grey-710: #333338;
+  --palette-grey-705: #34343a;
+  --palette-grey-700: #353538;
+  --palette-grey-695: #36363a;
+  --palette-grey-690: #38383d;
+  --palette-grey-680: #3a3a40;
+  --palette-grey-675: #3c3d42;
+  --palette-grey-655: #45464c;
+  --palette-grey-650: #44444b;
+  --palette-grey-600: #55565c;
+  --palette-grey-500: #6f7078;
+  --palette-grey-450: #8d8e96;
+  --palette-grey-420: #9a9ba3;
+  --palette-grey-400: #a7a8b0;
+  --palette-grey-350: #b9bac1;
+  --palette-grey-300: #c9cad0;
+  --palette-grey-250: #d4d4d8;
+  --palette-grey-200: #dcdce0;
+  --palette-grey-150: #e4e4e8;
+  --palette-grey-100: #eeeef0;
+  --palette-grey-50: #f2f2f4;
+  --palette-white: #ffffff;
+  --palette-white-2: #ffffff05;
+  --palette-white-3: #ffffff08;
+  --palette-white-5: #ffffff0d;
+  --palette-white-5-9: #ffffff0f;
+  --palette-white-6: #ffffff10;
+  --palette-white-18: #ffffff2e;
+  --palette-white-20: #ffffff33;
+  --palette-white-25: #ffffff40;
+  --palette-black-15: #00000026;
+  --palette-black-40: #00000066;
+  --palette-black-50: #00000080;
+  --palette-black-65: #000000a6;
+
+  /* Blue-greys of a current choice. */
+  --palette-slate-800: #2b303a;
+  /* The glow behind the first run. */
+  --palette-navy-800: #1f2638;
+  --palette-slate-500: #626d83;
+
+  /* Blues of links, focus and the brand. */
+  --palette-blue-200: #c7d7ff;
+  --palette-blue-300: #b9cfff;
+  --palette-blue-400: #91b5ff;
+  --palette-blue-400-20: #91b5ff33;
+  --palette-blue-400-35: #91b5ff59;
+  --palette-blue-400-53: #91b5ff88;
+  --palette-blue-600: #467ff0;
+  /* The ground of the timeline's 现在 label. */
+  --palette-navy-700: #2a3550;
+
+  /* Colours of meaning. */
+  --palette-orange-300: #f0a58a;
+  --palette-teal-300: #7fd1c0;
+  --palette-green-400: #78c7a0;
+  --palette-yellow-400: #dfba7c;
+  --palette-violet-300: #b59cf0;
+  --palette-violet-500: #8b70d0;
+  --palette-rose-500: #cc657e;
+  /* Not drawn in the design, which shows no destructive failure; kept for errors. */
+  --palette-red-400: #f97066;
+
+  /* Project colours the design does not draw keep their own values. */
+  --palette-project-red: #ff6369;
+  --palette-project-orange: #ff8b3e;
+  --palette-project-yellow: #f5c542;
+  --palette-project-green: #3dd68c;
+  --palette-project-teal: #0bd8b6;
+
+  /* Type. Sizes are the ones the design uses, smallest first. */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  /* A document's body in the artifact preview, set like a page. */
+  --font-serif: Georgia, "Songti SC", serif;
+  --text-3xs: 9px;
+  --text-2xs: 10.5px;
+  --text-xs: 11px;
+  --text-meta: 11.5px;
+  --text-sm: 12px;
+  --text-control: 12.5px;
+  --text-base: 13px;
+  --text-md: 13.5px;
+  --text-subtitle: 14px;
+  --text-heading: 15px;
+  --text-lg: 16px;
+  /* A document's title in the artifact preview. */
+  --text-doc: 18px;
+  /* A project's name on its colour band. */
+  --text-band: 22px;
+  --text-brand: 19px;
+  --text-xl: 24px;
+  --text-display: 30px;
+  --weight-medium: 550;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --line-height: 1.6;
+  /* What was said in a conversation: the user's words a little tighter than the agent's. */
+  --line-height-said: 1.65;
+  --line-height-agent: 1.75;
+  /* A one-line tag, such as the timeline's 现在. */
+  --tag-height: 17px;
+  --tracking-brand: -1px;
+  --tracking-title: -0.8px;
+  --tracking-toolbar: -0.4px;
+  /* The largest titles: the home page's and the first run's. */
+  --tracking-display: -1.2px;
+  --line-height-tight: 1.25;
+  /* Short panel transitions, disabled when reduced motion is requested. */
+  --motion-panel-duration: 180ms;
+  --tracking-badge: 0.3px;
+
+  /* Spacing on a 4px step (`--space-N` is N × 4px), with the in-between steps the design uses for
+   * paddings and gaps it fits by eye, such as `--space-2-25` (9px). */
+  --space-0-5: 2px;
+  --space-0-75: 3px;
+  --space-1: 4px;
+  --space-1-25: 5px;
+  --space-1-5: 6px;
+  --space-1-75: 7px;
+  --space-2: 8px;
+  --space-2-25: 9px;
+  --space-2-5: 10px;
+  --space-2-75: 11px;
+  --space-3: 12px;
+  --space-3-25: 13px;
+  --space-3-5: 14px;
+  --space-3-75: 15px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-5-5: 22px;
+  --space-6: 24px;
+  --space-6-5: 26px;
+  --space-7: 28px;
+  --space-7-5: 30px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-11-5: 46px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* The corner of a project's colour square. */
+  --radius-hairline: 2px;
+  /* A larger square's corner: settings' project rows, the first run's project squares, a column of
+   * the home chart and a project's colour band. */
+  --radius-square: 3px;
+  --radius-kbd: 4px;
+  /* An option of a small segmented control, in a pane's header. */
+  --radius-chip: 5px;
+  --radius-sm: 6px;
+  --radius-row: 7px;
+  --radius-segment: 8px;
+  --radius-control: 9px;
+  --radius-card: 10px;
+  --radius-menu: 11px;
+  --radius-window: 12px;
+  /* A card that is a row of its own, such as a project the first run found. */
+  --radius-tile: 12px;
+  --radius-panel: 16px;
+  /* The first run's 进入 Catch, the one fully rounded large button. */
+  --radius-cta: 24px;
+  /* A card of rows, such as settings' Agent and 项目 lists. */
+  --radius-section: 12px;
+  /* The corners of the first and last rows inside it, within its 1px border. */
+  --radius-inner: 11px;
+  --radius-pill: 99px;
+
+  --control-height: 30px;
+  /* A control inside a menu or a row, such as a menu's search box. */
+  --control-height-small: 28px;
+  --field-height: 32px;
+  --field-height-prominent: 34px;
+  /* An option of a segmented control, such as the home chart's 天 / 周 / 月. */
+  --segment-height: 24px;
+  /* The first run's primary button. */
+  --button-height-large: 38px;
+  /* The tree on the projects page: a conversation row and an artifact row under it. */
+  --row-conversation: 28px;
+  --row-artifact: 24px;
+  --row-project: 26px;
+  /* The projects page: its toolbar, the list's name column while the timeline shows, its 最近 column,
+   * and a conversation's track on the timeline. */
+  --toolbar-height: 52px;
+  --board-search-min-width: 184px;
+  --tree-name-width: 420px;
+  --recent-width: 70px;
+  --recent-width-en: 96px;
+  --track-height: 2px;
+  /* Segmented controls: the page's (今天 / 近 3 天 / 近 7 天) and a pane header's (完整 / 只看我说的). */
+  --segment-height: 24px;
+  --segment-height-small: 20px;
+  /* 「接着做 ▾」 and the other buttons of a pane's header, and its close button. */
+  --split-height: 26px;
+  --split-more-width: 22px;
+  --pane-close-size: 22px;
+  --project-pane-min-width: 240px;
+  --conversation-pane-min-width: 320px;
+  /* What a pane shows: a document's page, a web page's frame, a picture. */
+  --doc-width: 620px;
+  --web-frame-height: 340px;
+  --image-frame-height: 380px;
+  --dialog-width: 330px;
+  --project-purpose-panel-width: 480px;
+  --rail-width: 210px;
+  --chat-min-height: 160px;
+  --chat-output-height: 320px;
+  --chat-image-width: 240px;
+  --chat-image-height: 144px;
+  --tool-image-width: calc(var(--chat-image-width) / 2);
+  --tool-image-height: calc(var(--chat-image-height) / 2);
+  /* Pages that read as one column (artifacts, prompts, home) stay this wide at most (PRD FR-29). */
+  --content-width: 980px;
+  /* The home table's activity chart and its number columns. */
+  --chart-height: 24px;
+  --home-chart-width: 240px;
+  --home-project-min-width: 120px;
+  --home-count-width: 64px;
+  --home-last-width: 96px;
+  /* 要处理's state column and its 打开 and 忽略 buttons, so every row lines up. */
+  --home-attention-state-width: 104px;
+  --home-attention-actions-width: 124px;
+  /* 忽略 beside the projects page's 要处理 cards, kept on every card so their states line up. */
+  --pending-chat-ignore-width: 64px;
+  /* The first run's column, and the empty states that stand in for it. */
+  --first-run-width: 560px;
+  /* The artifacts page's column (inside its padding) and the widths of its project and Agent columns. */
+  --artifacts-width: 900px;
+  /* Settings' column, inside its padding. */
+  --settings-width: 820px;
+  /* 我的提示词's column, inside its padding, and the height of its section tabs. */
+  --prompts-width: 820px;
+  --tab-height: 36px;
+  --artifact-project-width: 150px;
+  --artifact-agent-width: 120px;
+  --tooltip-width: 340px;
+  --menu-width: 220px;
+  --menu-max-height: 320px;
+  /* A file's type badge beside its title. */
+  --badge-size: 34px;
+  /* A file's type badge inside a line, such as an artifact's card in a conversation. */
+  --badge-size-small: 16px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: var(--palette-grey-925);
+  --color-bg-rail: var(--palette-grey-950);
+  --color-rail-border: var(--palette-grey-765);
+  /* The rail's search box, a shade above the rail. */
+  --color-rail-field: var(--palette-grey-890);
+  --color-kbd-border: var(--palette-grey-695);
+  /* The rail's Agent entry while its card shows. */
+  --color-rail-hover: var(--palette-grey-840);
+  /* A field sunk into the page, such as the rail's search box. */
+  --color-field: var(--palette-grey-900);
+  /* The search page's box, which stands out more than a filter's. */
+  --color-field-prominent: var(--palette-grey-845);
+  --color-field-prominent-border: var(--palette-grey-675);
+  /* Controls and grouped rows set on the page: search boxes, segmented controls, open rows. */
+  --color-surface: var(--palette-grey-875);
+  /* Read-only previews and inline notices, separated from their containing pane without elevation. */
+  --color-content-subtle: var(--palette-grey-875);
+  /* Placeholder shapes while something is read, visible on the page and on a pane. */
+  --color-skeleton: var(--palette-grey-750);
+  /* A card or panel raised above the page. */
+  --color-raised: var(--palette-grey-850);
+  --color-hover: var(--palette-white-3);
+  /* The projects page: its lines, its rows, the pane beside its list and the line that resizes it. */
+  --color-board-line: var(--palette-grey-780);
+  --color-row-hover: var(--palette-grey-850);
+  --color-row-selected: var(--palette-grey-755);
+  --color-pane: var(--palette-grey-900);
+  --color-splitter-active: var(--palette-blue-400-53);
+  --color-scrollbar: var(--palette-white-18);
+  /* The list: a conversation's name, an artifact's, and the branch that hangs artifacts off it. */
+  --color-conversation-name: var(--palette-grey-250);
+  --color-conversation-current: var(--palette-white);
+  --color-artifact-name: var(--palette-grey-420);
+  --color-branch: var(--palette-grey-705);
+  /* The timeline: its alternate bands, an artifact's dot, the light along a bar, and 现在. */
+  --color-timeline-band: var(--palette-white-2);
+  --color-timeline-dot: var(--palette-grey-300);
+  --color-capsule-light: var(--palette-white-20);
+  --color-now: var(--palette-blue-400-35);
+  --color-now-label: var(--palette-navy-700);
+  --color-now-text: var(--palette-blue-200);
+  /* A pane header's small segmented control, and a card in a transcript. */
+  --color-segment-small: var(--palette-grey-842);
+  --color-card: var(--palette-grey-842);
+  --color-card-border: var(--palette-grey-745);
+  /* The artifact preview: the slash between project and conversation, a table's header row, and
+   * the ground a web page is drawn on, as a browser draws it. */
+  --color-trail-slash: var(--palette-grey-655);
+  --color-sheet-head: var(--palette-grey-770);
+  --color-web-canvas: var(--palette-white);
+  --color-dialog: var(--palette-grey-815);
+  --color-dialog-backdrop: var(--palette-black-50);
+  --color-selected: var(--palette-slate-800);
+  --color-library-question: color-mix(in srgb, var(--color-selected) 60%, var(--color-bg));
+  --color-find-active: var(--palette-yellow-400);
+  --color-find-ink: var(--palette-grey-950);
+  --color-library-current: color-mix(in srgb, var(--palette-yellow-400) 62%, transparent);
+  --color-search-title-match: color-mix(in srgb, var(--palette-yellow-400) 24%, transparent);
+  --color-selected-border: var(--palette-slate-500);
+  /* Local submissions have their own roles, independent of selected rows and filters. */
+  --color-action: var(--palette-slate-800);
+  --color-action-border: var(--palette-slate-500);
+  --color-action-tonal-hover: var(--palette-grey-755);
+  --color-action-hover: var(--palette-white-6);
+  --color-menu: var(--palette-grey-775);
+  --color-menu-border: var(--palette-grey-690);
+  --color-tooltip: var(--palette-grey-760);
+  --color-tooltip-border: var(--palette-grey-680);
+  /* The line above a card's closing note. */
+  --color-tooltip-divider: var(--palette-white-6);
+  /* A one-line hint over a small control, such as how many files a page uses. */
+  --color-hint: var(--palette-grey-705);
+  --color-hint-border: var(--palette-grey-650);
+  --color-hint-text: var(--palette-grey-150);
+  /* A list set into a row, such as the files an artifact uses. */
+  --color-inset: var(--palette-grey-900);
+  --color-inset-border: var(--palette-grey-755);
+  /* The dashed frame of a list that shows nothing for the current filters. */
+  --color-empty-border: var(--palette-grey-710);
+  /* The line between the rows of a card, such as settings' Agent and 项目 lists. */
+  --color-card-divider: var(--palette-grey-765);
+  /* The line between a menu's groups of items. */
+  --color-menu-divider: var(--palette-grey-710);
+  --color-divider: var(--palette-grey-800);
+  /* The rows of 我的提示词 and the line under its tabs. */
+  --color-divider-strong: var(--palette-grey-765);
+  /* The home chart: a column or Agent without conversations, and the column under the pointer. */
+  --color-chart-empty: var(--palette-white-5);
+  --color-chart-hover: var(--palette-white-5-9);
+  /* The track of a small progress bar, such as a project the first run is still reading. */
+  --color-progress-track: var(--palette-grey-735);
+  /* The faint project colours that stand for projects still to come on an empty home page. */
+  --color-empty-mark-violet: color-mix(in srgb, var(--palette-violet-500) 20%, transparent);
+  --color-empty-mark-blue: color-mix(in srgb, var(--palette-blue-600) 20%, transparent);
+  --color-empty-mark-rose: color-mix(in srgb, var(--palette-rose-500) 20%, transparent);
+  --color-border-subtle: var(--palette-grey-750);
+  --color-border-control: var(--palette-grey-725);
+  --color-border: var(--palette-grey-700);
+
+  --color-text: var(--palette-grey-100);
+  --color-text-control: var(--palette-grey-200);
+  --color-text-soft: var(--palette-grey-300);
+  /* What the user said, quoted in a card. */
+  --color-quote: var(--palette-grey-150);
+  --color-text-secondary: var(--palette-grey-400);
+  --color-text-muted: var(--palette-grey-450);
+  --color-text-faint: var(--palette-grey-500);
+  --color-text-disabled: var(--palette-grey-600);
+  --color-on-accent: var(--palette-white);
+  /* The line between 接着做 and its ▾. */
+  --color-on-accent-divider: var(--palette-white-25);
+  /* What was said in a conversation: the user's words brighter than the agent's. */
+  --color-said: var(--palette-grey-50);
+  --color-agent-said: var(--palette-grey-350);
+
+  --color-link: var(--palette-blue-400);
+  --color-link-hover: var(--palette-blue-300);
+  --color-focus: var(--palette-blue-400);
+  --color-focus-ring: var(--palette-blue-400-20);
+  /* A pending app update: the rail's row and the edge of Software Update in General. */
+  --color-update-tint: color-mix(in srgb, var(--palette-blue-400) 10%, transparent);
+  --color-update-tint-hover: color-mix(in srgb, var(--palette-blue-400) 16%, transparent);
+  --color-update-edge: color-mix(in srgb, var(--palette-blue-400) 55%, transparent);
+  --color-danger: var(--palette-red-400);
+  --color-status-ok: var(--palette-green-400);
+  --color-status-warning: var(--palette-yellow-400);
+  --color-preview-notice: color-mix(in srgb, var(--palette-yellow-400) 18%, var(--palette-grey-875));
+  /* The primary action: 接着做, 进入 Catch. */
+  --gradient-brand: linear-gradient(
+    110deg,
+    var(--palette-blue-600) 0%,
+    var(--palette-violet-500) 52%,
+    var(--palette-rose-500) 100%
+  );
+
+  /* The first run's backdrop: a glow in the upper left fading into the page. */
+  --gradient-first-run: radial-gradient(
+    ellipse at 30% 20%,
+    var(--palette-navy-800) 0%,
+    var(--palette-grey-925) 55%
+  );
+
+  /* Code colours share a palette across Markdown, diffs and file previews. */
+  --color-syntax-keyword: var(--palette-violet-300);
+  --color-syntax-string: var(--palette-teal-300);
+  --color-syntax-constant: var(--palette-orange-300);
+  --color-syntax-comment: var(--palette-grey-450);
+  --color-syntax-function: var(--palette-blue-400);
+  --color-syntax-parameter: var(--palette-yellow-400);
+  --color-syntax-punctuation: var(--palette-grey-300);
+  --color-syntax-link: var(--palette-blue-400);
+
+  /* Added lines and counts in a change. */
+  --color-diff-added-line: color-mix(in srgb, var(--color-diff-added) 10%, transparent);
+  --color-diff-added-emphasis: color-mix(in srgb, var(--color-diff-added) 25%, transparent);
+  --color-diff-removed-line: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  --color-diff-removed-emphasis: color-mix(in srgb, var(--color-danger) 25%, transparent);
+  --color-diff-added: var(--palette-teal-300);
+
+  /* Each Agent's colour: its dots, its name in a transcript and its bars on the timeline. */
+  --color-agent-claude-code: var(--palette-orange-300);
+  --color-agent-codex: var(--palette-teal-300);
+
+  /* What kind of file an artifact is: document, web page, spreadsheet, image. */
+  --color-kind-document: var(--palette-blue-400);
+  --color-kind-web-page: var(--palette-violet-300);
+  --color-kind-spreadsheet: var(--palette-green-400);
+  --color-kind-image: var(--palette-yellow-400);
+  /* A file type badge's ground and edge: its kind's colour at 8% and 19%. */
+  --color-kind-document-tint: color-mix(in srgb, var(--palette-blue-400) 8%, transparent);
+  --color-kind-document-edge: color-mix(in srgb, var(--palette-blue-400) 19%, transparent);
+  --color-kind-web-page-tint: color-mix(in srgb, var(--palette-violet-300) 8%, transparent);
+  --color-kind-web-page-edge: color-mix(in srgb, var(--palette-violet-300) 19%, transparent);
+  --color-kind-spreadsheet-tint: color-mix(in srgb, var(--palette-green-400) 8%, transparent);
+  --color-kind-spreadsheet-edge: color-mix(in srgb, var(--palette-green-400) 19%, transparent);
+  --color-kind-image-tint: color-mix(in srgb, var(--palette-yellow-400) 8%, transparent);
+  --color-kind-image-edge: color-mix(in srgb, var(--palette-yellow-400) 19%, transparent);
+
+  /* The colours a user can give a project; `ProjectColor` names them. A project without one, and
+   * 未归类, use `none`. */
+  --color-project-none: var(--palette-grey-500);
+  --color-project-red: var(--palette-project-red);
+  --color-project-orange: var(--palette-project-orange);
+  --color-project-yellow: var(--palette-project-yellow);
+  --color-project-green: var(--palette-project-green);
+  --color-project-teal: var(--palette-project-teal);
+  --color-project-blue: var(--palette-blue-600);
+  --color-project-purple: var(--palette-violet-500);
+  --color-project-pink: var(--palette-rose-500);
+
+  --shadow-switch: 0 1px 3px var(--palette-black-40);
+  --shadow-menu: 0 16px 48px var(--palette-black-50);
+  --shadow-tooltip: 0 18px 48px var(--palette-black-65), 0 2px 6px var(--palette-black-40);
+  --shadow-hint: 0 6px 18px var(--palette-black-40);
+  --shadow-dialog: 0 24px 80px var(--palette-black-50);
+
+  /* The short note an action leaves at the foot of the window, such as 已复制原文. */
+  --color-toast: var(--palette-grey-720);
+  --shadow-toast: 0 12px 40px var(--palette-black-40);
+}

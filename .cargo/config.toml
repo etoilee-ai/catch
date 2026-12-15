@@ -1,0 +1,9 @@
+[alias]
+xtask = "run --package xtask --quiet --"
+
+# Third-party code is optimized in debug builds too: unoptimized serde_json, base64 and image decoding
+# made debug history reads about ten times slower than release. Workspace crates stay at
+# opt-level 0, so their builds, assertions and debugging are unchanged. This lives here rather than in
+# Cargo.toml because rust-cache's CI key covers this file, so a profile change starts a new cache.
+[profile.dev.package."*"]
+opt-level = 2

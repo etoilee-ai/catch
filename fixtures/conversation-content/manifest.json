@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "contract": "../../docs/conversation-content.md",
+  "historyCases": [
+    {
+      "id": "claude-short-messages",
+      "agent": "claude-code",
+      "version": "2.1.325",
+      "fixture": "claude-code/2.1.325/projects/example-demo/00000000-0000-4000-8000-000000000003.jsonl",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "relativePath": "projects/example-demo/00000000-0000-4000-8000-000000000003.jsonl",
+      "sessionId": "00000000-0000-4000-8000-000000000003",
+      "expected": "history-claude.json",
+      "provenance": {
+        "kind": "real-cli-sanitized",
+        "reference": "../claude-code/2.1.325/README.md",
+        "scope": "Four neutralized message texts in the shape of one real session; no paired ACP wire was retained.",
+        "channel": "source-jsonl",
+        "schema": "claude-code session 2.1.325",
+        "claimedCoverage": [
+          "authored-message-text",
+          "source-history",
+          "archive-fallback",
+          "native-message-identity"
+        ],
+        "transformations": [
+          "Existing fixture replaces paths, identifiers, names and prompt/reply words with neutral examples.",
+          "This corpus selects unchanged sanitized lines 1-7; no further source transformation."
+        ]
+      },
+      "timestampLines": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "codex-command-and-markdown",
+      "agent": "codex",
+      "version": "0.170.0",
+      "fixture": "codex/0.170.0/sessions/2026/11/20/rollout-2026-11-20T08-28-47-01a1f812-8d57-7393-87df-7cfc4fefbfb3.jsonl",
+      "lines": [
+        1,
+        10,
+        15,
+        23,
+        30
+      ],
+      "relativePath": "sessions/2026/11/20/rollout-2026-11-20T08-28-47-01a1f812-8d57-7393-87df-7cfc4fefbfb3.jsonl",
+      "sessionId": "01a1f812-8d57-7393-87df-7cfc4fefbfb3",
+      "expected": "history-codex.json",
+      "provenance": {
+        "kind": "real-cli-sanitized",
+        "reference": "../codex/README.md",
+        "scope": "Selected unchanged records from the licensed real Codex session; no paired ACP capture.",
+        "channel": "source-jsonl",
+        "schema": "codex session 0.170.0",
+        "claimedCoverage": [
+          "authored-markdown",
+          "command-output",
+          "command-status",
+          "source-detail",
+          "archive-unavailability",
+          "argv-boundaries"
+        ],
+        "transformations": [
+          "Existing fixture shortened the first prompt and replaced personal paths and strings over 160 bytes as documented by its source README.",
+          "This corpus selects unchanged sanitized records 1, 10, 15, 23 and 30; complete-output claims apply only to their retained short content."
+        ]
+      },
+      "timestampLines": [
+        10,
+        15,
+        23,
+        30
+      ]
+    },
+    {
+      "id": "native-claude-history",
+      "agent": "claude-code",
+      "version": "2.1.325",
+      "fixture": "claude-code/2.1.325/projects/example-content/00000000-0000-4000-8000-000000000001.jsonl",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "relativePath": "projects/example-content/00000000-0000-4000-8000-000000000001.jsonl",
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "expected": "paired/claude/expected.json",
+      "provenance": {
+        "kind": "paired-native-capture",
+        "reference": "paired/claude/manifest.json",
+        "scope": "Real CLI seed and direct ACP continuation through the bundled adapter; independent App GUI acceptance is recorded separately.",
+        "channel": "source-jsonl",
+        "schema": "claude-code 2.1.325",
+        "claimedCoverage": [
+          "seed-history",
+          "continuation-messages",
+          "source-detail",
+          "archive-fallback"
+        ],
+        "pair": "native-claude"
+      },
+      "timestampLines": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "native-codex-history",
+      "agent": "codex",
+      "version": "0.169.0",
+      "fixture": "codex/0.169.0/sessions/2026/11/25/rollout-2026-11-25T06-26-56-00000000-0000-4000-8000-000000000001.jsonl",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "relativePath": "sessions/2026/11/25/rollout-2026-11-25T06-26-56-00000000-0000-4000-8000-000000000001.jsonl",
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "expected": "paired/codex/expected.json",
+      "provenance": {
+        "kind": "paired-native-capture",
+        "reference": "paired/codex/manifest.json",
+        "scope": "Real CLI seed and direct ACP continuation through the bundled adapter; independent App GUI acceptance is recorded separately.",
+        "channel": "source-jsonl",
+        "schema": "codex 0.169.0",
+        "claimedCoverage": [
+          "seed-history",
+          "continuation-messages",
+          "source-detail",
+          "archive-fallback"
+        ],
+        "pair": "native-codex"
+      },
+      "timestampLines": [
+        3,
+        5,
+        9,
+        11,
+        15,
+        13,
+        14,
+        17
+      ]
+    }
+  ],
+  "replayCases": [
+    {
+      "id": "explicit-text-output",
+      "agent": "claude-code",
+      "sessionId": "session",
+      "updates": "replay-text-updates.json",
+      "expected": "replay-text-expected.json",
+      "provenance": {
+        "kind": "controlled-sdk",
+        "scope": "Formal ACP content wrappers plus native-shaped rawOutput, long Unicode and CRLF boundaries. Not a native recording.",
+        "channel": [
+          "session/update.content",
+          "session/update.rawOutput"
+        ],
+        "schema": "ACP v1 via agent-client-protocol 5.4.0 / schema 1.19.0",
+        "claimedCoverage": [
+          "readable-preview",
+          "unicode-tail-bound",
+          "complete-detail",
+          "readable-full-copy",
+          "status-only-retention"
+        ]
+      }
+    },
+    {
+      "id": "literal-and-structured",
+      "agent": "codex",
+      "sessionId": "session",
+      "updates": "replay-conservative-updates.json",
+      "expected": "replay-conservative-expected.json",
+      "provenance": {
+        "kind": "controlled-sdk",
+        "scope": "Literal JSON, actual structured diff/mixed blocks, and untyped objects. Not a native recording.",
+        "channel": [
+          "session/update.rawOutput"
+        ],
+        "schema": "ACP v1 via agent-client-protocol 5.4.0 / schema 1.19.0",
+        "claimedCoverage": [
+          "literal-json",
+          "structured-diff",
+          "mixed-blocks",
+          "unknown-raw-output",
+          "conservative-copy"
+        ]
+      }
+    },
+    {
+      "id": "message-boundaries",
+      "agent": "codex",
+      "sessionId": "session",
+      "prompt": "Check `file.ts:3`.",
+      "endTurn": true,
+      "updates": "replay-messages-updates.json",
+      "expected": "replay-messages-expected.json",
+      "provenance": {
+        "kind": "controlled-sdk",
+        "scope": "Declared message identities and explicit turn completion around a tool; not a native recording.",
+        "channel": [
+          "session/update.content",
+          "session/update.rawOutput",
+          "explicit-prompt-end"
+        ],
+        "schema": "ACP v1 via agent-client-protocol 5.4.0 / schema 1.19.0",
+        "claimedCoverage": [
+          "native-message-ids",
+          "stream-chunk-order",
+          "interim-final-boundary",
+          "markdown-source-copy"
+        ]
+      }
+    },
+    {
+      "id": "native-claude-continuation",
+      "agent": "claude-code",
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "loadingCount": 2,
+      "recordedHistoryRows": 2,
+      "updates": "paired/claude/updates.json",
+      "expected": "paired/claude/expected.json",
+      "provenance": {
+        "kind": "paired-native-capture",
+        "reference": "paired/claude/manifest.json",
+        "scope": "Real CLI seed and direct ACP continuation through the bundled adapter; independent App GUI acceptance is recorded separately.",
+        "channel": "session/update",
+        "schema": "ACP v1 via agent-client-protocol 5.4.0 / schema 1.19.0",
+        "claimedCoverage": [
+          "recorded-seed-baseline",
+          "load-replay-suppression",
+          "typed-live-updates",
+          "complete-retained-short-output",
+          "streamed-markdown-reference"
+        ],
+        "pair": "native-claude"
+      },
+      "requests": "paired/claude/requests.json",
+      "responses": "paired/claude/responses.json"
+    },
+    {
+      "id": "native-codex-continuation",
+      "agent": "codex",
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "loadingCount": 2,
+      "recordedHistoryRows": 2,
+      "updates": "paired/codex/updates.json",
+      "expected": "paired/codex/expected.json",
+      "provenance": {
+        "kind": "paired-native-capture",
+        "reference": "paired/codex/manifest.json",
+        "scope": "Real CLI seed and direct ACP continuation through the bundled adapter; independent App GUI acceptance is recorded separately.",
+        "channel": "session/update",
+        "schema": "ACP v1 via agent-client-protocol 5.4.0 / schema 1.19.0",
+        "claimedCoverage": [
+          "recorded-seed-baseline",
+          "load-replay-suppression",
+          "typed-live-updates",
+          "complete-retained-short-output",
+          "streamed-markdown-reference"
+        ],
+        "pair": "native-codex"
+      },
+      "requests": "paired/codex/requests.json",
+      "responses": "paired/codex/responses.json"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "native-claude",
+      "expected": "paired/claude/expected.json",
+      "equalEntries": [
+        {
+          "source": 0,
+          "live": 0,
+          "fields": [
+            "/entry/kind",
+            "/entry/text",
+            "/entry/at"
+          ]
+        },
+        {
+          "source": 1,
+          "live": 1,
+          "fields": [
+            "/entry/kind",
+            "/entry/text",
+            "/entry/at"
+          ]
+        },
+        {
+          "source": 2,
+          "live": 2,
+          "fields": [
+            "/entry/kind",
+            "/entry/text"
+          ]
+        },
+        {
+          "source": 5,
+          "live": 5,
+          "fields": [
+            "/entry/kind",
+            "/entry/text"
+          ]
+        },
+        {
+          "source": 3,
+          "live": 3,
+          "fields": [
+            "/entry/status",
+            "/entry/tool/target"
+          ]
+        },
+        {
+          "source": 4,
+          "live": 4,
+          "fields": [
+            "/entry/status",
+            "/entry/tool/command"
+          ]
+        }
+      ],
+      "sharedBodies": [
+        {
+          "source": 3,
+          "live": 3,
+          "body": "1\texport const item = \"content\";\n2\texport const enabled = true;\n3\texport const label = \"baseline\";"
+        },
+        {
+          "source": 4,
+          "live": 4,
+          "body": "Exit code 7\nA\nB"
+        }
+      ],
+      "differences": [
+        "Source assistant UUID and ACP native messageId have different identity domains.",
+        "Source Read output ends with a numbered empty line 4\\t; ACP chooses a fenced display block without that suffix, although wire rawOutput retains it.",
+        "ACP terminal text includes adapter Markdown fences; each origin retains its own exact full/copy expectation."
+      ]
+    },
+    {
+      "id": "native-codex",
+      "expected": "paired/codex/expected.json",
+      "equalEntries": [
+        {
+          "source": 0,
+          "live": 0,
+          "fields": [
+            "/entry/kind",
+            "/entry/text",
+            "/entry/at"
+          ]
+        },
+        {
+          "source": 1,
+          "live": 1,
+          "fields": [
+            "/entry/kind",
+            "/entry/text",
+            "/entry/at"
+          ]
+        },
+        {
+          "source": 2,
+          "live": 2,
+          "fields": [
+            "/entry/kind",
+            "/entry/text"
+          ]
+        },
+        {
+          "source": 3,
+          "live": 3,
+          "fields": [
+            "/entry/kind",
+            "/entry/text"
+          ]
+        },
+        {
+          "source": 7,
+          "live": 6,
+          "fields": [
+            "/entry/kind",
+            "/entry/text"
+          ]
+        },
+        {
+          "source": 5,
+          "live": 4,
+          "fields": [
+            "/entry/status",
+            "/copy_text"
+          ]
+        },
+        {
+          "source": 6,
+          "live": 5,
+          "fields": [
+            "/entry/status",
+            "/copy_text",
+            "/entry/terminal/exit_code",
+            "/entry/terminal/output_utf16"
+          ]
+        }
+      ],
+      "sharedBodies": [
+        {
+          "source": 6,
+          "live": 5,
+          "body": "A\nB\n"
+        }
+      ],
+      "differences": [
+        "Canonical UserMessage and CommandExecution records must be selected alongside response_item records; model-context user response items alone are not authored input.",
+        "Source includes the outer exec orchestration plus two inner commands; ACP exposes only the two inner tools. The outer status completed is separate from inner exit 7 failed.",
+        "Outer source input and one output block exceed the fixture 160-byte sanitizer limit; no complete outer-command or long-output claim.",
+        "Source command argv and ACP shell-command title/kind differ; no conversion hides those original representations.",
+        "The retained live raw diagnostic text keeps its explicit exit_code/signal footer; source CommandExecution keeps stdout and exit fields separately. Typed terminal facts now make readable preview/full/copy equal to stdout at both origins; raw diagnostic copy remains origin-specific and unchanged.",
+        "Outer source input_text blocks use the verified source_text_blocks policy: their three literal bodies are decoded once, including the sanitizer marker and inner JSON-looking body. Retained diagnostic detail bytes stay unchanged; generic source and live ACP raw output do not acquire this policy."
+      ]
+    }
+  ]
+}

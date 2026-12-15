@@ -1,0 +1,41 @@
+[
+  {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "_meta": {
+        "quota": {
+          "model_usage": [
+            {
+              "model": "claude-opus-5-5",
+              "token_count": {
+                "cachedInputTokens": 49488,
+                "cachedWriteTokens": 60320,
+                "inputTokens": 4,
+                "outputTokens": 236,
+                "reasoningOutputTokens": 0,
+                "totalTokens": 110048
+              }
+            }
+          ],
+          "token_count": {
+            "cachedInputTokens": 49488,
+            "cachedWriteTokens": 60320,
+            "inputTokens": 4,
+            "outputTokens": 236,
+            "reasoningOutputTokens": 0,
+            "totalTokens": 110048
+          }
+        }
+      },
+      "stopReason": "end_turn",
+      "usage": {
+        "cachedReadTokens": 49488,
+        "cachedWriteTokens": 60320,
+        "inputTokens": 4,
+        "outputTokens": 236,
+        "totalTokens": 110048
+      }
+    }
+  }
+]

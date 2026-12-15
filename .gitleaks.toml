@@ -1,0 +1,32 @@
+# Used by CI's repository scan. Claude Code records carry a `turnAttributionKey` field whose value
+# is a UUID; gitleaks' generic-api-key rule reads "key" plus a random-looking value as a secret.
+# The exception names that field only, so UUID-shaped credentials elsewhere are still reported.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Claude Code turn attribution ids"
+regexTarget = "match"
+regexes = ['''turnAttributionKey"\s*:\s*"[0-9a-fA-F-]{36}''']
+
+[[rules]]
+id = "generic-api-key"
+
+# Exact, non-secret test vectors. Keep scanning the rest of these files.
+[[rules.allowlists]]
+condition = "AND"
+description = "Fixed search session and ACP request UUIDs"
+paths = ['''(^|/)apps/cli/tests/sync_search\.rs$''', '''(^|/)scripts/agent-format/acp-record\.ts$''']
+regexes = ['''^4f6a2b1e-1d3c-4e8a-9b7f-2c5d8e0a1b3c$''', '''^e8704b7f-e957-4df3-afc3-b87982d828ae$''']
+
+[[rules.allowlists]]
+condition = "AND"
+description = "Redaction test inputs"
+paths = ['''(^|/)crates/(chat/src/tests/v2_errors|engine/src/(context(/project)?|markdown_library/naming_tests)|redact/src/tests)\.rs$''']
+regexes = ['''^abc123def456$''', '''^sk-abcdefghijklmnopqrstuvwxyz1234567890$''']
+
+[[rules.allowlists]]
+condition = "AND"
+description = "Minisign test verification key (public)"
+paths = ['''(^|/)scripts/release-promotion/minisign\.test\.ts$''']
+regexes = ['''^dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ3OUIxRTg2NEM3N0RFNEYKUldSUDNuZE1oaDZiUitZZmpUQUlHekxGYXo4TzdPUHd0NUc3S1RkT1hRZ0N4QjBBbXVoeVJpdFYK$''']

@@ -1,0 +1,43 @@
+name: Agent session format drift (nightly)
+
+# Records sessions with the latest official CLIs, so an upstream format change shows up before it
+# blocks a pull request. Required CI calls the same recording workflow with the reviewed pins.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [latest, preview]
+    uses: ./.github/workflows/agent-format-drift.yml
+    with:
+      mode: ${{ matrix.mode }}
+
+  # Only scheduled runs report: whoever dispatches a run by hand is already watching it. A run
+  # cancelled as a whole reports nothing; a job that hit its time limit does.
+  report:
+    name: Report the failure to its owner
+    needs: detect
+    if: ${{ !cancelled() && needs.detect.result != 'success' && github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # which step of the run failed
+      issues: write # the issue the owner works from
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Open the drift issue, or comment on the one still open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSIGNEE: ${{ vars.CATCH_DRIFT_ASSIGNEE }}
+        run: bash .github/scripts/report-format-drift.sh

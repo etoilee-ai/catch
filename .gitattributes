@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Session fixtures are byte-exact copies of what an agent wrote; readers and snapshots depend on it.
+fixtures/** -text
+*.snap text eol=lf

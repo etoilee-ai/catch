@@ -1,0 +1,128 @@
+{
+  "rows": [
+    {
+      "entry": {
+        "at": null,
+        "kind": "tool",
+        "title": "Printed JSON",
+        "text": " \n[{\"type\":\"diff\",\"path\":\"printed.json\",\"oldText\":\"a\",\"newText\":\"b\",\"extra\":\"KEEP\"}]\n ",
+        "status": "failed",
+        "detail_bytes": 86,
+        "preview_truncated": false,
+        "detail_revision": "1",
+        "detail_format": "text",
+        "has_file_diff": false,
+        "tool": {
+          "kind": "execute"
+        },
+        "unavailable_bytes": 0,
+        "paths": []
+      },
+      "detail": {
+        "raw": " \n[{\"type\":\"diff\",\"path\":\"printed.json\",\"oldText\":\"a\",\"newText\":\"b\",\"extra\":\"KEEP\"}]\n ",
+        "view": {
+          "kind": "text",
+          "text": {
+            "kind": "raw"
+          },
+          "terminal": null
+        },
+        "copy": {
+          "kind": "raw"
+        }
+      },
+      "copy_text": " \n[{\"type\":\"diff\",\"path\":\"printed.json\",\"oldText\":\"a\",\"newText\":\"b\",\"extra\":\"KEEP\"}]\n ",
+      "full_texts": [
+        " \n[{\"type\":\"diff\",\"path\":\"printed.json\",\"oldText\":\"a\",\"newText\":\"b\",\"extra\":\"KEEP\"}]\n "
+      ]
+    },
+    {
+      "entry": {
+        "at": null,
+        "kind": "tool",
+        "title": "Mixed content",
+        "text": "[\n  {\n    \"type\": \"diff\",\n    \"path\": \"file.txt\",\n    \"oldText\": \"before\",\n    \"newText\": \"after\"\n  },\n  {\n    \"type\": \"content\",\n    \"content\": {\n      \"type\": \"text\",\n      \"text\": \"Keep accompanying text\"\n    }\n  }\n]",
+        "status": "failed",
+        "detail_bytes": 219,
+        "preview_truncated": false,
+        "detail_revision": "2",
+        "has_file_diff": true,
+        "tool": {
+          "kind": "edit"
+        },
+        "unavailable_bytes": 0,
+        "paths": []
+      },
+      "detail": {
+        "raw": "[\n  {\n    \"type\": \"diff\",\n    \"path\": \"file.txt\",\n    \"oldText\": \"before\",\n    \"newText\": \"after\"\n  },\n  {\n    \"type\": \"content\",\n    \"content\": {\n      \"type\": \"text\",\n      \"text\": \"Keep accompanying text\"\n    }\n  }\n]",
+        "view": {
+          "kind": "blocks",
+          "blocks": [
+            {
+              "kind": "file_diff",
+              "path": "file.txt",
+              "old_text": "before",
+              "new_text": "after"
+            },
+            {
+              "kind": "text",
+              "text": "Keep accompanying text"
+            }
+          ],
+          "render_raw": false
+        },
+        "copy": {
+          "kind": "raw"
+        }
+      },
+      "copy_text": "[\n  {\n    \"type\": \"diff\",\n    \"path\": \"file.txt\",\n    \"oldText\": \"before\",\n    \"newText\": \"after\"\n  },\n  {\n    \"type\": \"content\",\n    \"content\": {\n      \"type\": \"text\",\n      \"text\": \"Keep accompanying text\"\n    }\n  }\n]",
+      "full_texts": [
+        "Keep accompanying text"
+      ],
+      "diffs": [
+        {
+          "path": "file.txt",
+          "oldText": "before",
+          "newText": "after"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "at": null,
+        "kind": "tool",
+        "title": "Unknown content",
+        "text": "[\n  {\n    \"content\": {\n      \"text\": \"keep object\"\n    },\n    \"other\": \"needed\"\n  }\n]",
+        "status": "failed",
+        "detail_bytes": 85,
+        "preview_truncated": false,
+        "detail_revision": "3",
+        "tool": {
+          "kind": "other"
+        },
+        "unavailable_bytes": 0,
+        "paths": []
+      },
+      "detail": {
+        "raw": "[\n  {\n    \"content\": {\n      \"text\": \"keep object\"\n    },\n    \"other\": \"needed\"\n  }\n]",
+        "view": {
+          "kind": "blocks",
+          "blocks": [
+            {
+              "kind": "unknown",
+              "json": "{\n    \"content\": {\n      \"text\": \"keep object\"\n    },\n    \"other\": \"needed\"\n  }"
+            }
+          ],
+          "render_raw": false
+        },
+        "copy": {
+          "kind": "raw"
+        }
+      },
+      "copy_text": "[\n  {\n    \"content\": {\n      \"text\": \"keep object\"\n    },\n    \"other\": \"needed\"\n  }\n]",
+      "full_texts": [
+        "{\n    \"content\": {\n      \"text\": \"keep object\"\n    },\n    \"other\": \"needed\"\n  }"
+      ]
+    }
+  ]
+}

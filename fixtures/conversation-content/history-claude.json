@@ -1,0 +1,130 @@
+{
+  "archive": [
+    {
+      "copy_text": "Reply with FIRST_REPLY.",
+      "detail": null,
+      "entry": {
+        "at": 1795358388165,
+        "detail_bytes": 0,
+        "kind": "user",
+        "message_id": "example-id-9",
+        "paths": [],
+        "status": "",
+        "text": "Reply with FIRST_REPLY.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "FIRST_REPLY",
+      "detail": null,
+      "entry": {
+        "at": 1795358390633,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "example-id-13",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "FIRST_REPLY",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "Reply with SECOND_REPLY.",
+      "detail": null,
+      "entry": {
+        "at": 1795358495627,
+        "detail_bytes": 0,
+        "kind": "user",
+        "message_id": "example-id-15",
+        "paths": [],
+        "status": "",
+        "text": "Reply with SECOND_REPLY.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "SECOND_REPLY",
+      "detail": null,
+      "entry": {
+        "at": 1795358497215,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "example-id-19",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "SECOND_REPLY",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    }
+  ],
+  "source": [
+    {
+      "copy_text": "Reply with FIRST_REPLY.",
+      "detail": null,
+      "entry": {
+        "at": 1795358388165,
+        "detail_bytes": 0,
+        "kind": "user",
+        "message_id": "example-id-9",
+        "paths": [],
+        "status": "",
+        "text": "Reply with FIRST_REPLY.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "FIRST_REPLY",
+      "detail": null,
+      "entry": {
+        "at": 1795358390633,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "example-id-13",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "FIRST_REPLY",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "Reply with SECOND_REPLY.",
+      "detail": null,
+      "entry": {
+        "at": 1795358495627,
+        "detail_bytes": 0,
+        "kind": "user",
+        "message_id": "example-id-15",
+        "paths": [],
+        "status": "",
+        "text": "Reply with SECOND_REPLY.",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    },
+    {
+      "copy_text": "SECOND_REPLY",
+      "detail": null,
+      "entry": {
+        "at": 1795358497215,
+        "detail_bytes": 0,
+        "kind": "assistant",
+        "message_id": "example-id-19",
+        "paths": [],
+        "reply_stage": "final",
+        "status": "",
+        "text": "SECOND_REPLY",
+        "title": "",
+        "unavailable_bytes": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Real source/ACP content pair capture
+
+Captured 2026-11-25 from two new disposable project sessions using installed normal CLI login. Seed requests ran in the CLI; one follow-up request per agent ran through direct ACP and the exact bundled adapters from the independent App build. No fake-model fixtures, SDK-generated content, synthetic ChatEntry, credential reads/copies, or extra model retries. This is protocol/source evidence, not an App GUI acceptance pass.
+
+Each agent directory contains selected real source records, selected actual `session/update` envelopes, actual client requests/responses, permission requests (Claude only), and a manifest relating selection to private raw source/wire by SHA256 and record numbers. The session/tool/message IDs and project paths are consistently replaced with explicit mappings before `cargo xtask fixture`; every remaining short string was reviewed. Permission response selects the actual offered allow-once option for the exact authorized disposable stderr command.
+
+The first two content updates are session/load seed replay. Follow-up user content is present in the actual outgoing session/prompt, not an echoed update; a reducer must ingest that outgoing prompt once. Claude returns the link in three chunks, Codex in nine. Both run the short command with stderr A/B and exit7, then return `[view](src/view.tsx:3)`. Codex commentary before tools is retained. No long-field truncation limit was bypassed: source custom-tool orchestration input and system instructions remain sanitized, so native long-content coverage is partial.
+
+The binary/resource hashes, pinned ACP/SDK/schema/Node versions and installed CLI versions are in provenance.json. Initial direct-Popen App launch produced a white window. LaunchServices with explicit isolated environment recovered the UI; native GUI results are an independent evidence segment and must not be inferred from this capture.
