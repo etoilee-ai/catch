@@ -1,26 +1,100 @@
-.closing .download-meta,
-.release-status {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 12px auto 0;
-}
-.download-versions {
+.get {
+  padding: 104px 20px 115px;
   text-align: center;
-  padding-top: 80px;
+  border-top: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse 50% 95% at center 87%, #3d366782, transparent);
 }
-.download-versions h2 {
-  font-size: 30px;
+.get::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url(/wave.webp) center 78%/cover;
+  opacity: 0.18;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, black 44%, transparent);
 }
-.download-grid {
-  display: flex;
-  flex-wrap: wrap;
+.get img {
+  margin: 0 auto 29px;
+  border-radius: 25%;
+  box-shadow: 0 0 60px #a5a5ff32;
+}
+.get p {
+  margin: 15px auto;
+  color: var(--copy);
+}
+.installers {
   justify-content: center;
-  gap: 12px;
-  margin: 22px auto;
+  gap: 16px;
+  margin: 32px 0 21px;
 }
-@media (max-width: 700px) {
-  .download-grid {
-    flex-direction: column;
-    max-width: 310px;
-  }
+.installer {
+  gap: 15px;
+  min-width: 217px;
+  padding: 16px 21px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+  border: 1px solid #dedfff40;
+  background: #dcdfff0a;
+  backdrop-filter: blur(16px);
+  border-radius: 13px;
+  line-height: 1.43;
+}
+.installer > .ic:first-child {
+  font-size: 23px;
+}
+.installer small {
+  display: block;
+  font-size: 14px;
+  color: var(--copy);
+  font-weight: 400;
+}
+.installer .i-download {
+  margin-left: auto;
+  opacity: 0.77;
+  font-size: 16px;
+}
+.get > small,
+footer small {
+  color: var(--muted);
+}
+footer {
+  border-top: 1px solid var(--line);
+}
+footer .navwrap {
+  height: 120px;
+  gap: 46px;
+}
+footer .navwrap div {
+  margin-right: auto;
+  gap: 27px;
+}
+footer .brand {
+  font-size: 22px;
+}
+footer .brand img {
+  width: 27px;
+  height: 27px;
+}
+.sample {
+  margin: 30px auto 0;
+  width: fit-content;
+}
+.release-status a:hover {
+  color: white;
+  text-decoration: underline;
+}
+#download-dialog {
+  width: min(92%, 410px);
+}
+#download-dialog .btn {
+  margin-block: 13px;
+}
+#download-dialog p {
+  margin-top: 0;
+}
+#download-dialog .quiet {
+  margin-top: 20px;
 }

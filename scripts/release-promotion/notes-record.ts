@@ -1,3 +1,4 @@
+import { promptVersion } from "./notes-prompt.ts";
 import { validateNotesSource, renderSummary, validateSummary } from "./notes-data.ts";
 import type { NotesSource, NotesSummary } from "./notes-data.ts";
 import type { NotesGeneration, NotesResult } from "./notes-api.ts";
@@ -74,16 +75,20 @@ export function validateNotesEvidence(
       !generation.model ||
       !generation.responseModel ||
       !generation.responseId ||
-      ![1, 2].includes(generation.promptVersion) ||
+      ![1, 2, promptVersion].includes(generation.promptVersion) ||
       typeof generation.baseUrl !== "string")
   )
     throw new Error("Invalid release inputs generation evidence");
   validateNotesSource(repository, sha);
-  const legacy = !generation || generation.promptVersion === 1;
-  const summary = validateSummary(evidence.summary, evidence.sources, legacy);
-  const expected = renderSummary(version, summary);
+  // With no source commits there is no model call and hence no recorded prompt version.
+  const format = generation?.promptVersion ?? promptVersion;
+  const summary = validateSummary(evidence.summary, evidence.sources, format);
+  if (notes === renderSummary(version, summary, format)) return;
   // Older sealed runs retain their exact notes, including the former comparison footer.
-  const legacyNotes = `${expected}\n\n[查看完整变更](https://github.com/${repository}/compare/${encodeURIComponent(evidence.baseTag)}...${sha})`;
-  if (notes !== expected && !(legacy && notes === legacyNotes))
-    throw new Error("Mismatched release inputs summary, source or version");
+  if (!generation || format === 1) {
+    const expected = renderSummary(version, summary, 1);
+    const legacyNotes = `${expected}\n\n[查看完整变更](https://github.com/${repository}/compare/${encodeURIComponent(evidence.baseTag)}...${sha})`;
+    if (notes === expected || notes === legacyNotes) return;
+  }
+  throw new Error("Mismatched release inputs summary, source or version");
 }

@@ -8,9 +8,13 @@ const { locale } = Astro.props;
 const t = messages[locale];
 const privacy = locale==="zh" ? "PRIVACY.zh-CN.md" : "PRIVACY.md";
 ---
-<section class="privacy" id="privacy">
-  <div class="seal"><Icon name="lock"/></div>
-  <h2>{t.privacyFirst}<span>{t.privacyAccent}</span></h2>
-  <p>{t.privacyBody}</p>
-  <a class="plain" href={repository+"/blob/main/"+privacy}>{t.privacyDocs}<Icon name="corner"/></a>
+<section id="privacy" class="block split privacy">
+  <div class="words">
+    <div class="kicker"><Icon name="lock"/>{t.libraryLabel}</div>
+    <h2>{t.keepFirst}<br/><span>{t.keepAccent}</span></h2>
+    <p>{t.keepBody}{t.privacyBody}</p>
+    <p class="quiet">{t.agentPrivacy}</p>
+    <a class="link" href={repository+"/blob/main/"+privacy}>{t.privacyDocs}<Icon name="out"/></a>
+  </div>
+  <img loading="lazy" src={import.meta.env.BASE_URL+"library.svg"} width="520" height="360" alt=""/>
 </section>

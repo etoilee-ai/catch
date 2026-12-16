@@ -1,14 +1,14 @@
 ---
 import "../styles/base.css";
-import "../styles/demo.css";
-import "../styles/handoff.css";
+import "../styles/showcase.css";
 import "../styles/features.css";
-import "../styles/workflows.css";
-import "../styles/trust.css";
-import "../styles/responsive.css";
 import "../styles/downloads.css";
+import "../styles/dialogs.css";
+import "../styles/responsive.css";
+import "../styles/mobile.css";
 import DownloadButton from "./DownloadButton.astro";
 import Head from "./Head.astro";
+import Icon from "./Icon.astro";
 import { release, repository } from "../downloads/release";
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
@@ -17,38 +17,47 @@ const { locale } = Astro.props;
 const t = messages[locale];
 const target = locale === "zh" ? "en" : "zh";
 const logo = import.meta.env.BASE_URL + "catch.png";
+const readme = locale === "zh" ? "README.zh-CN.md" : "README.md";
 ---
 <!doctype html>
 <html lang={locale === "zh" ? "zh-CN" : "en"}>
 <head><Head locale={locale} /></head>
-<body>
+<body id="top">
   <a class="skip" href="#main">{t.skip}</a>
-  <header class="nav-wrap">
-    <nav class="nav" aria-label={t.navigation}>
-      <a class="brand" href="#"><img src={logo} width="30" height="30" alt=""><span>Catch<span class="brand-dot">.</span></span></a>
-      <div class="nav-links">
-        <a href="#library">{t.library}</a>
-        <a href="#agents">Catch Skill</a>
+  <header>
+    <div class="navwrap nav">
+      <a class="brand" href="#top"><img src={logo} width="32" height="32" alt="">Catch<span>.</span></a>
+      <nav id="nav" aria-label={t.navigation}>
+        <a href="#find">{t.navFind}</a>
+        <a href="#agents">{t.navHandoff}</a>
+        <a href="#privacy">{t.privacy}</a>
         <a href="#questions">{t.faq}</a>
+      </nav>
+      <div class="tools">
+        <a class="github" href={repository} aria-label={t.github}><Icon name="github" /></a>
+        <a id="lang" data-language-switch data-target-locale={target} href={import.meta.env.BASE_URL + target + "/"}
+          aria-label={t.switchLanguage} lang={target}>{messages[target].languageShortName}</a>
+        <DownloadButton locale={locale} variant="nav" />
+        <button class="menu enhanced" aria-label={t.menu} aria-expanded="false" aria-controls="nav">
+          <Icon name="menu"/><Icon name="close"/>
+        </button>
       </div>
-      <a class="language-switch" data-language-switch data-target-locale={target}
-        href={import.meta.env.BASE_URL + target + "/"} aria-label={t.switchLanguage} lang={target}>
-        {messages[target].languageShortName}
-      </a>
-      <DownloadButton locale={locale} nav />
-    </nav>
+    </div>
   </header>
   <main id="main"><slot /></main>
-  <footer class="footer section-wrap">
-    <a class="brand" href="#"><img src={logo} alt="" width="24" height="24"><span>Catch<span class="brand-dot">.</span></span></a>
-    <div>
-      <a href="#privacy">{t.privacy}</a>
-      <a href={repository}>{t.github}</a>
-      <a href={release ? "#downloads" : repository + "/releases"}>{release ? t.otherVersions : t.releases}</a>
-      <span>{t.concept}</span>
+  <footer>
+    <div class="navwrap">
+      <a class="brand" href="#top"><img src={logo} alt="" width="27" height="27">Catch<span>.</span></a>
+      <div>
+        <a href="#privacy">{t.privacy}</a>
+        <a href={repository + "/blob/main/" + readme}>README</a>
+        <a href={repository}>{t.github}</a>
+        <a href={repository + "/releases"}>{t.releases}</a>
+        {release && <a href="#downloads">{t.otherVersions}</a>}
+      </div>
+      <small>{t.concept}</small>
     </div>
   </footer>
-  <div class="toast" id="toast" role="status"></div>
   <script>
     import { setupSite } from "../scripts/site";
     setupSite();

@@ -2,60 +2,56 @@
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
 import Icon from "./Icon.astro";
-import Highlight from "./Highlight.astro";
-import { demoConversations } from "../scripts/demo-data";
+import Modal from "./Modal.astro";
+import { demoConversations, originalCitation, searchConversations } from "../scripts/demo-data";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
-const modes = ["search","files","prompts"] as const;
-const docs = demoConversations(t);
-const layout = docs.find(doc => doc.id === "layout")!;
+const records = demoConversations(t);
+const initial = searchConversations(records, t.demoSearch);
 ---
-<section class="section-wrap work" id="find">
-  <h2>{t.findFirst}<span>{t.findAccent}</span></h2>
-  <p>{t.findBody}</p>
-  <div class="switches" role="group" aria-label={t.modes}>
-    {modes.map((mode, i) => <label>
-      <input type="radio" name="mode" id={"tab-"+mode} value={mode} checked={i===0} />{t[mode]}
-    </label>)}
+<section id="find" class="block split">
+  <div class="words">
+    <div class="kicker"><Icon name="search"/>{t.tabsSearch}</div>
+    <h2>{t.findFirst}<br/><span>{t.findAccent}</span></h2>
+    <p>{t.findBody}</p>
+    <div class="try enhanced">{t.trySearch}
+      {[t.demoSearch,t.login,t.poster,t.export].map(q=><button data-query={q}>{q}</button>)}
+    </div>
   </div>
-  <div class="searchstage">
-    <div class="beam"></div>
-    <div class="example query">
-      <label class="field">
-        <Icon name="search"/>
-        <input id="demo-query" type="search" readonly aria-label={t.searchLabel} value={t.demoSearch} autocomplete="off"/>
-        <small>{t.searchExample}</small>
-      </label>
-      <div id="demo-results" aria-live="polite">
-        {docs.map(doc => <article class="result" data-result={doc.id} hidden={doc.id!=="layout"}>
-          <div class="by">{doc.agent === "Codex" ? <span class="agent-ring"/> : <b>✳</b>}{doc.agent} <i>·</i> {t.project}</div>
-          <p>“<span>{doc.id==="layout" ? <Highlight text={doc.text} match={doc.match}/> : doc.text}</span>”</p>
-          {doc.id==="layout"
-            ? <button class="ref" type="button" data-file><Icon name="doc"/> {doc.changedFile} <Icon name="arrow"/></button>
-            : <a class="ref" href="#library" data-doc={doc.id}><Icon name="doc"/>{doc.file}<Icon name="arrow"/></a>}
-        </article>)}
-        <p class="result empty-result" hidden>{t.empty}</p>
-      </div>
+  <div class="searchui panel">
+    <div class="searchbox">
+      <Icon name="search"/>
+      <input id="query" type="search" value={t.demoSearch} maxlength="80" autocomplete="off" spellcheck="false"
+        aria-label={t.searchLabel} placeholder={t.searchLabel} readonly />
+      <button id="clear" class="enhanced" aria-label={t.clear}><Icon name="close"/></button>
     </div>
-    <div class="example file">
-      <div class="field"><Icon name="doc"/> {layout.changedFile} <small>{t.fileExample}</small></div>
-      <div class="result">
-        <div class="by"><span class="agent-ring"/>Codex <i>·</i> {t.originalPrompt}</div>
-        <p>“{t.layoutPrompt}”</p>
-        <a class="ref" href="#library" data-doc="layout">{t.readSource}<Icon name="arrow"/></a>
-      </div>
-    </div>
-    <div class="example prompt">
-      <div class="field"><Icon name="bookmark"/>{t.promptsTitle}<small>{t.example}</small></div>
-      <div class="result">
-        <div class="by">{t.copyTitle}</div>
-        <p>“{t.copyPrompt}”</p>
-        <div class="prompt-actions">
-          <a class="ref" href="#library" data-doc="copy"><Icon name="doc"/>{t.copyDoc}<Icon name="arrow"/></a>
-          <button data-copy={t.copyPrompt}>{t.copy}</button>
-        </div>
-      </div>
+    <div class="meta">{t.exampleTitle}<span id="count" aria-live="polite">{initial.length} {t.results}</span></div>
+    <div id="results">
+      {records.map(entry=><button class="result" data-source={entry.id} disabled
+          hidden={!initial.some(hit=>hit.id===entry.id)}>
+        <strong><Icon name={entry.icon}/>{entry.name}<small>{entry.date}<Icon name="next" /></small></strong>
+        <span class="snip">{entry.text}</span>
+      </button>)}
+      <div class="empty" hidden>{t.empty}<button data-query={t.demoSearch}>{t.restore}</button></div>
     </div>
   </div>
 </section>
+<Modal id="record" locale={locale} title={t.exampleTitle}>
+  {records.map(entry=>{
+    const related=records.find(item=>item.id===entry.related);
+    return <div class="sheet" data-record={entry.id} hidden>
+      <div class="by"><Icon name={entry.icon}/>{entry.name}<small>{entry.date}</small></div>
+      <h3 tabindex="-1">{entry.title}</h3>
+      <div class="line">
+        <small>{entry.icon==="file" ? t.fileContent : t.user}{entry.id==="original" && " · "+originalCitation(t)}</small>
+        {entry.text}
+      </div>
+      {entry.icon!=="file" && <small>{entry.name}</small>}
+      <p>{entry.reply}</p>
+      {related && <button class="link" data-source={related.id}>
+        {related.icon==="file" ? t.readDoc+" · "+related.name : t.source}<Icon name="out"/>
+      </button>}
+    </div>
+  })}
+</Modal>

@@ -1,0 +1,454 @@
+@media (max-width: 700px) {
+  :root {
+    --nav: 64px;
+    --wide: 90%;
+  }
+  .hero {
+    --intro: 113px;
+    --media: min(87vw, 410px);
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand img {
+    margin-right: 8px;
+  }
+  .tools .github {
+    display: none;
+  }
+  #lang {
+    padding: 6px 0;
+    border: 0;
+    font-size: 14px;
+  }
+  .navwrap .tools {
+    gap: 16px;
+  }
+  .btn.mini {
+    font-size: 13px;
+    min-height: 35px;
+    padding-inline: 13px;
+  }
+
+  .intro {
+    padding-inline: 14px;
+  }
+  .intro h1 {
+    font-size: clamp(42px, 10.9vw, 56px);
+    letter-spacing: -0.038em;
+    line-height: 1.29;
+  }
+  .intro h1 span {
+    display: block;
+  }
+  .intro p {
+    font-size: 16px;
+    width: 100%;
+    max-width: 23em;
+    text-wrap: balance;
+    margin-top: 17px;
+    line-height: 1.78;
+  }
+  :lang(en) .intro h1 {
+    font-size: clamp(40px, 10.3vw, 53px);
+    line-height: 1.15;
+  }
+  :lang(en) .intro p {
+    max-width: 24em;
+    font-size: 15px;
+    text-wrap: pretty;
+  }
+  .buttons {
+    margin-top: 25px;
+    gap: 12px;
+  }
+  .buttons .btn {
+    min-height: 46px;
+    padding-inline: 19px;
+    border-radius: 10px;
+    gap: 8px;
+  }
+  .trust {
+    margin-top: 17px;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .trust > * {
+    gap: 5px;
+  }
+  .trust .ic {
+    width: 14px;
+  }
+  .sky {
+    width: 165vw;
+    height: 130vw;
+    top: calc(342px - 46vw);
+  }
+  .showcase {
+    margin-top: 46px;
+  }
+  .bar {
+    height: 29px;
+    font-size: 12px;
+  }
+  .bar .ic {
+    right: 12px;
+    font-size: 13px;
+  }
+  .dots {
+    left: 13px;
+    gap: 5px;
+  }
+  .dots i {
+    width: 8px;
+    height: 8px;
+  }
+  .photo {
+    aspect-ratio: 380/368;
+  }
+  [data-scene="files"] .photo img {
+    transform: none;
+  }
+  .stage {
+    background: linear-gradient(160deg, #babaff33, #ceceff0a 60%, #bcbcff17);
+  }
+  .monitor {
+    border-radius: 13px;
+  }
+  .notes {
+    display: none;
+  }
+  figcaption {
+    margin-top: 20px;
+  }
+  .tabs {
+    font-size: 14px;
+    gap: 24px;
+  }
+  .tabs .ic {
+    display: none;
+  }
+  figcaption small {
+    font-size: 12px;
+    margin-top: 12px;
+  }
+  .split,
+  .questions {
+    width: 88%;
+    padding-block: 68px;
+  }
+  .words h2,
+  .questions h2,
+  .get h2 {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+  .kicker {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+  .words p {
+    line-height: 1.85;
+  }
+  .link {
+    margin-top: 21px;
+    font-size: 15px;
+  }
+  .try {
+    gap: 6px;
+    line-height: 1.6;
+    font-size: 13px;
+  }
+  .try button {
+    padding: 5px 8px;
+  }
+  .try button:first-of-type {
+    margin-left: 1px;
+  }
+  .searchui,
+  .conversation {
+    padding: 16px;
+    border-radius: 15px;
+  }
+  .conversation .ask {
+    max-width: 92%;
+  }
+  .result strong small,
+  .meta,
+  .chathead small {
+    font-size: 12px;
+  }
+  .result .snip {
+    -webkit-line-clamp: 3;
+  }
+  .privacy img {
+    width: 89%;
+  }
+  summary {
+    padding-block: 18px;
+    font-size: 16px;
+  }
+  .questions p {
+    font-size: 15px;
+  }
+  .get {
+    padding-block: 67px 75px;
+  }
+  .get img {
+    width: 51px;
+    height: 51px;
+    margin-bottom: 23px;
+  }
+  .installers {
+    flex-direction: column;
+    margin-top: 26px;
+  }
+  .installer {
+    width: min(88vw, 370px);
+    font-size: 16px;
+    padding: 14px 18px;
+  }
+  .installer small {
+    display: inline;
+    margin-left: 9px;
+  }
+  .installer > .ic:first-child {
+    font-size: 20px;
+  }
+  .get > small {
+    display: block;
+    font-size: 13px;
+    text-wrap: balance;
+  }
+  footer .navwrap {
+    display: grid;
+    grid-template-columns: auto auto;
+  }
+  footer .navwrap div {
+    grid-row: 2;
+    grid-column: 1/-1;
+    gap: clamp(13px, 5.5vw, 32px);
+  }
+  footer small {
+    text-align: right;
+    font-size: 13px;
+  }
+  .demotext {
+    display: block;
+    padding: 18px;
+  }
+  .demotools {
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .demotext h3 {
+    font-size: 17px;
+  }
+  .demotext p {
+    font-size: 14px;
+    min-height: 48px;
+  }
+  .film {
+    height: auto;
+    aspect-ratio: 380/368;
+    max-height: 45dvh;
+  }
+  .sheet {
+    padding: 18px;
+  }
+  .dialogbar {
+    padding: 8px 11px 8px 16px;
+  }
+  .dialogbar b {
+    font-size: 15px;
+  }
+  :lang(en) .buttons .btn {
+    font-size: 14px;
+    padding-inline: 14px;
+  }
+  :lang(en) .trust {
+    gap: 8px;
+    font-size: 12px;
+  }
+  :lang(en) .trust .ic {
+    display: none;
+  }
+  :lang(en) .tabs {
+    gap: 17px;
+    font-size: 13px;
+  }
+  :lang(en) .tabs button {
+    white-space: normal;
+    line-height: 1.35;
+    padding: 8px 0;
+    min-height: 54px;
+  }
+  :lang(en) .try {
+    flex-wrap: wrap;
+  }
+  :lang(en) .get h2 span {
+    display: block;
+  }
+}
+@media (max-width: 375px) {
+  .navwrap .tools {
+    gap: 12px;
+  }
+  .trust {
+    gap: 9px;
+  }
+  .hero {
+    --intro: 97px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .intro h1 {
+    font-size: 11vw;
+  }
+  .buttons .btn {
+    font-size: 14px;
+    padding-inline: 15px;
+  }
+  .trust {
+    font-size: 12px;
+  }
+  .tabs {
+    gap: 17px;
+    font-size: 13px;
+  }
+  .try {
+    font-size: 12px;
+  }
+  .try button {
+    padding: 4px 6px;
+  }
+  :lang(en) .buttons .btn {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+  :lang(en) .tools .mini {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 840px) {
+  footer .navwrap div {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}
+/* Keep the app identity, search field and highlighted result visible. */
+@media (min-width: 961px) {
+  .note.original {
+    top: 24%;
+  }
+  .note.followup {
+    top: 51%;
+  }
+  .sky {
+    margin-top: -49px;
+  }
+}
+@media (min-width: 961px) and (max-height: 820px) {
+  .hero {
+    --intro: 105px;
+    --media: min(70vw, 905px);
+  }
+  .showcase {
+    margin-top: 40px;
+  }
+  .note {
+    padding: 14px 19px;
+    font-size: 15px;
+  }
+  .note .said {
+    margin-top: 9px;
+    line-height: 1.65;
+  }
+  .note .ref {
+    margin-top: 8px;
+  }
+  .note .by .ic {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .note.original {
+    top: 24%;
+    left: -10vw;
+  }
+  .note .said {
+    font-size: 13px;
+  }
+  .note.followup {
+    top: 52%;
+  }
+  :lang(en) .note.original {
+    top: 23%;
+  }
+  :lang(en) .note.followup {
+    top: 53%;
+  }
+  :lang(en) .note {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .intro p .break {
+    display: block;
+  }
+}
+@media (max-width: 1050px) {
+  .nav-download.btn.mini {
+    max-width: 192px;
+    text-align: center;
+    white-space: normal;
+    padding: 7px 10px;
+  }
+  nav {
+    left: 43%;
+  }
+}
+@media (max-width: 700px) {
+  .buttons .btn {
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .buttons .ghost {
+    flex-shrink: 0;
+  }
+  .brand {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 520px) {
+  .nav-download.btn.mini {
+    width: 35px;
+    min-width: 35px;
+    padding: 0;
+  }
+  .nav-download .ic {
+    display: block !important;
+  }
+  .nav-download span {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .navwrap .tools {
+    gap: 14px;
+  }
+}

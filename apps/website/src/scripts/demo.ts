@@ -1,79 +1,104 @@
 import type { Messages } from "../i18n/messages.ts";
 import { demoConversations, searchConversations } from "./demo-data.ts";
 
-function highlight(span: HTMLElement, text: string, query: string) {
-  const start = text.toLowerCase().indexOf(query.toLowerCase());
-  if (!query || start < 0) {
-    span.textContent = text;
-    return;
-  }
-  const mark = document.createElement("mark");
-  mark.textContent = text.slice(start, start + query.length);
-  span.replaceChildren(text.slice(0, start), mark, text.slice(start + query.length));
+export function ordinaryClick(event: MouseEvent) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
-export function setupDemo(t: Messages): void {
-  const picker = document.querySelector<HTMLSelectElement>(".doc-pick select")!;
-  const radios = [...document.querySelectorAll<HTMLInputElement>('input[name="doc"]')];
-  function select(id: string) {
-    for (const radio of radios) radio.checked = radio.value === id;
-    picker.value = id;
+function highlight(node: HTMLElement, text: string, query: string) {
+  node.replaceChildren();
+  let start = 0;
+  const lower = text.toLowerCase();
+  let index = query ? lower.indexOf(query) : -1;
+  while (index >= 0) {
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(index, index + query.length);
+    node.append(text.slice(start, index), mark);
+    start = index + query.length;
+    index = lower.indexOf(query, start);
   }
-  picker.addEventListener("change", () => select(picker.value));
-  for (const radio of radios) radio.addEventListener("change", () => select(radio.value));
-  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-doc]")) {
-    link.addEventListener("click", () => select(link.dataset.doc!));
-  }
+  node.append(text.slice(start));
+}
 
-  const files = document.querySelector<HTMLInputElement>("#tab-files")!;
-  document.querySelector("[data-file]")!.addEventListener("click", () => {
-    files.checked = true;
-    files.focus({ preventScroll: true });
-  });
-  const query = document.querySelector<HTMLInputElement>("#demo-query")!;
-  query.readOnly = false;
+function setupSearch(t: Messages) {
   const records = demoConversations(t);
-  const empty = document.querySelector<HTMLElement>(".empty-result")!;
-  function render() {
-    const results = searchConversations(records, query.value);
-    empty.hidden = results.length !== 0;
-    for (const doc of records) {
-      const row = document.querySelector<HTMLElement>(`[data-result="${doc.id}"]`)!;
-      row.hidden = !results.includes(doc);
-      if (!row.hidden) highlight(row.querySelector("p span")!, doc.text, query.value.trim());
+  const input = document.querySelector<HTMLInputElement>("#query")!;
+  const clear = document.querySelector<HTMLButtonElement>("#clear")!;
+  const results = document.querySelector<HTMLElement>("#results")!;
+  const buttons = results.querySelectorAll<HTMLButtonElement>(".result");
+  const choices = document.querySelectorAll<HTMLButtonElement>(".try button");
+  input.readOnly = false;
+  const search = () => {
+    const q = input.value.trim().toLowerCase();
+    const hits = searchConversations(records, q);
+    document.querySelector("#count")!.textContent =
+      hits.length + " " + (hits.length === 1 ? t.result : t.results);
+    results.querySelector<HTMLElement>(".empty")!.hidden = hits.length > 0;
+    clear.hidden = !input.value;
+    for (const b of choices) b.setAttribute("aria-pressed", String(b.dataset.query!.toLowerCase() === q));
+    for (const button of buttons) {
+      const hit = hits.find((entry) => entry.id === button.dataset.source);
+      button.disabled = false;
+      button.hidden = !hit;
+      if (hit) highlight(button.querySelector<HTMLElement>(".snip")!, hit.snippet, q);
     }
+  };
+  const setQuery = (query: string) => {
+    input.value = query;
+    search();
+    input.focus({ preventScroll: true });
+    input.select();
+  };
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-query]")) {
+    b.addEventListener("click", () => setQuery(b.dataset.query!));
   }
-  query.addEventListener("input", render);
-  render();
+  clear.addEventListener("click", () => setQuery(""));
+  input.addEventListener("input", search);
+  document.querySelector("#find")!.addEventListener("keydown", (event) => {
+    if (!(event instanceof KeyboardEvent) || event.isComposing) return;
+    const visible = Array.from(buttons).filter((b) => !b.hidden);
+    const pos = visible.findIndex((b) => b === event.target);
+    if (pos < 0 && event.target !== input) return;
+    if (event.key === "Enter" && pos === -1) visible[0]?.click();
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const dest = pos + (event.key === "ArrowDown" ? 1 : -1);
+      if (dest < 0) input.focus();
+      else visible[dest]?.focus();
+    }
+  });
+  search();
 }
 
-// The full example stays readable until the visitor chooses to replay it.
-export function setupPlayback(t: Messages): void {
-  const button = document.querySelector<HTMLButtonElement>(".hero-actions button")!;
-  const example = document.querySelector<HTMLElement>(".handoff")!;
-  const stages = [".saved", ".bridge", ".recall", ".answer", ".cite"].map((selector) =>
-    example.querySelector<HTMLElement>(selector)!,
-  );
-  let timers: ReturnType<typeof setTimeout>[] = [];
-  function stop() {
-    for (const timer of timers) clearTimeout(timer);
-    timers = [];
-    for (const stage of stages) delete stage.dataset.waiting;
-    example.classList.remove("playing");
-    button.setAttribute("aria-pressed", "false");
-    button.querySelector("span")!.textContent = t.explore;
+export function setupDemo(t: Messages) {
+  setupSearch(t);
+  const record = document.querySelector<HTMLDialogElement>("#record")!;
+  for (const trigger of document.querySelectorAll<HTMLElement>("[data-source]")) {
+    trigger.onclick = (e) => {
+      if (!ordinaryClick(e)) return;
+      e.preventDefault();
+      for (const panel of record.querySelectorAll<HTMLElement>("[data-record]")) {
+        panel.hidden = panel.dataset.record !== trigger.dataset.source;
+      }
+      if (!record.open) record.showModal();
+      record.querySelector<HTMLElement>(".sheet:not([hidden]) h3")!.focus({ preventScroll: true });
+      record.querySelector(".content")!.scrollTop = 0;
+    };
   }
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    if (timers.length) return stop();
-    button.setAttribute("aria-pressed", "true");
-    button.querySelector("span")!.textContent = t.stop;
-    example.classList.add("playing");
-    const delays = [1700, 2700, 3500, 5100, 6200];
-    stages.forEach((stage, index) => {
-      stage.dataset.waiting = "";
-      timers.push(setTimeout(() => delete stage.dataset.waiting, delays[index]));
-    });
-    timers.push(setTimeout(stop, 8000));
+  const guide = document.querySelector<HTMLDialogElement>("#guide")!;
+  const status = guide.querySelector('[role="status"]')!;
+  document.querySelector<HTMLElement>("[data-guide]")!.onclick = (e) => {
+    if (!ordinaryClick(e)) return;
+    e.preventDefault();
+    status.textContent = "";
+    guide.showModal();
+  };
+  guide.querySelector("[data-copy]")!.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(t.samplePrompt);
+      status.textContent = t.copySuccess;
+    } catch {
+      status.textContent = t.copyFailure;
+    }
   });
 }

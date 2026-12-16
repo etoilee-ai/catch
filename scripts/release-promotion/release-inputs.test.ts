@@ -60,7 +60,7 @@ function resolve(changes: NodeJS.ProcessEnv = {}) {
           if (process.env.TEST_MANUAL) throw new Error("Manual notes must not call the model");
           const body = JSON.parse(init.body);
           if (body.store !== false || body.model !== "fixture-model") throw new Error("Invalid Responses request");
-          const summary = {items:[{title:"更新重试",text:"修复更新检查与重试，保留 $HOME 和 ` +
+          const summary = {items:[{title:"更新重试",titleEn:"Retry updates",textEn:"Retry after a failure.",text:"修复更新检查与重试，保留 $HOME 和 ` +
           "`code`" +
           ` 字面内容。",commits:[process.env.TEST_INVALID ? "unknown" : process.env.GITHUB_SHA]}],excluded:[]};
           if (process.env.TEST_EXCLUDED) { summary.items = []; summary.excluded = [{sha:process.env.GITHUB_SHA,reason:"仅调整测试和构建流程，没有用户可见改动"}]; }
@@ -111,7 +111,7 @@ function resolve(changes: NodeJS.ProcessEnv = {}) {
   }
 }
 
-test("the scheduled entry point freezes the next patch and Chinese grouped notes for all downstream jobs", () => {
+test("the scheduled entry point freezes the next patch and bilingual grouped notes for all downstream jobs", () => {
   const result = resolve();
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.plan.version, "0.1.9");
@@ -125,6 +125,9 @@ test("the scheduled entry point freezes the next patch and Chinese grouped notes
   assert.match(result.environment, /CATCH_RELEASE_VERSION<<[^\n]+\n0\.1\.9\n/u);
   assert.ok(result.environment.includes("$HOME 和 \\`code\\` 字面内容"));
   assert.match(result.plan.notes, /\*\*更新重试\*\*/u);
+  assert.ok(result.plan.notes.includes("### English\n\n- **Retry updates**"));
+  assert.ok(result.environment.includes(result.plan.notes));
+  assert.ok(result.output.includes(result.plan.notes));
   assert.equal(result.plan.evidence.summary.items[0].title, "更新重试");
   assert.ok(result.calls.some((call) => call.includes(`v0.1.7..${source.sha}`)));
   const retry = resolve({

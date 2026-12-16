@@ -63,12 +63,17 @@ nothing else in the update chain changes.
 ## Release notes evidence
 
 Both platforms consume the same sealed Markdown notes. The schema-2 release inputs bind their notes,
-source SHA, baseline tag, version and source mapping with a digest. Prompt version 2 adds a required
-Chinese `title` to each item alongside `text` and `commits`; the renderer escapes authored inline
-syntax and emphasizes only that title. Prompt-version-1 evidence retains its original plain items
-and optional comparison footer when restored. The prompt version selects validation of the sealed
-format; new model calls always require version 2. Manual notes retain their original text. This
-changes neither the updater feed contract nor the policy that a rerun reuses its exact sealed notes.
+source SHA, baseline tag, version and source mapping with a digest. Prompt version 3 requires a Simplified Chinese
+title and description (`title`, `text`) and an English translation (`titleEn`, `textEn`) for each
+shared set of commits. The renderer escapes inline syntax and emphasizes only the titles.
+GitHub Releases and older clients display both sections. Updated clients select a section by
+interface language at render time, with English as the fallback. Manual notes can opt in with
+the [same Markdown headings](../release.md#自动更新说明).
+
+Reruns restore the exact sealed notes. Prompt version 1 retains plain Chinese items and an
+optional comparison footer. Version 2 keeps Chinese titles and descriptions. Releases without
+commits have no model metadata, so both the original and bilingual empty summaries are valid.
+The updater feed still uses one Markdown string.
 
 ## Consequences
 

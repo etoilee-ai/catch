@@ -61,17 +61,33 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Restore Windows Rust dependencies
+      # Both the cache key and cargo fetch invoke rustup. Only one can install the toolchain.
+      - name: Initialize the pinned Rust toolchain
+        run: rustc -vV
+      - name: Restore Windows Rust dependencies and fetch crate sources
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           CACHE_INPUTS: ${{ hashFiles('Cargo.lock', '**/Cargo.toml', 'rust-toolchain.toml', '.cargo/**') }}
-        run: node scripts/windows-rust-cache.ts restore
+        run: |
+          # The archive only touches target/. Cargo can populate its registry in parallel.
+          node scripts/windows-rust-cache.ts restore &
+          restore=$!
+          unset GH_TOKEN
+          cargo fetch --locked --target x86_64-pc-windows-msvc || echo "::warning::Cargo will retry required downloads during the build"
+          wait "$restore"
       - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
         with:
           tool: cargo-nextest
-      - name: Test the desktop shell
-        run: cargo nextest run -p catch-desktop --locked
-      - run: pnpm install --frozen-lockfile
+      - name: Test the desktop shell and install frontend dependencies
+        shell: bash
+        run: |
+          pnpm install --frozen-lockfile &
+          install=$!
+          status=0
+          cargo nextest run -p catch-desktop --locked || status=$?
+          wait "$install"
+          exit "$status"
       - name: Bundle the agents under Git Bash as in Nightly
         shell: bash
         run: pnpm agents:bundle
@@ -79,7 +95,7 @@ jobs:
         shell: pwsh
         run: |
           $config = Join-Path $env:RUNNER_TEMP 'catch-windows-ci.json'
-          '{"bundle":{"windows":{"nsis":{"compression":"zlib"}}}}' | Set-Content -LiteralPath $config -Encoding utf8
+          '{"bundle":{"windows":{"nsis":{"compression":"none"}}}}' | Set-Content -LiteralPath $config -Encoding utf8
           pnpm tauri build --debug --bundles nsis --config $config
       - name: Build the external offline ACP peer
         run: |

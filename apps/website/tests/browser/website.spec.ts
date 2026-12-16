@@ -6,7 +6,7 @@ test("root follows browser Chinese variants while explicit language URLs stay pu
   await page.goto("/catch/?source=test#find");
   await expect(page).toHaveURL(/\/catch\/zh\/\?source=test#find$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
-  await expect(page.getByRole("heading", { name: "还记得哪一句？" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /只记得四个字/ })).toBeVisible();
   await page.goto("/catch/en/");
   await expect(page).toHaveURL(/\/catch\/en\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -43,99 +43,155 @@ test("browser defaults and manual links work when site storage is blocked", asyn
 });
 
 for (const locale of ["zh", "en"] as const) {
-  test(`${locale} follows a Skill citation to the exact library entry`, async ({ page }) => {
-    await page.goto(`/catch/${locale}/`);
-    await expect(page.locator("h1")).toContainText(locale === "zh" ? "不用从头讲" : "Keep the context");
-    await expect(page.locator(".brand img").first()).toHaveJSProperty("naturalWidth", 128);
-    await page.locator(".tree-item").last().click();
-    await expect(page.locator('[data-page="copy"]')).toBeVisible();
-    const play = page.locator(".hero-actions button");
-    await play.click();
-    await expect(play).toHaveAttribute("aria-pressed", "true");
-    await play.click();
-    await expect(play).toHaveAttribute("aria-pressed", "false");
-    const guide =
-      locale === "zh" ? "README.zh-CN.md#markdown-会话库与-skill" : "README.md#markdown-and-skill";
-    await expect(page.locator("#agents .agent-copy a")).toHaveAttribute(
-      "href",
-      `https://github.com/etoilee-ai/catch/blob/main/${guide}`,
-    );
-    await page.locator(".cite").click();
-    await expect(page).toHaveURL(/#library$/);
-    await expect(page.locator(".pagebody:visible .line")).toHaveText(
-      await page.locator(".cite .line").innerText(),
-    );
-    await expect(page.locator('[data-page="home"]')).toBeVisible();
-    await expect(page.locator(".pagebody:visible mark")).toHaveText(
-      await page.locator(".handoff mark").innerText(),
-    );
-  });
+  const zh = locale === "zh";
+  const path = "/catch/" + locale + "/";
+  const decision = zh ? "点下载时再登录" : "sign in when they download";
+  const citation = zh ? "首次下载.md · 第 11 行" : "Download.md · Line 11";
+  test(
+    locale + " traces the same decision from the hero, Skill example and related document",
+    async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator("h1")).toContainText(zh ? "不用从头讲" : "Keep going");
+      await expect(page.locator(".brand img").first()).toHaveJSProperty("naturalWidth", 128);
+      const box = page.locator("#record");
+      for (const link of [".note.followup", "#agents .ref"]) {
+        await expect(page.locator(link)).toContainText(citation);
+        await page.locator(link).click();
+        await expect(box.locator(".sheet:visible .line")).toContainText(citation);
+        await expect(box.locator(".sheet:visible .line")).toContainText(decision);
+        await box.locator('[data-source="doc"]').click();
+        await expect(box.locator('[data-record="doc"] .by')).toContainText(zh ? "登录时机.md" : "Sign-in.md");
+        await box.locator('[data-source="original"]:visible').click();
+        await expect(box.locator('[data-record="original"]')).toBeVisible();
+        await page.keyboard.press("Escape");
+      }
+      await page.locator("[data-guide]").click();
+      const guide = page.locator("#guide");
+      await expect(guide).toBeVisible();
+      const anchor = zh ? "README.zh-CN.md#markdown-会话库与-skill" : "README.md#markdown-and-skill";
+      await expect(guide.locator("a")).toHaveAttribute(
+        "href",
+        "https://github.com/etoilee-ai/catch/blob/main/" + anchor,
+      );
+      await expect(guide.locator("[data-copy]")).toBeVisible();
+      await guide.locator("[data-close]").click();
+      await expect(guide).toBeHidden();
+    },
+  );
 
-  test(`${locale} searches only examples and opens the original prompt`, async ({ page }) => {
+  test(locale + " searches the local examples and opens a source with the keyboard", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`/catch/${locale}/`);
-    const results = page.locator("#demo-results article:visible");
-    await expect(results).toHaveCount(1);
-    await expect(results.locator("mark")).toBeVisible();
-    await results
-      .getByRole("button", { name: locale === "zh" ? "首页文案.md" : "Homepage copy.md" })
-      .press("Enter");
-    await expect(page.locator("#tab-files")).toBeChecked();
-    await page.locator(".file .ref").click();
-    await expect(page.locator('[data-page="layout"]')).toBeVisible();
-    await page.locator(".switches label").first().click();
-    const query = page.locator("#demo-query");
-    await query.fill("<img src=x onerror=alert(1)>");
-    await expect(results).toHaveCount(0);
-    await expect(page.locator(".empty-result")).toBeVisible();
-    await expect(page.locator("#demo-results img")).toHaveCount(0);
-    await query.fill("");
+    await page.goto(path);
+    const results = page.locator(".result:visible");
     await expect(results).toHaveCount(3);
-    await page.locator("#tab-search").press("ArrowRight");
-    await page.locator("#tab-files").press("ArrowRight");
-    await expect(page.locator("#tab-prompts")).toBeChecked();
-    await expect(page.locator(".prompt button")).toBeVisible();
-    await page.locator(".prompt .ref").click();
-    await expect(page.locator('[data-page="copy"]')).toBeVisible();
+    await expect(results.locator("mark")).toHaveCount(3);
+    const input = page.locator("#query");
+    await input.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await page.locator('#record [data-record="doc"] .link').click();
+    await expect(page.locator("#record .sheet:visible .line")).toContainText(decision);
+    await page.keyboard.press("Escape");
+    await input.fill("<img src=x onerror=alert(1)>");
+    await expect(results).toHaveCount(0);
+    await expect(page.locator(".empty")).toBeVisible();
+    await expect(page.locator("#results img")).toHaveCount(0);
+    await page.locator(".empty button").click();
+    await expect(results).toHaveCount(3);
+    await page.locator("#clear").click();
+    await expect(results).toHaveCount(6);
+    await page.locator(".try button").last().click();
+    await expect(results).toHaveCount(2);
     await page.locator("summary").first().click();
     await expect(page.locator("details").first()).toHaveAttribute("open", "");
     expect(errors).toEqual([]);
   });
 
-  test(`${locale} mobile picker, files and citations stay in sync`, async ({ page }) => {
-    await page.goto(`/catch/${locale}/`);
-    for (const width of [320, 390, 700]) {
-      await page.setViewportSize({ width, height: 844 });
-      await expect(page.locator("[data-language-switch]")).toBeVisible();
-      const picker = page.locator(".doc-pick select");
-      await picker.selectOption("copy");
-      await expect(page.locator('[data-page="copy"]')).toBeVisible();
-      await page.locator(".cite").click();
-      await expect(picker).toHaveValue("home");
-      await expect(page.locator("#demo-query")).toBeVisible();
-      await expect
-        .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
-        .toBeLessThanOrEqual(0);
+  test(locale + " changes screenshots, zooms and navigates the full-size gallery", async ({ page }) => {
+    await page.goto(path);
+    for (const scene of ["conversation", "files", "search"]) {
+      await page.locator('[data-tab="' + scene + '"]').click();
+      const image = page.locator(".monitor img");
+      await expect(image).toHaveAttribute("src", "/catch/screens/" + locale + "-" + scene + ".webp");
+      await expect(image).toHaveJSProperty("naturalWidth", 2120);
     }
+    await page.locator(".monitor").click();
+    await page.locator("#gallery .fit").click();
+    const viewer = page.locator(".viewer");
+    await expect(viewer).toHaveClass(/enlarged/);
+    await expect(viewer).toBeFocused();
+    const start = await viewer.evaluate((el) => el.scrollLeft);
+    await page.keyboard.press("ArrowLeft");
+    await expect.poll(() => viewer.evaluate((el) => el.scrollLeft)).toBeLessThan(start);
+    await expect(viewer.locator("img")).toHaveAttribute("src", /search.webp$/);
+    await expect(viewer).toHaveClass(/enlarged/);
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => viewer.evaluate((el) => el.scrollLeft)).toBe(start);
+    await page.locator("#gallery .fit").press("ArrowLeft");
+    await expect(page.locator(".viewer img")).toHaveAttribute("src", /files.webp$/);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
+
+  test(
+    locale + " mobile layout keeps localized images, navigation, search and source links usable",
+    async ({ page }) => {
+      await page.goto(path);
+      for (const width of [320, 390, 700, 768, 1024]) {
+        await page.setViewportSize({ width, height: 844 });
+        await expect(page.locator("[data-language-switch]")).toBeVisible();
+        await expect(page.locator("#query")).toBeVisible();
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
+          .toBeLessThanOrEqual(0);
+        await expect
+          .poll(() => page.locator(".monitor img").evaluate((el: HTMLImageElement) => el.currentSrc))
+          .toContain(locale + (width <= 700 ? "-search-m.webp" : "-search.webp"));
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.locator(".menu").press("Enter");
+      await expect(page.locator("nav a").first()).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(page.locator(".menu")).toBeFocused();
+      await page.locator(".menu").click();
+      await page.locator('nav a[href="#agents"]').click();
+      await expect(page).toHaveURL(/#agents$/);
+      await expect(page.locator("nav")).toBeHidden();
+      await page.locator("#agents .ref").click();
+      await expect(page.locator("#record .sheet:visible .line")).toContainText(decision);
+    },
+  );
 }
 
-test("replaying a handoff reveals the source and returns to the full example", async ({ page }) => {
-  await page.clock.install();
+test("the walkthrough pauses, advances, replays and stops on close", async ({ page }) => {
   await page.goto("/catch/zh/");
-  const play = page.locator(".hero-actions button");
-  const citation = page.locator(".hero .cite");
-  await expect(citation).toBeVisible();
+  await page.locator("[data-demo]").click();
+  const demo = page.locator("#demo");
+  const play = demo.locator("[data-play]");
+  await expect(demo.locator("img")).toHaveAttribute("src", /conversation.webp$/);
   await play.click();
-  await expect(citation).toBeHidden();
-  await page.clock.fastForward(4000);
-  await expect(page.locator(".recall")).toBeVisible();
-  await expect(citation).toBeHidden();
-  await page.clock.fastForward(5000);
-  await expect(citation).toBeVisible();
-  await expect(play).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator(".handoff [data-waiting]")).toHaveCount(0);
+  await expect(play).toHaveAccessibleName("播放");
+  await play.click();
+  await expect(play).toHaveAccessibleName("暂停");
+  await demo.locator(".meter").evaluate((el) => el.getAnimations()[0].finish());
+  await expect(demo.locator("img")).toHaveAttribute("src", /search.webp$/);
+  await demo.locator("[data-next]").click();
+  await expect(demo.locator("img")).toHaveAttribute("src", /files.webp$/);
+  await expect(play).toHaveAccessibleName("重新播放");
+  await play.click();
+  await expect(demo.locator("img")).toHaveAttribute("src", /conversation.webp$/);
+  await demo.locator("[data-close]").click();
+  await expect(demo).toBeHidden();
+  await expect.poll(() => demo.locator(".meter").evaluate((el) => el.getAnimations().length)).toBe(0);
+});
+
+test("reduced motion leaves the walkthrough under manual control", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/catch/en/");
+  await page.locator("[data-demo]").click();
+  await expect(page.locator("#demo [data-play]")).toBeHidden();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#demo img")).toHaveAttribute("src", /search.webp$/);
 });
 
 test("both translated pages remain readable without JavaScript", async ({ browser }) => {
@@ -144,16 +200,20 @@ test("both translated pages remain readable without JavaScript", async ({ browse
   await page.setViewportSize({ width: 320, height: 790 });
   await page.goto("/catch/");
   await page.locator('a[lang="en"]').click();
-  await expect(page.locator(".doc-pick")).toBeHidden();
-  await expect(page.locator(".hero-actions button")).toBeHidden();
-  await expect(page.locator(".hero .cite")).toBeVisible();
-  await expect(page.locator(".pagebody:visible")).toHaveCount(1);
-  await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator("#find h2")).toBeVisible();
-  await expect(page.locator(".nav-download")).toHaveAttribute("href", "https://github.com/etoilee-ai/catch");
-  await expect(page.locator('a[href*="/releases/download/"]')).toHaveCount(0);
-  await page.getByRole("link", { name: "Switch to Chinese" }).click();
-  await expect(page).toHaveURL(/\/catch\/zh\/$/);
+  for (const locale of ["en", "zh"]) {
+    await expect(page.locator("html")).toHaveAttribute("lang", locale === "en" ? "en" : "zh-CN");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("[data-demo]")).toBeHidden();
+    await expect(page.locator(".tabs")).toBeHidden();
+    await expect(page.locator(".result:visible")).toHaveCount(3);
+    await expect(page.locator("#agents .ref")).toBeVisible();
+    await expect(page.locator(".nav-download")).toHaveAttribute(
+      "href",
+      "https://github.com/etoilee-ai/catch",
+    );
+    await expect(page.locator('a[href*="/releases/download/"]')).toHaveCount(0);
+    if (locale === "en") await page.getByRole("link", { name: "Switch to Chinese" }).click();
+  }
   await context.close();
 });
 

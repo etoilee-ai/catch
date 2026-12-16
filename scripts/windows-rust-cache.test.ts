@@ -25,6 +25,17 @@ const seed = {
   head_sha: source.head_sha,
 };
 
+test("main refreshes the Windows archive when a hashed Cargo input changes", () => {
+  const producer = readFileSync(new URL(`../${seed.path}`, import.meta.url), "utf8");
+  const push = producer.split("\n  push:\n")[1]?.split(/\n  \w/u)[0];
+  assert.ok(push, "Refresh Windows dependencies on push (docs/testing.md#windows-validation)");
+  assert.match(push, /branches: \[main\]/u);
+  const inputs = producer.match(/hashFiles\((.+)\)/u)?.[1];
+  assert.ok(inputs);
+  const paths = [...push.matchAll(/^      - (.+)$/gmu)].map((match) => match[1].replaceAll('"', ""));
+  assert.deepEqual(paths.sort(), [...inputs.matchAll(/'([^']+)'/gu)].map((match) => match[1]).sort());
+});
+
 test("the Windows archive warms the installer and smoke peer with matching Cargo inputs", () => {
   const producer = readFileSync(new URL(`../${seed.path}`, import.meta.url), "utf8");
   const consumer = readFileSync(
@@ -37,6 +48,14 @@ test("the Windows archive warms the installer and smoke peer with matching Cargo
     assert.ok(expected, `Missing ${key} in Windows validation (docs/testing.md#windows-validation)`);
     assert.equal(producer.match(setting)?.[1], expected, `Mismatched Windows archive input ${key}`);
   }
+  const desktop = consumer.split("\n  desktop-windows:\n")[1];
+  const toolchain = desktop.indexOf("rustc -vV");
+  assert.ok(
+    toolchain >= 0 &&
+      toolchain < desktop.indexOf("node scripts/windows-rust-cache.ts restore") &&
+      toolchain < desktop.indexOf("cargo fetch --locked"),
+    "Install the pinned toolchain before restore and fetch can race rustup on a fresh Windows runner",
+  );
   const peer = consumer.match(/cargo build .+--bin catch-fake-acp-agent/u)?.[0];
   assert.ok(peer);
   const archive = producer.indexOf("node scripts/windows-rust-cache.ts archive");
