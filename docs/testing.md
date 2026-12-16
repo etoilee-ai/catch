@@ -121,6 +121,17 @@ PR, main or merge-group CI. Keep the existing lightweight packaged-adapter start
 For a Windows-sensitive change, run manual validation when needed and fix failures without making
 the full Windows suite a routine merge gate.
 
+Choose `core`, `installer` or `all` in **Windows validation**. Core runs can reuse a successful
+build on the same branch or on main. For installer checks, run **Windows Rust dependency archive**
+on main after a toolchain or dependency change to refresh the weekly archive early. The seed
+and manual build must use the same Cargo settings. The archive includes third-party dependencies
+for desktop tests, the Dev package and the offline ACP peer. A missing archive falls back to
+a cold build.
+
+The manual workflow uses the `windows-ci` nextest profile. It reports slow tests once a minute
+and terminates a test after three minutes. Compare Cargo's `Finished` line and nextest's
+`Summary` separately, and check for a cache hit before comparing build times.
+
 The manual installer job checks Markdown retention on an ephemeral hosted Windows desktop.
 It requires unused Dev profile directories, opens the two installed app exports in Vim after
 exit and silent uninstall, then reinstalls and checks the initially clear data deletion box.

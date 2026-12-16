@@ -17,10 +17,11 @@ jobs:
     name: Publish Windows Rust dependencies
     if: github.ref == 'refs/heads/main'
     runs-on: windows-2025
-    timeout-minutes: 15
+    timeout-minutes: 60
     env:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -45,6 +46,9 @@ jobs:
         run: pnpm install --frozen-lockfile
       - if: steps.cache.outputs.seed-name != ''
         run: pnpm tauri build --debug --no-bundle
+      # The smoke peer resolves a different set of dependency features from the desktop.
+      - if: steps.cache.outputs.seed-name != ''
+        run: cargo build --locked -p catch-dev-server --bin catch-fake-acp-agent
       - if: steps.cache.outputs.seed-name != ''
         run: node scripts/windows-rust-cache.ts archive
       - if: steps.cache.outputs.seed-name != ''

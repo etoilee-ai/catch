@@ -25,6 +25,27 @@ const seed = {
   head_sha: source.head_sha,
 };
 
+test("the Windows archive warms the installer and smoke peer with matching Cargo inputs", () => {
+  const producer = readFileSync(new URL(`../${seed.path}`, import.meta.url), "utf8");
+  const consumer = readFileSync(
+    new URL("../.github/workflows/windows-validation.yml", import.meta.url),
+    "utf8",
+  );
+  for (const key of ["CACHE_INPUTS", "CARGO_INCREMENTAL", "CARGO_PROFILE_DEV_DEBUG"]) {
+    const setting = new RegExp(`^ +${key}: (.+)$`, "mu");
+    const expected = consumer.match(setting)?.[1];
+    assert.ok(expected, `Missing ${key} in Windows validation (docs/testing.md#windows-validation)`);
+    assert.equal(producer.match(setting)?.[1], expected, `Mismatched Windows archive input ${key}`);
+  }
+  const peer = consumer.match(/cargo build .+--bin catch-fake-acp-agent/u)?.[0];
+  assert.ok(peer);
+  const archive = producer.indexOf("node scripts/windows-rust-cache.ts archive");
+  assert.ok(
+    archive > 0 && producer.slice(0, archive).includes(peer),
+    "Build the smoke peer before archiving",
+  );
+});
+
 test("Windows dependencies come from an exact match from the successful main seed workflow", async () => {
   const locations: string[] = [];
   const result = await findCache(

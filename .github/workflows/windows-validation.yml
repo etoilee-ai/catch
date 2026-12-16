@@ -14,29 +14,38 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  # Keep the Dev profile and its assertions without writing PDBs for every test binary.
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  NEXTEST_PROFILE: windows-ci
 
 jobs:
   core-tests:
     name: core tests (windows-latest)
     if: inputs.scope != 'installer'
     runs-on: windows-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          # Actions isolates branch writes so a manual recheck can reuse its own dependencies.
+          save-if: ${{ github.ref_type == 'branch' }}
       - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
         with:
           tool: cargo-nextest
-      # The desktop shell has its own job; core changes are tested without building it.
-      - run: cargo nextest run --workspace --exclude catch-desktop --locked --no-fail-fast
+      - name: Run core tests with temporary stores on the runner workspace drive
+        env:
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
+        run: cargo nextest run --workspace --exclude catch-desktop --locked --no-fail-fast
 
   desktop-windows:
     name: desktop build (Windows)
     if: inputs.scope != 'core'
     runs-on: windows-2025
+    timeout-minutes: 60
     permissions:
       contents: read
       actions: read
@@ -92,6 +101,7 @@ jobs:
     needs: desktop-windows
     # WebView recovery uses UI Automation in an interactive GitHub-hosted desktop session.
     runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - name: Require the build's installer artifact
         if: needs.desktop-windows.outputs.installer-id == ''
