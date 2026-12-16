@@ -1,6 +1,0 @@
----
-interface Props { text: string; match: string }
-const { text, match } = Astro.props;
-const [before, after] = text.split(match);
----
-{before}<mark>{match}</mark>{after}

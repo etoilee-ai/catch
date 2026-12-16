@@ -1,0 +1,59 @@
+---
+import Icon from "./Icon.astro";
+import Modal from "./Modal.astro";
+import { messages } from "../i18n/messages";
+import type { Locale } from "../i18n/locale";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+const screens = [
+  { scene:"search", icon:"search", label:t.tabsSearch, alt:t.altSearch, title:t.searchTitle, body:t.searchBody },
+  { scene:"conversation", icon:"library", label:t.tabsConversation, alt:t.altConversation, title:t.planTitle, body:t.planBody },
+  { scene:"files", icon:"file", label:t.tabsFiles, alt:t.altFiles, title:t.verifyTitle, body:t.verifyBody },
+] as const;
+const asset = (scene:string) => import.meta.env.BASE_URL+"screens/"+locale+"-"+scene;
+const initial=asset("search");
+---
+<figure class="showcase" data-scene="search">
+  <div class="stage">
+    <a class="monitor" href={initial+".webp"} aria-label={t.expand}>
+      <span class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Catch</span><Icon name="screen"/></span>
+      <span class="photo">
+        <picture>
+          <source srcset={initial+"-m.webp"} media="(max-width:700px)" width="380" height="368"/>
+          <img src={initial+".webp"} alt={t.altSearch} width="1060" height="670" fetchpriority="high"/>
+        </picture>
+      </span>
+    </a>
+    <slot />
+  </div>
+  <figcaption>
+    <div class="tabs enhanced" role="group" aria-label={t.gallery}>
+      {screens.map(s => <button data-tab={s.scene} data-path={asset(s.scene)} data-alt={s.alt}
+        data-title={s.title} data-body={s.body} aria-pressed={s.scene==="search"}>
+        <Icon name={s.icon}/>{s.label}
+      </button>)}
+    </div>
+    <small>{t.galleryCaption}</small>
+  </figcaption>
+</figure>
+<Modal id="gallery" locale={locale} title={t.gallery} variant="viewing">
+  <div class="viewer" role="region" aria-label={t.screenshot} tabindex="0"><img alt="" draggable="false"/></div>
+  <div class="gallerytools">
+    <button class="control" data-prev aria-label={t.prev}><Icon name="prev"/></button>
+    <button class="control fit">{t.zoom}</button>
+    <button class="control" data-next aria-label={t.next}><Icon name="next"/></button>
+  </div>
+</Modal>
+<Modal id="demo" locale={locale} title={t.demoTitle} variant="demo">
+  <div class="film"><picture><source media="(max-width:700px)"/><img alt=""/></picture><div class="meter"></div></div>
+  <div class="demotext">
+    <div aria-live="polite"><h3></h3><p></p></div>
+    <div class="demotools">
+      <span></span>
+      <button class="control" data-prev aria-label={t.prev}><Icon name="prev"/></button>
+      <button class="control" data-play aria-label={t.play}><Icon name="play"/><Icon name="pause"/></button>
+      <button class="control" data-next aria-label={t.next}><Icon name="next"/></button>
+    </div>
+  </div>
+</Modal>

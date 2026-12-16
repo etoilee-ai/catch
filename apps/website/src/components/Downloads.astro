@@ -1,26 +1,43 @@
 ---
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
-import { release } from "../downloads/release";
+import { release, repository } from "../downloads/release";
+import DownloadButton from "./DownloadButton.astro";
+import Icon from "./Icon.astro";
+import Modal from "./Modal.astro";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
+const sample = locale==="zh" ? "docs/development.zh-CN.md#浏览器预览" : "CONTRIBUTING.md#try-the-sample";
+const packages = release ? [
+  {url:release.mac.arm64,os:"macOS",chip:"Apple Silicon",label:t.appleDownload},
+  {url:release.mac.x64,os:"macOS",chip:"Intel",label:t.intelDownload},
+  {url:release.windows,os:"Windows",chip:"x64 · Beta",label:t.windowsDownload},
+] : [];
 ---
-{release && <>
-<section class="download-versions section-wrap" id="downloads" aria-labelledby="downloads-heading">
-  <h2 id="downloads-heading">{t.download}</h2>
-  <p class="release-status">v{release.version} · {release.windows ? t.releasePlatforms : t.stableRelease}</p>
-  <div class="download-grid">
-    <a class="button secondary" href={release.mac.arm64}>{t.appleDownload}</a>
-    <a class="button secondary" href={release.mac.x64}>{t.intelDownload}</a>
-    {release.windows && <a class="button secondary" href={release.windows}>{t.windowsDownload}</a>}
-  </div>
-  <p class="release-status">{release.windows ? t.windowsNote : t.windowsUnavailable}</p>
+<section class="get closing" id="downloads" aria-labelledby="downloads-heading">
+  <img src={import.meta.env.BASE_URL+"catch.png"} width="64" height="64" alt="" />
+  <h2 id="downloads-heading">{t.closingFirst}<span>{t.closingAccent}</span></h2>
+  {release ? <>
+    <p class="release-status">
+      <DownloadButton variant="status" locale={locale}/> · <span class="download-meta">v{release.version}</span>
+      <span class="closing-platforms"> · {release.windows ? t.releasePlatforms : t.stableRelease}</span>
+    </p>
+    <div class="installers">
+      {packages.map(pkg=>pkg.url && <a class="installer" href={pkg.url} aria-label={pkg.label}>
+        <Icon name={pkg.os==="macOS" ? "apple" : "windows"}/>
+        <span>{pkg.os}<small>{pkg.chip}</small></span><Icon name="download"/>
+      </a>)}
+    </div>
+    <small>{release.windows ? t.windowsNote : t.windowsUnavailable}</small>
+  </> : <a class="btn light sample" href={repository+"/blob/main/"+sample}>{t.sample}<Icon name="out"/></a>}
 </section>
-<dialog id="download-dialog" aria-labelledby="download-title">
-  <button class="close-dialog" aria-label={t.close}>×</button><img src={import.meta.env.BASE_URL+"catch.png"} width="48" height="48" alt="">
-  <h2 id="download-title">{t.downloadTitle}</h2><p>{t.downloadBody}</p>
-  <a class="button primary" href={release.mac.arm64}>{t.appleDownload}</a><a class="button secondary" href={release.mac.x64}>{t.intelDownload}</a>
-  <small>{t.chipHelp}</small><small>v{release.version} · {t.stableRelease}</small>
-</dialog>
-</>}
+{release && <Modal locale={locale} id="download-dialog" title={t.downloadTitle}>
+  <div class="sheet">
+    <p>{t.downloadBody}</p>
+    <a class="btn light" href={release.mac.arm64}>{t.appleDownload}</a>
+    <a class="btn ghost" href={release.mac.x64}>{t.intelDownload}</a>
+    <p class="quiet">{t.chipHelp}</p>
+    <small>v{release.version} · {t.stableRelease}</small>
+  </div>
+</Modal>}

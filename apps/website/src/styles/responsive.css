@@ -1,280 +1,348 @@
-html[lang="en"] {
-  --serif: Georgia, serif;
-}
-[lang="en"] h1 {
-  font-size: clamp(46px, 5.2vw, 70px);
-  letter-spacing: -1.5px;
-}
-[lang="en"] .agent-copy h2,
-[lang="en"] .work h2,
-[lang="en"] .privacy h2 {
-  font-size: clamp(36px, 3.3vw, 46px);
-}
-@media (min-width: 701px) and (max-width: 1020px) {
-  .agent-section,
-  .feature {
-    gap: 32px;
-  }
-  .agent-copy h2 {
-    font-size: 31px;
-  }
-  .agent-copy p {
-    font-size: 15px;
-  }
-  .nav-links {
-    gap: 15px;
-  }
-  .feature {
-    margin-top: 90px;
-  }
-  .nav {
-    gap: 12px;
+@media (min-width: 1740px) {
+  .sky {
+    top: 170px;
+    height: 860px;
   }
 }
-@media (max-width: 700px) {
-  .nav-links {
-    display: none;
+@media (min-width: 961px) and (max-height: 820px) {
+  :root {
+    --nav: 68px;
   }
-  .nav {
-    gap: 8px;
-    height: 65px;
-    padding: 0 16px;
+  .hero {
+    --intro: 111px;
+    --media: min(70vw, 925px);
   }
-  .brand {
-    font-size: 23px;
+  .intro h1 {
+    font-size: min(5.3vw, 72px);
   }
-  .brand img {
-    width: 26px;
-    height: 26px;
-  }
-  .nav-download {
-    padding: 7px 10px;
-    max-width: 150px;
-    flex-shrink: 1;
-    text-align: center;
-    font-size: 12px;
-    line-height: 1.3;
-  }
-  .tree {
-    display: none;
-  }
-  .paper-view {
-    grid-column: 1/-1;
-  }
-  .stamp {
-    margin-bottom: 6px;
-  }
-  .stamp span {
-    font-size: 14px;
-  }
-  .pagebody p + .stamp {
-    margin-top: 20px;
-  }
-  .nav .language-switch {
-    padding: 6px;
-    font-size: 12px;
-  }
-
-  .doc-pick {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border-bottom: 1px solid #ffffff17;
-    margin: 0 15px 18px;
-    padding-bottom: 10px;
-    font-size: 13px;
-    color: #c7c7da;
-  }
-  .doc-pick svg {
-    color: var(--accent);
-    height: 16px;
-    width: 16px;
-  }
-  .doc-pick select {
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    border: 0;
-    flex: 1;
-    min-width: 0;
-    height: 34px;
-  }
-  .pagebody {
-    padding: 0 15px;
-  }
-  .pagebody p,
-  [lang="en"] .pagebody p {
-    font-size: clamp(14px, 4.1vw, 16px);
-    text-wrap: pretty;
-  }
-  .agent-section {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 60px;
-    gap: 30px;
-  }
-  .section-wrap {
-    padding-inline: 22px;
-  }
-  .agent-copy h2,
-  .work h2,
-  .privacy h2,
-  .faq-section h2,
-  .closing h2,
-  [lang="en"] .agent-copy h2,
-  [lang="en"] .privacy h2,
-  [lang="en"] .work h2 {
-    font-size: clamp(27px, 8.45vw, 37px);
-    margin: 11px 0 12px;
-    line-height: 1.4;
-  }
-  .agent-copy p,
-  .work > p,
-  .privacy p {
-    font-size: 15px;
-    margin-top: 0;
-  }
-  .agent-copy .feature-label {
-    font-size: 13px;
-    margin-bottom: 8px;
-  }
-  .agent-copy a {
-    margin-top: 15px;
-    font-size: 15px;
-  }
-  .caution {
-    margin-top: 18px;
-    font-size: 11px;
-    padding: 14px 0;
-  }
-  .feature {
-    grid-template-columns: 1fr;
-    gap: 26px;
-    margin-top: 100px;
-    text-align: center;
-  }
-  .keep h2 br {
-    display: none;
-  }
-  .feature .agent-copy {
-    grid-row: 1;
-  }
-  .folder-art {
-    max-width: 420px;
-    width: 100%;
-    margin: auto;
-  }
-  .work {
-    padding-top: 64px;
-    padding-inline: 16px;
-  }
-  .switches {
-    margin-top: 19px;
-    max-width: 100%;
-    justify-content: center;
-  }
-  .switches label {
-    font-size: 13px;
-    min-height: 39px;
-    padding: 6px 15px;
-  }
-  [lang="en"] .switches label {
-    font-size: 12px;
-    padding-inline: 10px;
-  }
-  .searchstage {
-    padding: 24px 0;
-  }
-  .field {
-    padding: 14px 16px;
-    font-size: 16px;
-    gap: 10px;
-  }
-  .field small {
-    font-size: 11px;
-  }
-  .result {
-    padding: 16px 16px 19px;
-  }
-  .result p {
-    font-size: 16px;
-    line-height: 1.9;
-    margin: 8px 0 14px;
-    text-wrap: pretty;
-  }
-  .privacy {
-    margin: 48px auto 0;
-    padding: 42px 20px 76px;
-  }
-  .seal {
-    width: 53px;
-    height: 53px;
-    margin-bottom: 32px;
-  }
-  .seal svg {
-    width: 23px;
-    height: 23px;
-  }
-  .plain {
-    margin-top: 14px;
-  }
-  .faq-section {
-    margin: 0 auto;
-    padding-top: 46px;
-    gap: 14px;
-    grid-template-columns: 1fr;
-  }
-  .faq-list summary {
-    padding: 14px 0;
-    gap: 10px;
-    font-size: 15px;
-  }
-  .faq-list p {
-    padding-right: 10px;
-    font-size: 14px;
-  }
-  .closing {
-    margin-top: 38px;
-    padding: 64px 17px 60px;
-  }
-  .closing h2 span {
-    display: block;
-  }
-  .closing > img {
-    margin-bottom: 8px;
-    width: 49px;
-    height: 49px;
-  }
-  .closing .button {
+  .intro p {
     margin-top: 13px;
   }
-  .closing-platforms {
-    font-size: 12px;
+  .buttons {
+    margin-top: 24px;
   }
-  .closing-orbit {
-    width: 520px;
-    height: 520px;
-    top: 45px;
+  .trust {
+    margin-top: 15px;
   }
-  .footer {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 22px;
-    padding: 28px 16px;
-    font-size: 12px;
+  .showcase {
+    margin-top: 45px;
   }
-  .footer > div {
-    justify-content: center;
-    margin: 0;
-    gap: 16px;
+  .sky {
+    top: 53px;
+    height: 625px;
+  }
+  .note.followup {
+    top: 45%;
+  }
+  .note.original {
+    top: 13%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (min-width: 1151px) and (max-width: 1430px) {
+  .note.original {
+    left: -12vw;
   }
-  * {
-    animation: none !important;
-    transition: none !important;
+  .note.followup {
+    right: -12vw;
+  }
+}
+@media (min-width: 1431px) {
+  .note.original {
+    left: max(-11vw, -165px);
+  }
+  .note.followup {
+    right: max(-11vw, -165px);
+  }
+  .note {
+    padding: 22px 25px;
+  }
+}
+@media (max-width: 1150px) {
+  :root {
+    --wide: 91%;
+  }
+  nav {
+    left: 47%;
+    gap: 25px;
+  }
+  .tools {
+    gap: 18px;
+  }
+  #lang {
+    padding-inline-start: 17px;
+  }
+  .note {
+    padding: 16px 17px;
+    font-size: 14px;
+  }
+  .note.original {
+    left: -12.5vw;
+  }
+  .note.followup {
+    right: -12.5vw;
+  }
+  .block {
+    width: 89%;
+  }
+  .split {
+    grid-template-columns: 42% 53%;
+    gap: 5%;
+  }
+  .handoff {
+    grid-template-columns: 51% 43%;
+    gap: 6%;
+  }
+  .words p {
+    font-size: 16px;
+  }
+  .try {
+    gap: 5px;
+  }
+  .searchui {
+    padding: 19px;
+  }
+  .conversation {
+    padding: 24px;
+  }
+  :lang(en) .note {
+    font-size: 13px;
+  }
+  :lang(en) .note.original {
+    top: 10%;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --nav: 67px;
+  }
+  .hero {
+    --intro: 130px;
+    --media: 77vw;
+  }
+  h1 {
+    font-size: 6.35vw;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  .btn:not(.mini) {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 0 22px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .brand img {
+    height: 29px;
+    width: 29px;
+  }
+  nav {
+    left: 45%;
+    gap: 19px;
+    font-size: 14px;
+  }
+  .tools {
+    gap: 13px;
+  }
+  .btn.mini {
+    padding: 0 15px;
+  }
+  #lang {
+    padding-inline-start: 14px;
+  }
+  .showcase {
+    margin-top: 45px;
+  }
+  .stage {
+    padding: 5px;
+    border-radius: 19px;
+  }
+  .sky {
+    width: 125%;
+    height: 560px;
+    top: 108px;
+  }
+  .note {
+    border-radius: 15px;
+    font-size: 14px;
+    padding: 13px 15px;
+  }
+  .note.original {
+    left: -9vw;
+    top: 13%;
+  }
+  .note.followup {
+    right: -9vw;
+    top: 53%;
+  }
+  .note .by {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .note .by .ic {
+    height: 20px;
+    width: 20px;
+  }
+  .note .said {
+    margin-top: 9px;
+    line-height: 1.68;
+  }
+  .note .ref {
+    margin-top: 8px;
+  }
+  .photo {
+    aspect-ratio: 1.86;
+  }
+  .bar {
+    height: 30px;
+  }
+  .split {
+    width: 90%;
+    grid-template-columns: 41% 53%;
+    gap: 6%;
+    padding-block: 86px;
+  }
+  .handoff {
+    grid-template-columns: 51% 43%;
+  }
+  .words h2 {
+    font-size: 3.9vw;
+  }
+  .words p {
+    margin-top: 17px;
+  }
+  .try {
+    margin-top: 22px;
+  }
+  .try button {
+    padding: 4px 8px;
+  }
+  .questions {
+    grid-template-columns: 27% 1fr;
+  }
+  .searchui {
+    padding: 15px;
+  }
+  .result .snip {
+    font-size: 14px;
+  }
+  .conversation {
+    padding: 19px;
+  }
+  .conversation p,
+  .conversation blockquote {
+    font-size: 15px;
+  }
+  .installers {
+    gap: 10px;
+  }
+  .installer {
+    min-width: 204px;
+  }
+  :lang(en) .note.original {
+    top: 6%;
+    left: -10vw;
+  }
+  :lang(en) .note {
+    width: 195px;
+  }
+  :lang(en) .by small {
+    padding-left: 0;
+  }
+  :lang(en) .note .by {
+    font-size: 13px;
+  }
+  :lang(en) .note .said {
+    line-height: 1.45;
+  }
+  :lang(en) .note .ref {
+    gap: 4px;
+    font-size: 12px;
+  }
+  :lang(en) .note.followup {
+    top: 47%;
+  }
+}
+@media (max-width: 840px) {
+  nav {
+    display: none;
+  }
+  .navwrap .tools {
+    gap: 19px;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    min-height: 42px;
+    min-width: 26px;
+  }
+  header:not(.open) .menu .i-close,
+  header.open .menu .i-menu {
+    display: none;
+  }
+  header.open nav {
+    display: grid;
+    position: fixed;
+    top: var(--nav);
+    margin: 0;
+    width: 100%;
+    left: 0;
+    transform: none;
+    background: #0e1023;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 5% 17px;
+    gap: 0;
+    box-shadow: 0 14px 30px #01011070;
+  }
+  nav a {
+    font-size: 16px;
+    padding-block: 14px;
+  }
+  .split {
+    width: 88%;
+    padding-block: 80px;
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .split .words {
+    grid-row: 1;
+    grid-column: 1;
+    max-width: 570px;
+  }
+  .split,
+  .questions {
+    max-width: 590px;
+  }
+  .words h2,
+  .questions h2 {
+    font-size: 40px;
+  }
+  .questions {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 75px;
+  }
+  .searchui,
+  .conversation {
+    padding: 23px;
+    min-height: auto;
+  }
+  .privacy img {
+    max-width: 375px;
+  }
+  footer .navwrap {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 32px;
+    gap: 23px;
+  }
+  footer .navwrap div {
+    margin: 0;
+    gap: 20px;
+  }
+  .by small {
+    padding-left: 10px;
   }
 }
