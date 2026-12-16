@@ -16,7 +16,7 @@ Catch 把本机的 **Claude Code** 和 **Codex** 会话按项目整理成 Markdo
 
 - **先看样例。** 按[浏览器预览说明](docs/development.zh-CN.md#浏览器预览)启动隔离的样例环境，不读取个人会话。在样例项目的资料里打开 `PRD.md`，沿着修改记录回到当时的对话。
 - **使用自己的历史。** 按[开发指南](docs/development.zh-CN.md)从源码启动桌面端。Catch 会读取本机会话并建立归档。首次启动时可以关闭 Markdown 导出。建议先了解[数据保存位置和控制方式](PRIVACY.zh-CN.md)。
-- **安装 Catch。** [下载 macOS 版](https://etoilee-ai.github.io/catch/zh/#downloads)，支持 Apple Silicon 和 Intel。Windows 暂时需要从源码构建。
+- **安装 Catch。** [下载 Catch](https://etoilee-ai.github.io/catch/zh/#downloads)，可选 macOS 正式版（Apple Silicon 或 Intel）或 Windows x64 测试版（Beta）。Windows 安装包暂未使用 Authenticode 签名，首次安装时 SmartScreen 可能提示发布者未知。Catch 会单独验证应用内更新的签名。
 
 ## 找回一次决策
 

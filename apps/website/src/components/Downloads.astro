@@ -9,7 +9,7 @@ const t = messages[locale];
 {release && <>
 <section class="download-versions section-wrap" id="downloads" aria-labelledby="downloads-heading">
   <h2 id="downloads-heading">{t.download}</h2>
-  <p class="release-status">v{release.version} · {t.stableRelease}</p>
+  <p class="release-status">v{release.version} · {release.windows ? t.releasePlatforms : t.stableRelease}</p>
   <div class="download-grid">
     <a class="button secondary" href={release.mac.arm64}>{t.appleDownload}</a>
     <a class="button secondary" href={release.mac.x64}>{t.intelDownload}</a>

@@ -99,7 +99,7 @@ for (const locale of ["zh", "en"] as const) {
   test(`${locale} Windows links to the same x64 installer from every download entry`, async ({ page }) => {
     await platform(page, "Win32");
     await page.goto(`/catch/${locale}/`);
-    const label = locale === "zh" ? "下载 Windows 版 · x64" : "Download for Windows · x64";
+    const label = locale === "zh" ? "下载 Windows Beta · x64" : "Download Windows Beta · x64";
     const installer = release.windows;
     if (!installer) throw new Error("Expected a Windows installer in the selected release");
     for (const selector of [".nav-download", ".closing [data-download]", '#downloads a[href$=".exe"]']) {
@@ -107,7 +107,11 @@ for (const locale of ["zh", "en"] as const) {
       await expect(link).toHaveText(label);
       await expect(link).toHaveAttribute("href", installer);
     }
+    await expect(page.locator("#downloads .release-status").first()).toContainText("Windows Beta");
+    await expect(page.locator(".closing-platforms")).toContainText("Windows Beta");
+    await expect(page.locator(".closing .download-meta")).toHaveText(`v${release.version}`);
     await expect(page.locator("#downloads")).toContainText(locale === "zh" ? "未签名" : "unsigned");
+    await expect(page.locator("#downloads")).toContainText("SmartScreen");
     await expect(page.locator("dialog")).not.toBeVisible();
   });
 
