@@ -1,5 +1,5 @@
 ---
-interface Props { name: "github" | "menu" | "close" | "download" | "play" | "lock" | "user" | "code" | "screen" | "claude" | "codex" | "file" | "out" | "search" | "library" | "plus" | "apple" | "windows" | "next" | "prev" | "copy" | "pause" }
+interface Props { name: "github" | "menu" | "close" | "download" | "play" | "lock" | "user" | "code" | "screen" | "sunburst" | "terminal-cloud" | "file" | "out" | "search" | "library" | "plus" | "apple" | "windows" | "next" | "prev" | "copy" | "pause" }
 const {name} = Astro.props;
 ---
 <svg aria-hidden="true" class:list={["ic", "i-" + name]} viewBox={name === "github" ? "0 0 16 16" : "0 0 24 24"}>
@@ -12,8 +12,8 @@ const {name} = Astro.props;
   {name === "user" && <><circle cx="12" cy="7" r="4"/><path d="M4 21v-1.5a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6V21"/></>}
   {name === "code" && <><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></>}
   {name === "screen" && <><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></>}
-  {name === "claude" && <><g fill="currentColor" stroke="none" transform="translate(12 12)">{Array.from({length: 16}, (_,i) => <path transform={"rotate("+i*22.5+")"} d="M-1.2 0 -.95 -11.6 .8 -10.8 1.15 0Z"/>)}</g></>}
-  {name === "codex" && <><path d="M7.6 21.1c-3.7 0-6.3-2.5-6.3-6.1 0-1.7.7-3.6 2.2-4.7C3.2 6.1 6.6 3 10.7 3c3 0 5.4 1.6 6.4 4.2a7 7 0 0 1 5.6 6.8c0 4.2-3.1 7.1-7.2 7.1zM7.4 10.8l3.1 2.8-3.1 2.8m5.3-.2h3.4" stroke-width="2.1"/></>}
+  {name === "sunburst" && <><g fill="currentColor" stroke="none" transform="translate(12 12)">{Array.from({length: 16}, (_,i) => <path transform={"rotate("+i*22.5+")"} d="M-1.2 0 -.95 -11.6 .8 -10.8 1.15 0Z"/>)}</g></>}
+  {name === "terminal-cloud" && <><path d="M7.6 21.1c-3.7 0-6.3-2.5-6.3-6.1 0-1.7.7-3.6 2.2-4.7C3.2 6.1 6.6 3 10.7 3c3 0 5.4 1.6 6.4 4.2a7 7 0 0 1 5.6 6.8c0 4.2-3.1 7.1-7.2 7.1zM7.4 10.8l3.1 2.8-3.1 2.8m5.3-.2h3.4" stroke-width="2.1"/></>}
   {name === "file" && <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM14 2v6h6M8.5 12h7m-7 4h5"/></>}
   {name === "out" && <><path d="M6 18 18 6M7 6h11v11"/></>}
   {name === "search" && <><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></>}

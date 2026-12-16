@@ -27,12 +27,12 @@ const t = messages[locale];
   </div>
   <Gallery locale={locale}>
     <div class="notes">
-      <a class="note claude" href="#agents" data-source="original">
-        <span class="by"><Icon name="claude"/>Claude Code <small>{t.yesterday}</small></span>
+      <a class="note original" href="#agents" data-source="original">
+        <span class="by"><Icon name="sunburst"/>Claude Code <small>{t.yesterday}</small></span>
         <span class="said">{t.decision}<br/><em>{t.rule}</em></span>
       </a>
-      <a class="note codex" href="#agents" data-source="original">
-        <span class="by"><Icon name="codex"/>Codex <small>{t.today}</small></span>
+      <a class="note followup" href="#agents" data-source="original">
+        <span class="by"><Icon name="terminal-cloud"/>Codex <small>{t.today}</small></span>
         <span class="said">{t.resultFirst}<br/>{t.resultLast}</span>
         <Citation locale={locale}/>
       </a>

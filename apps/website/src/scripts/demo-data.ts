@@ -19,7 +19,7 @@ export function demoConversations(t: Messages) {
     },
     {
       id: "follow",
-      icon: "codex",
+      icon: "terminal-cloud",
       name: "Codex",
       date: t.today,
       title: t.followTitle,
@@ -29,7 +29,7 @@ export function demoConversations(t: Messages) {
     },
     {
       id: "original",
-      icon: "claude",
+      icon: "sunburst",
       name: "Claude Code",
       date: t.yesterday,
       title: t.originalTitle,
@@ -49,7 +49,7 @@ export function demoConversations(t: Messages) {
     },
     {
       id: "export",
-      icon: "claude",
+      icon: "sunburst",
       name: "Claude Code",
       date: t.today,
       title: t.exportTitle,
@@ -59,7 +59,7 @@ export function demoConversations(t: Messages) {
     },
     {
       id: "check",
-      icon: "codex",
+      icon: "terminal-cloud",
       name: "Codex",
       date: t.today,
       title: t.copyTitle,

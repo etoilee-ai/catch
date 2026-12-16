@@ -54,7 +54,7 @@ for (const locale of ["zh", "en"] as const) {
       await expect(page.locator("h1")).toContainText(zh ? "不用从头讲" : "Keep going");
       await expect(page.locator(".brand img").first()).toHaveJSProperty("naturalWidth", 128);
       const box = page.locator("#record");
-      for (const link of [".note.codex", "#agents .ref"]) {
+      for (const link of [".note.followup", "#agents .ref"]) {
         await expect(page.locator(link)).toContainText(line);
         await page.locator(link).click();
         await expect(box.locator(".sheet:visible .line")).toContainText(line);

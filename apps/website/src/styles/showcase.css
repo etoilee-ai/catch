@@ -213,13 +213,13 @@ h2 span {
   background: linear-gradient(120deg, #302e54ed, #17182adc 78%);
   letter-spacing: 0.005em;
 }
-.note.claude {
+.note.original {
   left: max(-13.4vw, -190px);
   top: 16%;
   background: linear-gradient(134deg, #333151f0, #21233ff2 46%, #1c1c31eb);
   border-color: #d8caff4d;
 }
-.note.codex {
+.note.followup {
   right: max(-13.4vw, -190px);
   top: 49%;
   background: linear-gradient(145deg, #262644ed, #1a1f3de8 69%, #24214ceb);

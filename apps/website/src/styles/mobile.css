@@ -348,10 +348,10 @@
 }
 /* Keep the app identity, search field and highlighted result visible. */
 @media (min-width: 961px) {
-  .note.claude {
+  .note.original {
     top: 24%;
   }
-  .note.codex {
+  .note.followup {
     top: 51%;
   }
   .sky {
@@ -383,20 +383,20 @@
   }
 }
 @media (min-width: 701px) and (max-width: 960px) {
-  .note.claude {
+  .note.original {
     top: 24%;
     left: -10vw;
   }
   .note .said {
     font-size: 13px;
   }
-  .note.codex {
+  .note.followup {
     top: 52%;
   }
-  :lang(en) .note.claude {
+  :lang(en) .note.original {
     top: 23%;
   }
-  :lang(en) .note.codex {
+  :lang(en) .note.followup {
     top: 53%;
   }
   :lang(en) .note {
@@ -410,7 +410,7 @@
 }
 @media (max-width: 1050px) {
   .nav-download.btn.mini {
-    max-width: 140px;
+    max-width: 192px;
     text-align: center;
     white-space: normal;
     padding: 7px 10px;

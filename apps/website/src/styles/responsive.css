@@ -31,26 +31,26 @@
     top: 53px;
     height: 625px;
   }
-  .note.codex {
+  .note.followup {
     top: 45%;
   }
-  .note.claude {
+  .note.original {
     top: 13%;
   }
 }
 @media (min-width: 1151px) and (max-width: 1430px) {
-  .note.claude {
+  .note.original {
     left: -12vw;
   }
-  .note.codex {
+  .note.followup {
     right: -12vw;
   }
 }
 @media (min-width: 1431px) {
-  .note.claude {
+  .note.original {
     left: max(-11vw, -165px);
   }
-  .note.codex {
+  .note.followup {
     right: max(-11vw, -165px);
   }
   .note {
@@ -75,10 +75,10 @@
     padding: 16px 17px;
     font-size: 14px;
   }
-  .note.claude {
+  .note.original {
     left: -12.5vw;
   }
-  .note.codex {
+  .note.followup {
     right: -12.5vw;
   }
   .block {
@@ -107,7 +107,7 @@
   :lang(en) .note {
     font-size: 13px;
   }
-  :lang(en) .note.claude {
+  :lang(en) .note.original {
     top: 10%;
   }
 }
@@ -168,11 +168,11 @@
     font-size: 14px;
     padding: 13px 15px;
   }
-  .note.claude {
+  .note.original {
     left: -9vw;
     top: 13%;
   }
-  .note.codex {
+  .note.followup {
     right: -9vw;
     top: 53%;
   }
@@ -240,7 +240,7 @@
   .installer {
     min-width: 204px;
   }
-  :lang(en) .note.claude {
+  :lang(en) .note.original {
     top: 6%;
     left: -10vw;
   }
@@ -260,7 +260,7 @@
     gap: 4px;
     font-size: 12px;
   }
-  :lang(en) .note.codex {
+  :lang(en) .note.followup {
     top: 47%;
   }
 }
