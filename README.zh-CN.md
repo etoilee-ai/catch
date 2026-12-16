@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://etoilee-ai.github.io/catch/zh/#downloads">下载 Catch</a></strong>　macOS · Windows&nbsp;x64 测试版　<a href="https://etoilee-ai.github.io/catch/zh/#find">在&NoBreak;线&NoBreak;演&NoBreak;示</a>&nbsp;·&nbsp;<a href="README.md">English</a>
+  <strong><a href="https://etoilee-ai.github.io/catch/zh/#downloads">下载 Catch</a></strong>　macOS&nbsp;·&nbsp;Windows&nbsp;x64&nbsp;测&NoBreak;试&NoBreak;版　<a href="https://etoilee-ai.github.io/catch/zh/#find">在&NoBreak;线&NoBreak;演&NoBreak;示</a>&nbsp;·&nbsp;<a href="README.md">English</a>
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ Mac 用户可在「关于本机」查看芯片，选择 Apple Silicon 或 Intel�
 
 ## 换个 Agent 接着做
 
-已经找到原对话？可以把昨天和 Claude Code 定下的登录规则交给 Codex 实现。
+已经找到原对话？可以把昨天和 Claude Code 定下的登录规则交给 Codex 实现。先确认本机已安装 Codex CLI 并登录。
 
 1. 打开原对话，点「接着做」旁的下拉箭头，选择 **「换个 Agent 接着做」**。
 2. 选择 Codex，编辑要带过去的上下文，补充指令「按昨天的决定改首页的『开始制作』按钮」。

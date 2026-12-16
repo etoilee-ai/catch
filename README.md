@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://etoilee-ai.github.io/catch/en/#downloads">Download Catch</a></strong> &nbsp; macOS · Windows&nbsp;x64&nbsp;Beta &nbsp; <a href="https://etoilee-ai.github.io/catch/en/#find">Interactive&nbsp;demo</a>&nbsp;·&nbsp;<a href="README.zh-CN.md">简体中文</a>
+  <strong><a href="https://etoilee-ai.github.io/catch/en/#downloads">Download Catch</a></strong> &nbsp; macOS&nbsp;·&nbsp;Windows&nbsp;x64&nbsp;Beta &nbsp; <a href="https://etoilee-ai.github.io/catch/en/#find">Interactive&nbsp;demo</a>&nbsp;·&nbsp;<a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ On your Mac, check About This Mac to choose Apple Silicon or Intel. The Windows 
 
 ## Continue with another agent
 
-Found the conversation? Hand the sign-in rule you agreed on with Claude Code to Codex.
+Found the conversation? Hand the sign-in rule you agreed on with Claude Code to Codex. Make sure the Codex CLI is installed and you’re signed in.
 
 1. Open the conversation. In the menu next to **Continue**, select **Continue with another agent**.
 2. Choose Codex, edit the context you want to share and add an instruction like “Update the ‘Start designing’ button to follow yesterday’s decision.”
