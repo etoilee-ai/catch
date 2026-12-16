@@ -29,10 +29,15 @@ impl SourceFiles {
         Self { home: Some(home.to_path_buf()), base: base.map(Path::to_path_buf), permitted: Some(permitted) }
     }
 
-    pub fn open(&self, path: &Path) -> io::Result<File> {
+    fn check_revocation(&self) -> io::Result<()> {
         if self.permitted.as_ref().is_some_and(|permitted| !permitted()) {
             return Err(io::Error::new(io::ErrorKind::Interrupted, "background collection stopped"));
         }
+        Ok(())
+    }
+
+    pub fn open(&self, path: &Path) -> io::Result<File> {
+        self.check_revocation()?;
         match &self.home {
             None => {
                 crate::assert_test_source_path(path);
@@ -128,7 +133,11 @@ impl SourceFiles {
             Ok(entries)
         }
         #[cfg(not(unix))]
-        Err(denied())
+        {
+            // Directory discovery must observe cancellation even where restricted IO is unsupported.
+            self.check_revocation()?;
+            Err(denied())
+        }
     }
 }
 
