@@ -34,6 +34,8 @@ Catch 在本机读取 Claude Code 和 Codex 的会话。浏览和索引无需注
 
 **错误诊断与使用统计。** 配置了上报服务的版本错误诊断和使用统计均默认关闭。可在「设置 → 通用」分别开启。关闭后会删除该类尚未发送的记录，已经送达的报告无法撤回。启动前设置 `CATCH_TELEMETRY=0` 可同时禁用两项。开发版和 Catch CLI 不上传遥测。
 
-报告只含固定事件码、分类、计数、版本、平台和语言等信息。错误诊断使用安装标识，使用统计使用独立随机标识。报告不含对话、提示词、文件名、路径、项目名或搜索词。报告通过使用 Cloudflare 的托管代理发送给 PostHog，网络传输期间服务方能看到 IP 地址。详见[事件清单](docs/TELEMETRY.md)和[数据流说明](docs/adr/0009-anonymous-diagnostics-and-usage-statistics.md)。
+报告只含固定事件码、分类、计数、版本、平台和语言等信息。错误诊断使用安装标识，使用统计使用独立随机标识。报告不含对话、提示词、文件名、路径、项目名或搜索词。
+
+开启任一选项后，Catch 会通过 HTTPS 将相应报告直接发送至位于美国的 PostHog 服务（`us.i.posthog.com`）。PostHog 在连接时能看到你的 IP 地址。我们已将 Catch 项目配置为在存储事件前丢弃 IP 地址，并关闭地理位置解析。详见[事件清单](docs/TELEMETRY.md)和[数据流说明](docs/adr/0009-anonymous-diagnostics-and-usage-statistics.md)。
 
 怀疑有信息泄露时，请按[安全报告说明](SECURITY.md)私下联系维护者。请勿在公开反馈中上传会话或数据库。

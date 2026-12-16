@@ -48,12 +48,12 @@ off in all channels. Each requires a separate choice. Missing or unreadable
 preferences mean off. There is no first-launch prompt. Turning a switch off
 deletes that kind's unsent records at once. `CATCH_TELEMETRY=0` turns both off; dev builds and
 tests never send. Before the stable channel sends anything, the person responsible for privacy
-confirms the settings text and the privacy statement, which names PostHog and Cloudflare as the
-services that receive the reports and the IP address they discard.
+checks the opt-in controls in Settings and verifies that both privacy notices explain the
+US destination and how PostHog handles IP addresses.
 
 ### 4. Delivery from Rust only
 
-A new foundation-layer crate, `catch-telemetry`, owns the catalog types, both identifiers, the
+The foundation-layer crate, `catch-telemetry`, owns the catalog types, both identifiers, the
 outbox and the uploader. It is the only crate allowed to depend on an HTTP client for telemetry
 (`deny.toml` wrapper). The desktop supplies a sink that queues the engine's runtime-log errors in
 `catch-telemetry`, starts the uploader and forwards the UI's `track` command. The engine only
@@ -73,30 +73,26 @@ and `cargo xtask check --only cli-deps` checks its dependency graph for the uplo
 - Native crash dumps and WebView content-process crashes beyond the existing runtime code are not
   collected.
 
-### 5. Straight to PostHog, on a domain of our own
+### 5. Direct delivery to PostHog US
 
-The uploader posts to PostHog's `/batch/` endpoint through PostHog's managed reverse proxy on a
-subdomain Catch controls, so moving to another PostHog region or putting a relay in front later
-changes DNS, not shipped clients. The project token is compiled into `catch-telemetry` and never
-into the UI bundle. Every event sets `$geoip_disable`, and the project must have “Discard client IP
-data” enabled, so the IP address is used in transit and not stored; the managed proxy runs on
-Cloudflare, a PostHog subprocessor.
+The Rust uploader sends batches directly to `https://us.i.posthog.com/batch/` over HTTPS.
+Catch has no server-side credential to protect. The project token ships in the desktop binary.
+The WebView has no access to it and makes no analytics requests.
 
-What a relay would have done is covered as follows:
+PostHog sees the source IP during the connection. Enable **Discard client IP data** and
+disable the GeoIP transformation in the Catch project. Each event also sets
+`$geoip_disable: true` and `$process_person_profile: false`.
 
-- Shape: the Rust enums are the only way to build a record, and the single source of the catalog:
-  `cargo xtask gen` renders the tables in `docs/TELEMETRY.md`, and the generated check fails on
-  drift. A new event needs only a release, no deploy.
+- Rust enums define the catalog. `cargo xtask gen` renders its tables in `docs/TELEMETRY.md`,
+  and the generated check detects drift.
 - A wrong usage event from a shipped client is dropped with PostHog's event ingestion filtering or
   a drop-events transformation. Transformations do not apply to Error Tracking exceptions, so a
   wrong error attribute is fixed only by a client release.
-- Abuse: anyone holding the token can send events, as anyone could reach an anonymous relay.
-  PostHog billing limits cap the cost and ingestion filtering drops what is recognised; counts are
-  signals, not proof.
-- Changing the token or project needs a client release; old clients keep reporting to the old one.
-
-When accounts arrive and identity needs a server-side secret, this decision is revisited and a
-relay added behind the same domain.
+- Anyone who extracts the project token can submit events. Treat counts as estimates and
+  monitor ingestion volume.
+- Changing the host, region, or token requires a new build. Existing installations keep their
+  compiled destination until updated. Revisit this decision if authentication ever requires
+  a server-side secret.
 
 ### 6. Errors go to Error Tracking
 
@@ -112,8 +108,8 @@ usage events.
 
 ### 7. One PostHog project, alerts in PostHog
 
-Use a dedicated Catch project. Before configuring a release destination, verify the
-managed proxy and enable “Discard client IP data” for the project. Filter dashboards
+Use a dedicated Catch project. Before configuring a build, verify its US ingestion host and
+the privacy settings in [the release guide](../release.md#posthog). Filter dashboards
 and Error Tracking alerts by `catch_app = "catch-v1"` and `channel`. Configure alert
 destinations in PostHog, outside the client.
 
@@ -122,7 +118,4 @@ destinations in PostHog, outside the client.
 - `AGENTS.md` and `docs/ARCHITECTURE.md` name these records as the only data Catch sends about
   its use. Adding an event or value means changing the catalog and regenerating; it ships with
   the release that uses it.
-- Implementation order: the `catch-telemetry` crate with identifiers, outbox, uploader and
-  switches, with the proxy domain and project settings in place before a build sends; the
-  settings section (`match-design`); errors with their attributes; usage events; dashboards and
-  alerts.
+- Keep diagnostics and usage separate when building dashboards and configuring alerts.
