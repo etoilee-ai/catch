@@ -46,7 +46,7 @@ for (const locale of ["zh", "en"] as const) {
   const zh = locale === "zh";
   const path = "/catch/" + locale + "/";
   const decision = zh ? "点下载时再登录" : "sign in when they download";
-  const line = zh ? "第 11 行" : "Line 11";
+  const citation = zh ? "首次下载.md · 第 11 行" : "Download.md · Line 11";
   test(
     locale + " traces the same decision from the hero, Skill example and related document",
     async ({ page }) => {
@@ -55,12 +55,12 @@ for (const locale of ["zh", "en"] as const) {
       await expect(page.locator(".brand img").first()).toHaveJSProperty("naturalWidth", 128);
       const box = page.locator("#record");
       for (const link of [".note.followup", "#agents .ref"]) {
-        await expect(page.locator(link)).toContainText(line);
+        await expect(page.locator(link)).toContainText(citation);
         await page.locator(link).click();
-        await expect(box.locator(".sheet:visible .line")).toContainText(line);
+        await expect(box.locator(".sheet:visible .line")).toContainText(citation);
         await expect(box.locator(".sheet:visible .line")).toContainText(decision);
         await box.locator('[data-source="doc"]').click();
-        await expect(box.locator('[data-record="doc"]')).toBeVisible();
+        await expect(box.locator('[data-record="doc"] .by')).toContainText(zh ? "登录时机.md" : "Sign-in.md");
         await box.locator('[data-source="original"]:visible').click();
         await expect(box.locator('[data-record="original"]')).toBeVisible();
         await page.keyboard.press("Escape");
@@ -117,8 +117,17 @@ for (const locale of ["zh", "en"] as const) {
     }
     await page.locator(".monitor").click();
     await page.locator("#gallery .fit").click();
-    await expect(page.locator(".viewer")).toHaveClass(/enlarged/);
+    const viewer = page.locator(".viewer");
+    await expect(viewer).toHaveClass(/enlarged/);
+    await expect(viewer).toBeFocused();
+    const start = await viewer.evaluate((el) => el.scrollLeft);
     await page.keyboard.press("ArrowLeft");
+    await expect.poll(() => viewer.evaluate((el) => el.scrollLeft)).toBeLessThan(start);
+    await expect(viewer.locator("img")).toHaveAttribute("src", /search.webp$/);
+    await expect(viewer).toHaveClass(/enlarged/);
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => viewer.evaluate((el) => el.scrollLeft)).toBe(start);
+    await page.locator("#gallery .fit").press("ArrowLeft");
     await expect(page.locator(".viewer img")).toHaveAttribute("src", /files.webp$/);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);

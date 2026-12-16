@@ -17,6 +17,8 @@ for (const locale of ["zh", "en"] as const) {
     for (const entry of records) if (entry.related) assert.ok(records.some((r) => r.id === entry.related));
   });
   test(locale + " matches filenames, replies and example terms as plain text", () => {
+    assert.equal(searchConversations(records, t.originalFile)[0].id, "original");
+    assert.equal(searchConversations(records, t.homeDoc)[0].id, "doc");
     assert.equal(searchConversations(records, t.sizeDoc)[0].id, "size");
     assert.equal(searchConversations(records, t.originalEnd)[0].snippet, t.originalEnd);
     for (const phrase of [t.login, t.poster, t.export])

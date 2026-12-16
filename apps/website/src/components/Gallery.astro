@@ -38,7 +38,7 @@ const initial=asset("search");
   </figcaption>
 </figure>
 <Modal id="gallery" locale={locale} title={t.gallery} variant="viewing">
-  <div class="viewer"><img alt="" draggable="false"/></div>
+  <div class="viewer" role="region" aria-label={t.screenshot} tabindex="0"><img alt="" draggable="false"/></div>
   <div class="gallerytools">
     <button class="control" data-prev aria-label={t.prev}><Icon name="prev"/></button>
     <button class="control fit">{t.zoom}</button>

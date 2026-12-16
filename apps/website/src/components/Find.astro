@@ -3,7 +3,7 @@ import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
 import Icon from "./Icon.astro";
 import Modal from "./Modal.astro";
-import { demoConversations, searchConversations } from "../scripts/demo-data";
+import { demoConversations, originalCitation, searchConversations } from "../scripts/demo-data";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
@@ -44,7 +44,7 @@ const initial = searchConversations(records, t.demoSearch);
       <div class="by"><Icon name={entry.icon}/>{entry.name}<small>{entry.date}</small></div>
       <h3 tabindex="-1">{entry.title}</h3>
       <div class="line">
-        <small>{entry.icon==="file" ? t.fileContent : t.user}{entry.id==="original" && " · "+t.line}</small>
+        <small>{entry.icon==="file" ? t.fileContent : t.user}{entry.id==="original" && " · "+originalCitation(t)}</small>
         {entry.text}
       </div>
       {entry.icon!=="file" && <small>{entry.name}</small>}

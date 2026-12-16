@@ -42,9 +42,19 @@ function setupViewer(t: Messages, slides: Slide[]) {
   function zoom(x: number, y: number) {
     const large = area.classList.toggle("enlarged");
     fit.textContent = large ? t.fit : t.zoom;
+    if (large) area.focus({ preventScroll: true });
     area.scrollLeft = x * image.clientWidth - area.clientWidth / 2;
     area.scrollTop = y * image.clientHeight - area.clientHeight / 2;
   }
+  area.addEventListener("keydown", (e) => {
+    if (!area.classList.contains("enlarged")) return;
+    const dx = Number(e.key === "ArrowRight") - Number(e.key === "ArrowLeft");
+    const dy = Number(e.key === "ArrowDown") - Number(e.key === "ArrowUp");
+    if (!dx && !dy) return;
+    e.preventDefault();
+    e.stopPropagation();
+    area.scrollBy(dx * 64, dy * 64);
+  });
   fit.onclick = () => zoom(0.5, 0.4);
   controls(box, (offset) => show(index + offset));
   let drag: { x: number; y: number; left: number; top: number } | undefined;

@@ -69,6 +69,9 @@ dialog::backdrop {
   overscroll-behavior: contain;
   touch-action: pan-y pan-x pinch-zoom;
 }
+.viewer:focus-visible {
+  outline-offset: -4px;
+}
 .viewer img {
   margin: auto;
   cursor: zoom-in;

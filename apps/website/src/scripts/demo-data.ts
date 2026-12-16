@@ -4,6 +4,10 @@ export function decision(t: Messages) {
   return t.decision + t.rule;
 }
 
+export function originalCitation(t: Messages) {
+  return t.originalFile + " · " + t.line;
+}
+
 // The document, both agents and the citations share this illustrative project.
 export function demoConversations(t: Messages) {
   return [
@@ -33,6 +37,7 @@ export function demoConversations(t: Messages) {
       name: "Claude Code",
       date: t.yesterday,
       title: t.originalTitle,
+      filename: t.originalFile,
       text: t.buttonName + decision(t),
       reply: t.originalEnd,
       related: "doc",
@@ -75,8 +80,8 @@ export type DemoEntry = ReturnType<typeof demoConversations>[number];
 export function searchConversations(items: readonly DemoEntry[], query: string) {
   const needle = query.trim().toLowerCase();
   return items.flatMap((item) => {
-    const snippet = [item.text, item.reply, item.title, item.name].find((field) =>
-      field.toLowerCase().includes(needle),
+    const snippet = [item.text, item.reply, item.title, item.name, item.filename].find((field) =>
+      field?.toLowerCase().includes(needle),
     );
     return snippet ? [{ ...item, snippet }] : [];
   });
