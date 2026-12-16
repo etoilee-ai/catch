@@ -42,16 +42,46 @@ fn start() -> Server {
 
 fn http(port: u16, method: &str, path: &str, body: &str) -> Value {
     let mut stream = TcpStream::connect(("127.0.0.1", port)).expect("the server listens");
+    // A reset can await both shutdowns and the next fixture sync.
+    stream.set_read_timeout(Some(Duration::from_secs(60))).expect("set reply timeout");
+    stream.set_write_timeout(Some(Duration::from_secs(5))).expect("set request timeout");
     write!(
         stream,
         "{method} {path} HTTP/1.1\r\nHost: localhost:{port}\r\nContent-Length: {}\r\n\r\n{body}",
         body.len()
     )
     .expect("the request is sent");
-    let mut reply = String::new();
-    stream.read_to_string(&mut reply).expect("the server answers");
-    let body = reply.split("\r\n\r\n").nth(1).expect("a body after the headers");
-    serde_json::from_str(body).expect("a JSON answer")
+    read_reply(BufReader::new(stream), path)
+}
+
+fn read_reply(mut stream: impl BufRead, path: &str) -> Value {
+    // A live agent can outlast the request. The server frames JSON by byte count.
+    let mut length = None;
+    for line in stream.by_ref().lines() {
+        let line = line.unwrap_or_else(|err| panic!("{path} headers: {err}"));
+        if line.is_empty() {
+            break;
+        }
+        if let Some((name, value)) = line.split_once(':')
+            && name.eq_ignore_ascii_case("content-length")
+        {
+            length = Some(value.trim().parse::<usize>().expect("numeric Content-Length"));
+        }
+    }
+    let mut body = vec![0; length.expect("the server sends Content-Length")];
+    stream.read_exact(&mut body).unwrap_or_else(|err| panic!("{path} body: {err}"));
+    serde_json::from_slice(&body).expect("a JSON answer")
+}
+
+#[test]
+fn a_complete_reply_does_not_wait_for_the_socket_to_close() {
+    let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    let client = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+    client.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
+    let (mut server, _) = listener.accept().unwrap();
+    server.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 7\r\nConnection: close\r\n\r\n\"ready\"").unwrap();
+    assert_eq!(read_reply(BufReader::new(client), "/ready"), json!("ready"));
+    drop(server);
 }
 
 fn call(server: &Server, method: &str, args: &Value) -> Value {
