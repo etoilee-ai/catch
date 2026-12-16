@@ -47,6 +47,22 @@ for (const locale of ["zh", "en"] as const) {
   const path = "/catch/" + locale + "/";
   const decision = zh ? "点下载时再登录" : "sign in when they download";
   const citation = zh ? "首次下载.md · 第 11 行" : "Download.md · Line 11";
+  test(`${locale} mobile navigation reaches the localized tools and preserves the section`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path + "?source=test");
+    await page.locator(".menu").click();
+    const name = zh ? "更多工具" : "More tools";
+    await page.getByRole("link", { name, exact: true }).click();
+    await expect(page.locator("nav")).toBeHidden();
+    const tools = page.getByRole("region", { name });
+    await expect(tools.getByRole("heading", { name })).toBeInViewport();
+    await expect(tools.locator("h3")).toHaveText(["Agent Doctor", "OpenHoot", "HeyDeer"]);
+    await page.locator("[data-language-switch]").click();
+    await expect(page).toHaveURL(`/catch/${zh ? "en" : "zh"}/?source=test#tools`);
+    await expect(page.locator("#tools h2")).toBeInViewport();
+  });
   test(
     locale + " traces the same decision from the hero, Skill example and related document",
     async ({ page }) => {
@@ -207,6 +223,7 @@ test("both translated pages remain readable without JavaScript", async ({ browse
     await expect(page.locator(".tabs")).toBeHidden();
     await expect(page.locator(".result:visible")).toHaveCount(3);
     await expect(page.locator("#agents .ref")).toBeVisible();
+    await expect(page.locator("#tools a")).toHaveCount(4);
     await expect(page.locator(".nav-download")).toHaveAttribute(
       "href",
       "https://github.com/etoilee-ai/catch",

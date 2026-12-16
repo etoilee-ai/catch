@@ -132,9 +132,7 @@ header {
 }
 header.scrolled,
 header.open {
-  background: #070819df;
-  backdrop-filter: saturate(1.2) blur(24px);
-  -webkit-backdrop-filter: saturate(1.2) blur(24px);
+  background: #08091a;
   border-color: var(--line);
 }
 .navwrap,
@@ -187,11 +185,21 @@ footer .navwrap div,
 .brand span {
   color: #b3aaff;
 }
+@media (min-width: 841px) {
+  .navwrap.nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+  }
+  .nav .brand {
+    justify-self: start;
+  }
+  .nav .tools {
+    justify-self: end;
+  }
+}
 nav {
   gap: clamp(25px, 2.6vw, 44px);
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   white-space: nowrap;
 }
 nav,
