@@ -1,62 +1,76 @@
-<h1 align="center"><img src="apps/website/public/catch.png" width="42" height="42" align="absmiddle" alt=""> Catch</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/design/website/wordmark-dark.png">
+    <img src="docs/design/website/wordmark-light.png" width="144" alt="Catch">
+  </picture>
+</p>
+
+<h1 align="center">Switch agents. Keep&nbsp;going.</h1>
 
 <p align="center">
-  <strong>Switch agents. Keep the context.</strong><br>
-  Plan a feature with Claude Code. Ask Codex to find the original decision and write the code.
+  Let Codex pick up where Claude Code left off, with the original conversation to back it up.<br>
+  Catch saves chats as local Markdown files by project, so you or your agent can look them up.
 </p>
 
 <p align="center">
-  <strong><a href="https://etoilee-ai.github.io/catch/en/#downloads">Download Catch</a></strong> &nbsp; macOS · Windows x64 Beta
+  <strong><a href="https://etoilee-ai.github.io/catch/en/#downloads">Download Catch</a></strong> &nbsp; macOS · Windows&nbsp;x64&nbsp;Beta &nbsp; <a href="https://etoilee-ai.github.io/catch/en/#find">Interactive&nbsp;demo</a>&nbsp;·&nbsp;<a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  <a href="https://etoilee-ai.github.io/catch/en/">
+  <a href="https://etoilee-ai.github.io/catch/en/#agents">
     <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="docs/design/website/handoff-en-demo.webp">
-      <img src="docs/design/website/handoff-en.webp" width="100%" alt="Poster editor example. Yesterday you told Claude Code to ask for sign-in only on download. Today Codex cites that chat and makes the start button open the editor directly.">
+      <source media="(max-width: 620px)" srcset="docs/design/website/handoff-en-mobile.webp">
+      <img src="docs/design/website/handoff-en.webp" width="100%" alt="Poster Studio example. Search for “Start designing” across both agents. Codex cites Download.md, line 11, to confirm that sign-in is required only on download.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://etoilee-ai.github.io/catch/en/">Interactive demo</a> &nbsp;·&nbsp; <a href="#markdown-and-skill">Set up Catch Skill</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Privacy</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a>
+  Screenshots &nbsp; <a href="apps/website/public/screens/en-search.webp">Search</a>&nbsp;·&nbsp;<a href="apps/website/public/screens/en-conversation.webp">Conversations</a>&nbsp;·&nbsp;<a href="apps/website/public/screens/en-files.webp">Sources</a>
 </p>
 
-## Should “Start designing” open a sign-in page?
+## Quick start
 
-Yesterday you and Claude Code worked out when to ask people to sign in to your poster editor. Today Codex is building the homepage. How do you bring that decision into the new chat?
+1. **[Download Catch](https://etoilee-ai.github.io/catch/en/#downloads) and open it.** Catch groups chats already on your computer by project. By default, it exports each chat to a local Markdown file. To turn off export during setup, expand **Manage data**.
+2. **Find the original conversation.** Search for something you said and open a result. In the [interactive demo](https://etoilee-ai.github.io/catch/en/#find), try “Start designing” to see both agents’ chats and the sign-in document.
+3. **Pick up the work.** If the original session is available, select **Continue** to resume it with the same agent. You can also [continue with another agent](#continue-with-another-agent).
 
-Catch saves chats from both agents as **local Markdown files** organized by project. Search them yourself or ask your agent to look something up.
+<details>
+<summary>Installing on macOS or Windows</summary>
 
-| What you remember | How to find the decision |
-| --- | --- |
-| A phrase about downloading | Type “download” in the [search demo](https://etoilee-ai.github.io/catch/en/#find) and open the original chat. |
-| A change to the homepage copy | Follow the file’s recorded changes to see why you dropped “Sign up now”. |
-| Just the topic | Ask Codex to cite the sign-in rule and check the source before changing the button. |
+On your Mac, check About This Mac to choose Apple Silicon or Intel. The Windows x64 beta installer has no Authenticode signature. SmartScreen may show an unknown publisher on first install. Catch verifies in-app updates separately.
 
-## Install and find your first conversation
+</details>
 
-1. [Download Catch](https://etoilee-ai.github.io/catch/en/#downloads) for macOS (Apple Silicon or Intel) or Windows x64 (Beta).
-2. Open Catch and let it organize existing chats by project. By default, Catch saves a local Markdown file for each chat. To turn off export during setup, expand **Manage data**.
-3. Search for something you said and open the result. When the original session is available, you can resume it with the same agent.
+## Continue with another agent
 
-The Windows installer has no Authenticode signature. SmartScreen may show an unknown publisher on first install. Catch verifies in-app updates with its own signing key.
+Found the conversation? Hand the sign-in rule you agreed on with Claude Code to Codex.
 
-## Markdown and Skill
+1. Open the conversation. In the menu next to **Continue**, select **Continue with another agent**.
+2. Choose Codex, edit the context you want to share and add an instruction like “Update the ‘Start designing’ button to follow yesterday’s decision.”
+3. Select **Redact and preview**. Check the final message and working directory before selecting **Send and start**.
 
-1. Open **Settings → Reuse conversations → Read conversation library**. Check that the project has Markdown files. You can read them in your favorite editor.
-2. In **View examples**, select the project and copy a prompt into your agent. Keep the project folders in the prompt and replace the question with yours.
-3. For regular use, install **Catch Skill** under **Agent Skill**. It shows your agent where to find the library and how to follow its `AGENTS.md` reading guide.
+<a name="markdown-and-skill"></a>
 
-> When did we decide to require sign-in? Quote the original chat with the filename and line number, then update “Start designing” accordingly. If you can’t find the decision, leave the button as it is.
+## Ask an agent to verify a decision
 
-Copying a prompt sends nothing. Review it before sending. The library can include archived chats and hidden projects. Your agent may send what it reads to its model using your existing login, permissions and billing.
+Not sure which chat has the answer? Ask Codex to check the project’s conversation library. The Skill is optional.
+
+1. Go to **Settings → Reuse conversations → Read conversation library**. Check that the project has Markdown files.
+2. Open **View examples**, select the project and copy **Revisit key decisions**.
+3. Paste the prompt into Codex. Keep the project paths and reading instructions. Replace only the question.
+
+> Does “Start designing” require sign-in? Quote my decision with Claude Code, check for later changes, and cite the filename and line. Tell me if you can’t find evidence. Don’t change code yet.
+
+In the [handoff demo](https://etoilee-ai.github.io/catch/en/#agents), select **Download.md · Line 11** to check the original message that Codex quotes.
+
+For regular use, install **Catch Skill** under **Reuse conversations → Agent Skill**. It tells your agent where to find the library and how to follow its `AGENTS.md` reading guide.
 
 ## Privacy and limits
 
-- Browse and search locally without a Catch account or a model call. Diagnostics and usage statistics default off. [Storage, background archiving and exclusions](PRIVACY.md)
-- Catch can archive sessions still on disk at first launch and records it sees afterwards. It cannot recover conversations deleted before import.
-- Manual edits, scripts and shell commands can leave gaps. Catch keeps file references and selected change evidence. Keep your own backups of the original files.
+- Browsing and search run locally without a Catch account or model calls. Diagnostics and usage statistics default off. [Privacy and data](PRIVACY.md)
+- Copying a prompt sends nothing. Check the scope before sending it. The library can include archived chats and hidden projects. Your agent may send what it reads to its model using your existing login, permissions and billing.
+- Catch cannot recover chats deleted before import. Manual edits, scripts and shell commands can leave gaps. Catch keeps file references and selected change evidence. Keep your own backups of the original files.
 
 ## Development and contributions
 

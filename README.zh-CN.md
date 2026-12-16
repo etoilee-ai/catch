@@ -1,62 +1,76 @@
-<h1 align="center"><img src="apps/website/public/catch.png" width="42" height="42" align="absmiddle" alt=""> Catch</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/design/website/wordmark-dark.png">
+    <img src="docs/design/website/wordmark-light.png" width="144" alt="Catch">
+  </picture>
+</p>
+
+<h1 align="center">换个 Agent，不&NoBreak;用&NoBreak;从&NoBreak;头&NoBreak;讲。</h1>
 
 <p align="center">
-  <strong>换个 Agent，不用从头讲。</strong><br>
-  昨天和 Claude Code 定的需求，今天让 Codex 查到原话，接着写代码。
+  昨天和 Claude Code 定的需求，今天让 Codex 查到原话，接着写代码。<br>
+  Catch 按项目把对话存为本地 Markdown 文件，你和助手都能查。
 </p>
 
 <p align="center">
-  <strong><a href="https://etoilee-ai.github.io/catch/zh/#downloads">下载 Catch</a></strong>　macOS · Windows x64 测试版
+  <strong><a href="https://etoilee-ai.github.io/catch/zh/#downloads">下载 Catch</a></strong>　macOS · Windows&nbsp;x64 测试版　<a href="https://etoilee-ai.github.io/catch/zh/#find">在&NoBreak;线&NoBreak;演&NoBreak;示</a>&nbsp;·&nbsp;<a href="README.md">English</a>
 </p>
 
 <p align="center">
-  <a href="https://etoilee-ai.github.io/catch/zh/">
+  <a href="https://etoilee-ai.github.io/catch/zh/#agents">
     <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="docs/design/website/handoff-zh-demo.webp">
-      <img src="docs/design/website/handoff-zh.webp" width="100%" alt="海报设计工具示例。昨天和 Claude Code 约定下载时才需要登录。今天让 Codex 按约定改按钮，它引用原话，让用户直接进入编辑器。">
+      <source media="(max-width: 620px)" srcset="docs/design/website/handoff-zh-mobile.webp">
+      <img src="docs/design/website/handoff-zh.webp" width="100%" alt="海报工坊示例。用「开始制作」找回对话，Codex 引用首次下载.md 第 11 行，确认下载时才需要登录。">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://etoilee-ai.github.io/catch/zh/">官网演示</a>　·　<a href="#markdown-会话库与-skill">设置 Catch Skill</a>　·　<a href="PRIVACY.zh-CN.md">隐私与数据</a>　·　<a href="README.md">English</a>
+  原图　<a href="apps/website/public/screens/zh-search.webp">跨助手搜索</a>&nbsp;·&nbsp;<a href="apps/website/public/screens/zh-conversation.webp">项目对话</a>&nbsp;·&nbsp;<a href="apps/website/public/screens/zh-files.webp">资料出处</a>
 </p>
 
-## 点「开始制作」，要先登录吗？
+## 快速上手
 
-昨天你和 Claude Code 定下了海报工具的登录规则。今天换 Codex 做首页，怎么让它知道当时的决定？
+1. **[下载并打开 Catch](https://etoilee-ai.github.io/catch/zh/#downloads)**。本机已有的对话会按项目归类，默认每段对话导出一份 Markdown 文件。首次启动时可在「管理数据」中关闭导出。
+2. **找回原话**。搜一句自己说过的话，点开结果查看上下文。也可以在[官网示例](https://etoilee-ai.github.io/catch/zh/#find)里搜「开始制作」，找到两位助手的对话和《登录时机》文档。
+3. **继续工作**。原会话可用时，点「接着做」和原助手续聊，也可以[换个 Agent 接着做](#换个-agent-接着做)。
 
-Catch 把两个助手的对话按项目整理成**本地 Markdown 文件**。你可以自己查，也可以让助手查。
+<details>
+<summary>macOS 和 Windows 安装说明</summary>
 
-| 你记得的线索 | 怎么找 |
-| --- | --- |
-| 一句「点下载时再登录」 | 在[搜索示例](https://etoilee-ai.github.io/catch/zh/#find)里输入「下载」，打开原对话。 |
-| 改过首页文案 | 从文件的修改记录回到当时的提问，看看为什么要换掉「立即注册」。 |
-| 只记得讨论过登录 | 请 Codex 引用上次定的规则，核对出处后再改按钮。 |
+Mac 用户可在「关于本机」查看芯片，选择 Apple Silicon 或 Intel。Windows x64 测试版安装包暂未使用 Authenticode 签名，首次安装时 SmartScreen 可能提示发布者未知。Catch 会单独验证应用内更新的签名。
 
-## 安装和第一次使用
+</details>
 
-1. [下载安装包](https://etoilee-ai.github.io/catch/zh/#downloads)。Mac 可选 Apple Silicon 或 Intel，Windows x64 目前为测试版。
-2. 打开 Catch，等它按项目整理电脑上已有的对话。每段对话默认保存为一份本地 Markdown 文件。想关闭导出，可在首次启动时展开「管理数据」。
-3. 搜一句自己说过的话，点开结果阅读原文。原会话可用时，选择「接着做」就能和原来的助手继续聊。
+## 换个 Agent 接着做
 
-Windows 安装包暂未使用 Authenticode 签名，首次安装时 SmartScreen 可能提示发布者未知。Catch 会单独验证应用内更新的签名。
+已经找到原对话？可以把昨天和 Claude Code 定下的登录规则交给 Codex 实现。
 
-## Markdown 会话库与 Skill
+1. 打开原对话，点「接着做」旁的下拉箭头，选择 **「换个 Agent 接着做」**。
+2. 选择 Codex，编辑要带过去的上下文，补充指令「按昨天的决定改首页的『开始制作』按钮」。
+3. 点「脱敏并预览」，核对发送内容和工作目录，确认后点「发送并开始」。
 
-1. 打开「设置 → 会话复用」，点击「阅读会话库」，确认项目已有 Markdown 文件。你也可以用自己喜欢的编辑器打开它们。
-2. 展开「查看使用示例」，选择项目，复制一条带有项目目录的提问，粘贴到常用的助手中。保留目录，把问题换成你想找的事。
-3. 如果经常这样用，在「Agent Skill」下为助手安装 Catch Skill。它会告诉助手去哪里找会话库，以及如何按库里的 `AGENTS.md` 阅读原文。
+<a name="markdown-会话库与-skill"></a>
 
-> 上次说好用户什么时候才需要登录？请先引用原话，标出文件名和行号，再按这个决定改首页的「开始制作」按钮。找不到依据就先别改。
+## 让 Agent 核对当时的决定
 
-复制不会发送消息。发送前请检查内容。会话库可能包含归档对话和隐藏项目。助手读到的内容可能会发送给它的模型，登录、权限和费用沿用你选择的助手。
+忘了在哪次对话里做的决定？让 Codex 查阅这个项目的会话库，无需先安装 Skill。
+
+1. 在「设置 → 会话复用」中点「阅读会话库」，确认项目里已有 Markdown 文件。
+2. 点「查看使用示例」，选择项目，复制 **「回顾关键决策」** 的提问。
+3. 粘贴给 Codex，保留项目路径和阅读说明，只替换问题。
+
+> 点「开始制作」时需要登录吗？请引用我和 Claude Code 讨论时的原话，检查后来有没有改过，标明文件名和行号。找不到依据就告诉我，先别改代码。
+
+在[官网示例](https://etoilee-ai.github.io/catch/zh/#agents)中，点「首次下载.md · 第 11 行」就能核对 Codex 引用的原话。
+
+经常查阅历史，可以在「会话复用 → Agent Skill」里安装 **Catch Skill**。它会告诉助手去哪里找会话库，以及如何按库里的 `AGENTS.md` 阅读原文。
 
 ## 隐私和记录范围
 
-- 浏览和搜索都在本机完成，无需注册，也不调用模型。错误诊断和使用统计默认关闭。[查看数据位置、后台归档和排除设置](PRIVACY.zh-CN.md)
-- Catch 能收录首次使用时电脑上仍有的历史和之后读到的记录。收录前已删除的对话无法恢复。
-- 手工、脚本和终端命令所做的修改可能没有记录。Catch 只保存文件位置和部分修改线索，请另外备份文件原件。
+- 浏览和搜索都在本机完成，无需注册，也不调用模型。错误诊断和使用统计默认关闭。[隐私与数据](PRIVACY.zh-CN.md)
+- 复制提问不会发送消息。会话库可能包含归档对话和隐藏项目，发送前请核对范围。助手可能把读到的内容发给模型，登录、权限和费用沿用你选择的助手。
+- 收录前已删除的对话无法恢复。手工、脚本和终端命令所做的修改可能没有记录。Catch 只保存文件位置和部分修改线索，请另外备份文件原件。
 
 ## 开发和参与
 

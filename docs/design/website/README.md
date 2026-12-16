@@ -2,7 +2,11 @@
 
 [官网](https://etoilee-ai.github.io/catch/)的中英文首页沿用深色星空和蓝紫色流光。V4 以「海报工坊」
 为例，展示昨天用 Claude Code 确定登录时机，今天用 Codex 修改首页按钮的过程。
-`approved.html` 是初版设计存档，不参与构建。`handoff-*.webp` 仍供仓库 README 使用。
+`approved.html` 是初版设计存档，不参与构建。
+
+仓库的中英文 README 使用 `wordmark-light.png` 和 `wordmark-dark.png` 适配浅色和深色主题。
+`handoff-*.webp` 取自[官网的示例截图](../../../apps/website/public/screens)，叠加原话和引用。
+窄屏使用 `-mobile.webp`，保留搜索结果和 Codex 的引用。更新时请同步两种语言和两种尺寸。
 
 ## 演示与阅读顺序
 
