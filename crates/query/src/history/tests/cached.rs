@@ -115,11 +115,12 @@ fn every_append_boundary_matches_a_full_read_with_neighbor_sensitive_projection(
         }
     }
     let raw = b"header\n\nimage\nevent\r\nresult\nimage\nevent\n\xffbad\npartial";
+    // The index only identifies the source. Each split gets fresh bytes and a fresh cache.
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("s.jsonl");
+    let (writer, adapters) = large::indexed(dir.path(), &path, Neighbors);
     for split in 0..raw.len() {
-        let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("s.jsonl");
         std::fs::write(&path, &raw[..split]).unwrap();
-        let (writer, adapters) = large::indexed(dir.path(), &path, Neighbors);
         let cache = HistoryCache::default();
         cache.read_scoped(&adapters, writer.reader(), "test", "s", None).unwrap();
         append(&path, &raw[split..]);
@@ -129,9 +130,9 @@ fn every_append_boundary_matches_a_full_read_with_neighbor_sensitive_projection(
             json(read(&adapters, writer.reader(), "test", "s").unwrap()),
             "split {split}"
         );
-        drop(writer);
-        dir.close().unwrap();
     }
+    drop(writer);
+    dir.close().unwrap();
 }
 
 #[cfg(unix)]
