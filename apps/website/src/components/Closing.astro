@@ -15,7 +15,7 @@ const sample = locale==="zh" ? "docs/development.zh-CN.md#浏览器预览" : "CO
   <h2>{t.closingFirst}<span>{t.closingAccent}</span></h2>
   {release ? <>
     <DownloadButton locale={locale} icon />
-    <p class="download-meta">v{release.version} · {t.stableRelease}</p>
+    <p class="download-meta">v{release.version}{!release.windows && ` · ${t.stableRelease}`}</p>
   </> : <a class="button primary" href={repository+"/blob/main/"+sample}>{t.sample}<Icon name="corner"/></a>}
-  <div class="closing-platforms">macOS　·　{(!release || release.windows) && "Windows　·　"}{t.openSource}</div>
+  <div class="closing-platforms">{release?.windows ? t.releasePlatforms : release ? "macOS" : "macOS　·　Windows"}　·　{t.openSource}</div>
 </section>
