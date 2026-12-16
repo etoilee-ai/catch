@@ -1,47 +1,65 @@
-<img src="apps/website/public/catch.png" width="64" alt="">
+<h1 align="center"><img src="apps/website/public/catch.png" width="42" height="42" align="absmiddle" alt=""> Catch</h1>
 
-# Catch
+<p align="center">
+  <strong>Switch agents. Keep the context.</strong><br>
+  Plan a feature with Claude Code. Ask Codex to find the original decision and write the code.
+</p>
 
-[简体中文](README.zh-CN.md) · [Website](https://etoilee-ai.github.io/catch/en/) · [Download](https://etoilee-ai.github.io/catch/en/#downloads) · [Markdown and Skill](#markdown-and-skill) · [Try the sample](CONTRIBUTING.md#try-the-sample) · [Privacy](PRIVACY.md) · [Roadmap](ROADMAP.md)
+<p align="center">
+  <strong><a href="https://etoilee-ai.github.io/catch/en/#downloads">Download Catch</a></strong> &nbsp; macOS · Windows x64 Beta
+</p>
 
-**Keep your chats as Markdown. Let your agent quote them.**
+<p align="center">
+  <a href="https://etoilee-ai.github.io/catch/en/">
+    <picture>
+      <source media="(prefers-reduced-motion: no-preference)" srcset="docs/design/website/handoff-en-demo.webp">
+      <img src="docs/design/website/handoff-en.webp" width="100%" alt="Poster editor example. Yesterday you told Claude Code to ask for sign-in only on download. Today Codex cites that chat and makes the start button open the editor directly.">
+    </picture>
+  </a>
+</p>
 
-Catch saves local **Claude Code** and **Codex** conversations as Markdown files, organized by project. Search for a phrase, open the original chat, or use the optional **Catch Skill** to have your agent find and cite it. Browsing requires no Catch account or model call.
+<p align="center">
+  <a href="https://etoilee-ai.github.io/catch/en/">Interactive demo</a> &nbsp;·&nbsp; <a href="#markdown-and-skill">Set up Catch Skill</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Privacy</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-![Catch showing daily activity and conversation counts for sample projects](docs/design/v1/daily-activity.png)
+## Should “Start designing” open a sign-in page?
 
-*The desktop UI with [sample data](fixtures/engine-preview/design/README.md). English and Chinese are available.*
+Yesterday you and Claude Code worked out when to ask people to sign in to your poster editor. Today Codex is building the homepage. How do you bring that decision into the new chat?
 
-## Try Catch
+Catch saves chats from both agents as **local Markdown files** organized by project. Search them yourself or ask your agent to look something up.
 
-- **Explore without importing your history.** [Run the fixture preview](CONTRIBUTING.md#try-the-sample) in a browser. Open `PRD.md` in the sample project and follow a recorded change back to the conversation.
-- **Use your own history.** [Build the desktop app](CONTRIBUTING.md#run-the-desktop-app) from this checkout. Catch reads local session files and creates an archive. You can turn off Markdown export during setup. See [what stays on disk](PRIVACY.md) before starting.
-- **Install Catch.** [Download Catch](https://etoilee-ai.github.io/catch/en/#downloads) for macOS (Apple Silicon or Intel) or Windows x64 (Beta). The Windows installer has no Authenticode signature, so SmartScreen may show an unknown publisher on first install. Catch verifies in-app updates with its own signing key.
+| What you remember | How to find the decision |
+| --- | --- |
+| A phrase about downloading | Type “download” in the [search demo](https://etoilee-ai.github.io/catch/en/#find) and open the original chat. |
+| A change to the homepage copy | Follow the file’s recorded changes to see why you dropped “Sign up now”. |
+| Just the topic | Ask Codex to cite the sign-in rule and check the source before changing the button. |
 
-## From a file back to a decision
+## Install and find your first conversation
 
-1. **Find the work.** Search for something you asked, or open a project and browse its conversations and documents.
-2. **Check the source.** Open a document's recorded changes to see the prompt and jump to the conversation. Catch can only show evidence it has. Manual edits, scripts and shell commands can leave gaps.
-3. **Continue.** Resume with the original agent when its session is available. The agent uses your existing login, permissions and billing.
+1. [Download Catch](https://etoilee-ai.github.io/catch/en/#downloads) for macOS (Apple Silicon or Intel) or Windows x64 (Beta).
+2. Open Catch and let it organize existing chats by project. By default, Catch saves a local Markdown file for each chat. To turn off export during setup, expand **Manage data**.
+3. Search for something you said and open the result. When the original session is available, you can resume it with the same agent.
 
-Catch can archive history still on disk at first launch and records it sees afterwards. It cannot recover sessions already gone before import. The archive keeps references to files and selected change evidence. Keep your own backups of the files.
+The Windows installer has no Authenticode signature. SmartScreen may show an unknown publisher on first install. Catch verifies in-app updates with its own signing key.
 
 ## Markdown and Skill
 
-**We recommend the local Markdown library and the Catch Skill for working with past conversations.** For example, you can ask Codex to pick up a decision you made with Claude Code.
+1. Open **Settings → Reuse conversations → Read conversation library**. Check that the project has Markdown files. You can read them in your favorite editor.
+2. In **View examples**, select the project and copy a prompt into your agent. Keep the project folders in the prompt and replace the question with yours.
+3. For regular use, install **Catch Skill** under **Agent Skill**. It shows your agent where to find the library and how to follow its `AGENTS.md` reading guide.
 
-1. Open **Settings → Reuse conversations**. Choose **Read conversation library** to check that the project has Markdown files. Each file contains a conversation.
-2. Under **Agent Skill**, install the Skill for the agent you use. It points the agent to the library and its `AGENTS.md` reading guide.
-3. In **View examples**, select the project, copy a prompt and paste it into your agent. The prompt includes the project's folders, so you can also try it before installing the Skill.
+> When did we decide to require sign-in? Quote the original chat with the filename and line number, then update “Start designing” accordingly. If you can’t find the decision, leave the button as it is.
 
-> What did we decide about the login flow in this project? Cite the original conversation, then tell me what remains open.
+Copying a prompt sends nothing. Review it before sending. The library can include archived chats and hidden projects. Your agent may send what it reads to its model using your existing login, permissions and billing.
 
-Copying a prompt sends nothing. Review it before sending. The library can include archived conversations and hidden projects. An agent may send what it reads to its model.
+## Privacy and limits
 
-## Privacy and contributions
+- Browse and search locally without a Catch account or a model call. Diagnostics and usage statistics default off. [Storage, background archiving and exclusions](PRIVACY.md)
+- Catch can archive sessions still on disk at first launch and records it sees afterwards. It cannot recover conversations deleted before import.
+- Manual edits, scripts and shell commands can leave gaps. Catch keeps file references and selected change evidence. Keep your own backups of the original files.
 
-Indexing runs locally. You can read the generated Markdown in another editor. In builds configured to send reports, **error diagnostics and usage statistics both default off**. See [Privacy](PRIVACY.md) for settings, background archiving, network access and exclusions.
+## Development and contributions
 
-[Contribute](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Report a security concern](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+[Try the desktop UI with isolated sample data](CONTRIBUTING.md#try-the-sample) · [Build from source](CONTRIBUTING.md#run-the-desktop-app) · [Contribute](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
-[MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Report a security concern](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

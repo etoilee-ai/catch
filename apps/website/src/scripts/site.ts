@@ -1,7 +1,7 @@
 import { languageHref, isLocale, preferenceKey } from "../i18n/locale.ts";
 import { messages } from "../i18n/messages.ts";
 import { setupDownloads } from "./downloads.ts";
-import { setupDemo } from "./demo.ts";
+import { setupDemo, setupPlayback } from "./demo.ts";
 import { setupStarfield } from "./starfield.ts";
 
 export function setupSite(): void {
@@ -44,5 +44,6 @@ export function setupSite(): void {
     button.addEventListener("click", () => copy(button.dataset.copy!));
   });
   setupDemo(t);
+  setupPlayback(t);
   setupStarfield(reducedMotion);
 }

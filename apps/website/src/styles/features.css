@@ -1,8 +1,8 @@
 .agent-section {
-  padding-top: 103px;
+  padding-top: 108px;
   scroll-margin-top: 8px;
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: 0.82fr 1.42fr;
   gap: 52px;
   align-items: center;
 }
@@ -13,6 +13,9 @@
 }
 .agent-copy h2 {
   margin: 20px 0 16px;
+}
+.agent-section h2 span {
+  display: block;
 }
 .agent-copy p,
 .work > p,
@@ -30,32 +33,6 @@
   color: var(--accent);
   font-size: 16px;
 }
-.agent-chat {
-  background: linear-gradient(145deg, #23232b, #191a1b 72%);
-  border: 1px solid #bdb9ff33;
-  padding: 0 28px;
-  border-radius: 16px;
-  box-shadow:
-    0 30px 80px #0505164d,
-    0 0 125px #6456de0e;
-}
-.terminal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #adaeb8;
-  padding: 16px 0;
-  border-bottom: 1px solid #ffffff14;
-}
-.who {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  font-size: 16px;
-  color: #f0f0ee;
-  font-weight: 550;
-}
 .agent-ring {
   display: block;
   width: 17px;
@@ -66,34 +43,10 @@
     inset 0 0 0 2px #22232a,
     inset 0 0 0 3px #9ed7fa;
 }
-.chat-user {
-  padding: 13px 19px;
-  margin: 32px 0 32px auto;
-  border-radius: 13px 13px 3px 13px;
-  background: #33324b;
-  color: #eeedff;
-  width: fit-content;
-  font-size: 17px;
-  line-height: 1.8;
-}
-.citation {
-  border-left: 3px solid #acacf4;
-  padding: 12px 0 12px 14px;
-}
-.citation p {
-  font-size: 17px;
-  color: #ededed;
-  line-height: 1.75;
-  margin-bottom: 14px;
-}
-.cite {
-  font-size: 14px;
-  gap: 7px;
-}
 .caution {
   color: #a6a7a3;
   font-size: 12px;
-  padding: 17px 0 18px;
+  padding-top: 16px;
   margin-top: 26px;
   border-top: 1px solid #ffffff12;
 }

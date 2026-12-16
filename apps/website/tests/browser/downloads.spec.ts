@@ -48,7 +48,7 @@ for (const locale of ["zh", "en"] as const) {
     await expect(page.locator('#downloads a[href$=".dmg"]')).toHaveCount(2);
   });
 
-  for (const section of [".nav", ".closing"]) {
+  for (const section of [".nav", ".hero-actions", ".closing"]) {
     for (const [chip, key] of [
       ["arm", "arm64"],
       ["x86", "x64"],
@@ -58,7 +58,7 @@ for (const locale of ["zh", "en"] as const) {
         await page.goto(`/catch/${locale}/`);
         const primary = page.locator(`${section} [data-download]`);
         await expect(primary).toHaveAttribute("href", release.mac[key]);
-        await expect(page.locator("[data-download]")).toHaveCount(2);
+        await expect(page.locator("[data-download]")).toHaveCount(3);
         for (const link of await page.locator("[data-download]").all()) {
           await expect(link).toHaveAttribute("href", release.mac[key]);
         }

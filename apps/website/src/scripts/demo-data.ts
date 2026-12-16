@@ -14,7 +14,7 @@ export function demoConversations(t: Messages) {
     {
       id: "layout",
       file: t.layoutDoc,
-      changedFile: "homepage.tsx",
+      changedFile: t.changedFile,
       text: t.layoutPrompt,
       match: t.demoSearch,
       reply: t.layoutReply,

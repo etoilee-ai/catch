@@ -14,7 +14,7 @@ const topics = ["supported","history","skill","export","access","trace","downloa
       <summary>{t[`${topic}Question`]}<span aria-hidden="true">+</span></summary>
       <p>
         {topic === "download" && release ? (release.windows ? t.packageAnswer : t.macOnly) : t[`${topic}Answer`]}
-        {topic === "trace" && <code id="trace">catch file src/homepage.tsx --lines 81-83</code>}
+        {topic === "trace" && <code id="trace">catch file "{t.changedFile}" --lines 1-3</code>}
       </p>
     </details>)}
   </div>

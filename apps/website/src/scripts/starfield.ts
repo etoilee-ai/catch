@@ -17,7 +17,7 @@ export function setupStarfield(reducedMotion: boolean): void {
     for (const p of particles) {
       const fade = Math.min(1, Math.abs((p.x - width / 2) / width) * 2 + (p.y / height) * 0.4);
       const opacity = p.alpha * fade * (0.8 + Math.sin(time * 0.00035 + p.phase) * 0.2);
-      ctx.fillStyle = `rgba(179,186,158,${opacity})`;
+      ctx.fillStyle = `rgba(213,211,255,${opacity})`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
       ctx.fill();
