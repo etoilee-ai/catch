@@ -122,15 +122,17 @@ For a Windows-sensitive change, run manual validation when needed and fix failur
 the full Windows suite a routine merge gate.
 
 Choose `core`, `installer` or `all` in **Windows validation**. Core runs can reuse a successful
-build on the same branch or on main. For installer checks, run **Windows Rust dependency archive**
-on main after a toolchain or dependency change to refresh the weekly archive early. The seed
-and manual build must use the same Cargo settings. The archive includes third-party dependencies
-for desktop tests, the Dev package and the offline ACP peer. A missing archive falls back to
-a cold build.
+build on the same branch or on main. **Windows Rust dependency archive** checks for a matching
+archive when the lockfile, a Cargo manifest, the Rust toolchain or `.cargo/` changes on main.
+It also runs weekly to cover hosted image changes. Run it manually on main to refresh early.
+The seed and manual build must use the same Cargo settings. The archive contains compiled
+third-party dependencies for desktop tests, the Dev package and the offline ACP peer.
+Cargo fetches Windows sources during restore. A missing archive falls back to a cold build.
 
-The manual workflow uses the `windows-ci` nextest profile. It reports slow tests once a minute
+Manual and release Windows tests use the `windows-ci` nextest profile. It reports slow tests once a minute
 and terminates a test after three minutes. Compare Cargo's `Finished` line and nextest's
-`Summary` separately, and check for a cache hit before comparing build times.
+`Summary` separately, and check for a cache hit before comparing build times. Only the manual
+Dev installer skips NSIS compression. Release test settings are scoped to the workspace test step.
 
 The manual installer job checks Markdown retention on an ephemeral hosted Windows desktop.
 It requires unused Dev profile directories, opens the two installed app exports in Vim after

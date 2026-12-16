@@ -217,6 +217,10 @@ jobs:
         timeout-minutes: 30
         env:
           CATCH_RELEASE_CHANNEL: dev
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          NEXTEST_PROFILE: windows-ci
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
         run: |
           cargo nextest run --workspace --locked
           # Free the test build's disk space before compiling the release packages.

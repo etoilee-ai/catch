@@ -1,6 +1,14 @@
 name: Windows Rust dependency archive
 
 on:
+  push:
+    branches: [main]
+    # Match CACHE_INPUTS. The weekly job also covers changes to the hosted image.
+    paths:
+      - "Cargo.lock"
+      - "**/Cargo.toml"
+      - "rust-toolchain.toml"
+      - ".cargo/**"
   schedule:
     - cron: "37 3 * * 1"
   workflow_dispatch:

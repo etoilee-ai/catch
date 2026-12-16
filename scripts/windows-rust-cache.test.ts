@@ -25,6 +25,17 @@ const seed = {
   head_sha: source.head_sha,
 };
 
+test("main refreshes the Windows archive when a hashed Cargo input changes", () => {
+  const producer = readFileSync(new URL(`../${seed.path}`, import.meta.url), "utf8");
+  const push = producer.split("\n  push:\n")[1]?.split(/\n  \w/u)[0];
+  assert.ok(push, "Refresh Windows dependencies on push (docs/testing.md#windows-validation)");
+  assert.match(push, /branches: \[main\]/u);
+  const inputs = producer.match(/hashFiles\((.+)\)/u)?.[1];
+  assert.ok(inputs);
+  const paths = [...push.matchAll(/^      - (.+)$/gmu)].map((match) => match[1].replaceAll('"', ""));
+  assert.deepEqual(paths.sort(), [...inputs.matchAll(/'([^']+)'/gu)].map((match) => match[1]).sort());
+});
+
 test("the Windows archive warms the installer and smoke peer with matching Cargo inputs", () => {
   const producer = readFileSync(new URL(`../${seed.path}`, import.meta.url), "utf8");
   const consumer = readFileSync(
