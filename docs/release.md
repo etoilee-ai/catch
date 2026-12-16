@@ -37,6 +37,19 @@ Windows 安装包目前**没有 Authenticode 代码签名**（还没有证书；
 
 保管好 Tauri 私钥，已安装的版本会用包内公钥验证后续更新。确保 GitHub 允许工作流创建版本标签及发布 Release，并保留已发布的标签与附件。建议启用 [Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)。
 
+## PostHog
+
+官方桌面包直连 PostHog 美国区。确认 Catch 项目已启用 **Discard client IP data** 并关闭 GeoIP 转换后，在 GitHub 仓库的 **Settings → Secrets and variables → Actions → Variables** 配置两个仓库级变量。
+
+| 变量 | 值 |
+|---|---|
+| `CATCH_POSTHOG_HOST` | `https://us.i.posthog.com`，上传器自动追加 `/batch/` |
+| `CATCH_POSTHOG_TOKEN` | Catch 项目的 Project Token（`phc_…`）。令牌会编入桌面程序，严禁使用个人 API 密钥。 |
+
+Release 和手动 Nightly 构建读取同一组变量。任一变量缺失或为空时，构建出的程序不采集也不上报遥测。修改变量只影响后续构建。发布验收设置 `CATCH_TELEMETRY=0`，不会产生使用统计或诊断报告。
+
+两项上报默认关闭。验证直连时，使用独立的测试数据目录，只开启使用统计，重启后在 PostHog 核对 `app_opened` 的渠道和版本，并确认没有 IP 和地理位置字段。正式版看板按 `catch_app = catch-v1` 和 `channel = stable` 筛选。详见[事件清单](TELEMETRY.md)和[隐私声明](../PRIVACY.zh-CN.md)。
+
 ## 自动更新说明
 
 摘要、打包、签名和发布都在 GitHub Actions，先检查源 SHA 的 CI、版本格式及正式版 tag 冲突，再由输入解析在 `release` 环境中调用

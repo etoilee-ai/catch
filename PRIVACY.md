@@ -33,6 +33,8 @@ When a conversation’s project is unclear, Catch can read project information f
 
 **Diagnostics and statistics.** In builds with a reporting destination, error diagnostics and usage statistics both default **off**. Enable each separately under **Settings → General**. Turning either off deletes its unsent records. This does not recall reports already delivered. Launching with `CATCH_TELEMETRY=0` disables both. Development builds and the Catch CLI do not upload telemetry.
 
-Reports use fixed event codes, categories and counts, with version, platform and language information. Errors use an installation identifier and usage events use a separate random identifier. Reports exclude conversations, prompts, file names, paths, project names and search terms. PostHog receives reports through a managed proxy using Cloudflare. The services see the network address in transit. See the [event catalog](docs/TELEMETRY.md) and [data flow](docs/adr/0009-anonymous-diagnostics-and-usage-statistics.md) for fields, identifiers and IP handling.
+Reports use fixed event codes, categories and counts, with version, platform and language information. Errors use an installation identifier and usage events use a separate random identifier. Reports exclude conversations, prompts, file names, paths, project names and search terms.
+
+If you enable either option, Catch sends those reports directly over HTTPS to PostHog in the United States (`us.i.posthog.com`). PostHog sees your IP address during the connection. We configure the Catch project to discard the address before storing events and to skip location lookup. See the [event catalog](docs/TELEMETRY.md) and [data flow](docs/adr/0009-anonymous-diagnostics-and-usage-statistics.md) for fields, identifiers and IP handling.
 
 If you think private content has been exposed, follow [SECURITY.md](SECURITY.md). Keep transcripts and databases out of public reports.

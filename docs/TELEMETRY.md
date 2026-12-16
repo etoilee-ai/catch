@@ -6,7 +6,10 @@ destination (`CATCH_POSTHOG_TOKEN`, `CATCH_POSTHOG_HOST`).
 
 ## From the app to PostHog
 
-The uploader posts to PostHog's `/batch/` endpoint on Catch's own proxy domain (ADR-0009 §5).
+The Rust uploader sends HTTPS requests directly to `https://us.i.posthog.com/batch/`
+(ADR-0009 §5). Set `CATCH_POSTHOG_HOST` to the origin only. The uploader appends `/batch/`.
+See the [release configuration](release.md#posthog) for the required project settings.
+
 Usage and errors travel separately so that nothing sent joins `anon_id` to `install_id`: each
 request holds one kind only, and each kind has its own upload timer, the second starting half an
 interval after the first. Request times and retries move the timers afterwards; the separation of
@@ -36,9 +39,9 @@ An error request has the same shape with `install_id` as every record's `distinc
 - PostHog's answer decides what happens to the batch: 200 deletes it from the outbox; 400 means a
   broken client, so the batch is dropped; 413 halves it; 429, 5xx and network errors keep it for a
   later retry.
-- What this guarantees is that no identifier or stored field links the two streams. PostHog and
-  its proxy see the same IP address for both and discard it; this cannot rule out a statistical
-  guess from times and common properties when very few people use a given version and OS.
+- No identifier or stored field links the two streams. PostHog can see the source IP in transit.
+  The Catch project discards IP addresses before storing events and disables GeoIP enrichment.
+  Timing and common properties can still suggest a link in small populations.
 
 ## Common properties
 
