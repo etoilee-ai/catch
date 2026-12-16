@@ -34,6 +34,15 @@ function headingText(node: RootContent | undefined) {
   return child?.type === "text" ? child.value : undefined;
 }
 
+// Only text and code survive the card's Markdown allowlist as readable leaves.
+// Look through containers so an empty list or a quoted rule cannot suppress fallback.
+function hasContent(node: RootContent): boolean {
+  if (node.type === "text" || node.type === "code" || node.type === "inlineCode")
+    return node.value.trim().length > 0;
+  if (node.type === "footnoteReference") return true;
+  return "children" in node && node.children.some(hasContent);
+}
+
 function localizeNotes(tree: Root, version: string, locale: Locale) {
   const title = headingText(tree.children[0]);
   if (title === version || title === `v${version}`) tree.children.shift();
@@ -61,6 +70,6 @@ function localizeNotes(tree: Root, version: string, locale: Locale) {
     if (!current) return;
     current.push(node);
   }
-  const selected = [sections[locale], sections.en, sections.zh].find((section) => section?.length);
+  const selected = [sections[locale], sections.en, sections.zh].find((section) => section?.some(hasContent));
   if (current) tree.children = [...(selected ?? []), ...definitions];
 }
