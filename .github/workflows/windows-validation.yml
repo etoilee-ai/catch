@@ -61,6 +61,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+      # Both the cache key and cargo fetch invoke rustup. Only one can install the toolchain.
+      - name: Initialize the pinned Rust toolchain
+        run: rustc -vV
       - name: Restore Windows Rust dependencies and fetch crate sources
         shell: bash
         env:

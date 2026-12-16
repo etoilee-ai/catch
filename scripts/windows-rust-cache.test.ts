@@ -48,6 +48,14 @@ test("the Windows archive warms the installer and smoke peer with matching Cargo
     assert.ok(expected, `Missing ${key} in Windows validation (docs/testing.md#windows-validation)`);
     assert.equal(producer.match(setting)?.[1], expected, `Mismatched Windows archive input ${key}`);
   }
+  const desktop = consumer.split("\n  desktop-windows:\n")[1];
+  const toolchain = desktop.indexOf("rustc -vV");
+  assert.ok(
+    toolchain >= 0 &&
+      toolchain < desktop.indexOf("node scripts/windows-rust-cache.ts restore") &&
+      toolchain < desktop.indexOf("cargo fetch --locked"),
+    "Install the pinned toolchain before restore and fetch can race rustup on a fresh Windows runner",
+  );
   const peer = consumer.match(/cargo build .+--bin catch-fake-acp-agent/u)?.[0];
   assert.ok(peer);
   const archive = producer.indexOf("node scripts/windows-rust-cache.ts archive");
