@@ -8,7 +8,7 @@ on:
         type: string
         required: false
       notes:
-        description: "Release notes shown in Catch (blank: AI-grouped Chinese summary)"
+        description: "Release notes shown in Catch (blank: AI-generated Chinese and English summaries)"
         type: string
         required: false
       bootstrap:

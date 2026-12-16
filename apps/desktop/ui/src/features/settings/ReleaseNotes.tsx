@@ -1,5 +1,6 @@
 import { Lexer } from "marked";
 
+import { defineMessages, type Locale, useLocale } from "../../lib/i18n";
 import { MarkdownContent } from "../../shared/MarkdownContent";
 import { ExternalLinkProblem, useExternalLink } from "../../widgets/ExternalLink";
 
@@ -7,7 +8,7 @@ const elements = ["p", "strong", "em", "code", "ul", "ol", "li", "br", "h4", "h5
 
 export function ReleaseNotes({ text, version }: { text: string; version: string }) {
   const { openLink, problem } = useExternalLink();
-  const body = withoutVersionHeading(text, version);
+  const body = localizedNotes(text, version, useLocale());
   return (
     <>
       <MarkdownContent text={body} allowedElements={elements} onOpenLink={openLink} />
@@ -15,19 +16,35 @@ export function ReleaseNotes({ text, version }: { text: string; version: string 
     </>
   );
 }
-function withoutVersionHeading(text: string, version: string): string {
-  // Parse a heading rather than matching raw lines, so code and other authored text stay intact.
-  // Marked normalizes CRLF before tokenizing; offsets must refer to the same normalized source.
-  const normalized = text.replace(/\r\n?/gu, "\n");
-  let offset = 0;
-  for (const token of Lexer.lex(normalized)) {
-    if (token.type === "space") {
-      offset += token.raw.length;
-      continue;
+
+// These top-level headings are also the language labels on GitHub Releases.
+const headings = defineMessages({ label: "简体中文" }, { label: "English" });
+
+function localizedNotes(text: string, version: string, locale: Locale): string {
+  // Match only top-level headings, never heading-like lines inside code or quotes.
+  const tokens = Lexer.lex(text);
+  const first = tokens.findIndex((token) => token.type !== "space");
+  const heading = tokens[first];
+  const hasVersion =
+    heading?.type === "heading" && (heading.text === version || heading.text === `v${version}`);
+  const body = hasVersion ? tokens.slice(first + 1) : tokens;
+  const original = () => (hasVersion ? body.map((token) => token.raw).join("") : text);
+  const sections: Partial<Record<Locale, string>> = {};
+  let current: Locale | undefined;
+  for (const token of body) {
+    if (token.type === "heading" && token.depth === 3) {
+      const language =
+        token.text === headings.zh.label ? "zh" : token.text === headings.en.label ? "en" : undefined;
+      if (language) {
+        if (sections[language] !== undefined) return original();
+        current = language;
+        sections[current] = "";
+        continue;
+      }
     }
-    if (token.type === "heading" && (token.text === version || token.text === `v${version}`))
-      return normalized.slice(offset + token.raw.length);
-    break;
+    // Preserve unstructured manual notes, even if a later heading names a language.
+    if (current) sections[current] += token.raw;
+    else if (token.type !== "space") return original();
   }
-  return text;
+  return sections[locale]?.trimEnd() || sections.en?.trimEnd() || sections.zh?.trimEnd() || original();
 }

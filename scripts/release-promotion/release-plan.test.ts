@@ -74,19 +74,49 @@ test("generated artifacts bind the version, baseline, notes and complete PR evid
     },
   ];
   const result = {
-    summary: { items: [{ title: "更新检查", text: "修复更新检查。", commits: [source.sha] }], excluded: [] },
+    summary: {
+      items: [
+        {
+          title: "更新检查",
+          titleEn: "Update checks",
+          textEn: "Fixed update checks.",
+          text: "修复更新检查。",
+          commits: [source.sha],
+        },
+      ],
+      excluded: [],
+    },
     generation: {
       protocol: "responses" as const,
       baseUrl: "https://api.example.test/v1",
       model: "fixture",
       responseId: "resp_fixture",
       responseModel: "fixture",
-      promptVersion: 2,
+      promptVersion: 3,
     },
   };
   const generated = generatedNotes(source.repository, source.sha, "0.1.8", "v0.1.7", sources, result);
   const plan = sealPlan({ ...source, version: "0.1.8", ...generated });
-  assert.equal(plan.notes, "## 0.1.8\n\n- **更新检查**：修复更新检查。");
+  assert.equal(
+    plan.notes,
+    "## 0.1.8\n\n### 简体中文\n\n- **更新检查**：修复更新检查。\n\n### English\n\n- **Update checks**: Fixed update checks\\.",
+  );
+  const v2 = sealPlan({
+    ...plan,
+    notes: "## 0.1.8\n\n- **更新检查**：修复更新检查。",
+    evidence: {
+      kind: "generated",
+      baseTag: "v0.1.7",
+      sources,
+      summary: {
+        items: [{ title: "更新检查", text: "修复更新检查。", commits: [source.sha] }],
+        excluded: [],
+      },
+      generation: { ...result.generation, promptVersion: 2 },
+    },
+  });
+  assert.deepEqual(validatePlan(JSON.parse(JSON.stringify(v2)), source), v2);
+  assert.throws(() => sealPlan({ ...plan, notes: v2.notes }), /release inputs/u);
   assert.deepEqual(plan.evidence, {
     kind: "generated",
     baseTag: "v0.1.7",
@@ -139,4 +169,20 @@ test("generated artifacts bind the version, baseline, notes and complete PR evid
     assert.throws(() => validatePlan(changed, source), /release inputs/u);
   }
   assert.throws(() => sealPlan({ ...source, version: "0.1.9", ...generated }), /release inputs/u);
+});
+
+test("a release without commits can restore the original single-language empty summary", () => {
+  const plan = sealPlan({
+    ...source,
+    version: "0.1.8",
+    notes: "## 0.1.8\n\n本次没有面向用户的功能变更。",
+    evidence: {
+      kind: "generated",
+      baseTag: "v0.1.7",
+      sources: [],
+      summary: { items: [], excluded: [] },
+      generation: null,
+    },
+  });
+  assert.deepEqual(validatePlan(JSON.parse(JSON.stringify(plan)), source), plan);
 });

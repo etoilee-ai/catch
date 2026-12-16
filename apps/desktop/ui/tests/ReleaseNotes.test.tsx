@@ -16,6 +16,8 @@ it("renders generated inline punctuation literally and emphasizes only the title
       items: [
         {
           title: "更新重试",
+          titleEn: "Retry updates",
+          textEn: "Retry **once**.",
           text: "保留 ~~字面内容~~、`code`、*星号* 与 &copy;。",
           commits: [sha],
         },
@@ -57,3 +59,61 @@ it.each(["    ## 0.5.0", "```\n## 0.5.0\n```", "## 0.5.0 的兼容说明", "## 0
     expect(container.textContent).toContain("0.5.0");
   },
 );
+
+it.each(["zh", "en"] as const)("shows only the generated %s section", (locale) => {
+  const sha = "a".repeat(40);
+  const summary = validateSummary(
+    {
+      items: [
+        {
+          title: "更新重试",
+          text: "支持重试。",
+          titleEn: "Retry updates",
+          textEn: "Retry after a failure.",
+          commits: [sha],
+        },
+      ],
+      excluded: [],
+    },
+    [{ sha, title: "Retry updates", prs: [] }],
+  );
+  const { container } = renderWithProviders(
+    <ReleaseNotes version="0.5.0" text={renderSummary("0.5.0", summary)} />,
+    { api: createFakeApi(testData), locale },
+  );
+  expect(container.textContent?.trim()).toBe(
+    locale === "zh" ? "更新重试：支持重试。" : "Retry updates: Retry after a failure.",
+  );
+});
+
+it("falls back to English for an empty Chinese section", () => {
+  const { container } = renderWithProviders(
+    <ReleaseNotes
+      version="0.5.0"
+      text={"## 0.5.0\r\n\r\n### 简体中文\r\n\r\n### English\r\n\r\n- Retry updates"}
+    />,
+    { api: createFakeApi(testData) },
+  );
+  expect(container.textContent?.trim()).toBe("Retry updates");
+});
+
+it("keeps unstructured manual notes even when a later heading names a language", () => {
+  const { container } = renderWithProviders(
+    <ReleaseNotes version="0.5.0" text={"## 0.5.0\n\nFirst paragraph\n\n### English\n\nSecond paragraph"} />,
+    { api: createFakeApi(testData) },
+  );
+  expect(container.textContent).toContain("First paragraph");
+  expect(container.textContent).toContain("Second paragraph");
+});
+
+it("ignores language markers inside fenced code and keeps the remaining section", () => {
+  const { container } = renderWithProviders(
+    <ReleaseNotes
+      version="0.5.0"
+      text={"### 简体中文\n\n示例\n\n```\n### English\n```\n\n最后一行\n\n### English\n\nExample"}
+    />,
+    { api: createFakeApi(testData) },
+  );
+  expect(container.textContent).toContain("最后一行");
+  expect(container.textContent).not.toContain("Example");
+});
