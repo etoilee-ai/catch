@@ -42,17 +42,23 @@ function verify(root: string, files: Map<string, Buffer>) {
   }
 }
 
-export function snapshotLibrary(data: string, scratch: string) {
-  const root = join(data, "Catch Sessions");
-  const external = join(scratch, "external", "Catch Sessions");
+export function readConversations(root: string) {
   const files = new Map<string, Buffer>();
-  for (const project of readdirSync(root)) {
-    for (const name of readdirSync(join(root, project))) {
-      if (!name.endsWith(".md")) continue;
-      const relative = join(project, name);
+  for (const project of readdirSync(root, { withFileTypes: true })) {
+    if (!project.isDirectory()) continue;
+    for (const file of readdirSync(join(root, project.name), { withFileTypes: true })) {
+      if (!file.isFile() || !file.name.endsWith(".md")) continue;
+      const relative = join(project.name, file.name);
       files.set(relative, readFileSync(join(root, relative)));
     }
   }
+  return files;
+}
+
+export function snapshotLibrary(data: string, scratch: string) {
+  const root = join(data, "Catch Sessions");
+  const external = join(scratch, "external", "Catch Sessions");
+  const files = readConversations(root);
   assert.equal(files.size, 2, "Expected both exported fixture conversations after exit");
   // Isolate NSIS's path policy from the engine's separate move tests.
   cpSync(root, external, { recursive: true, errorOnExist: true, force: false });
