@@ -85,7 +85,8 @@ export async function findCache(request: Request, name: string, repositoryId: nu
 }
 
 export async function downloadCache(request: Request, artifact: Artifact, zip: string) {
-  const signal = AbortSignal.timeout(40_000);
+  // The archive exceeds 650 MiB and shares the connection with Cargo during restore.
+  const signal = AbortSignal.timeout(90_000);
   const response = await request(`/actions/artifacts/${artifact.id}/zip`, signal);
   if (!response.ok || !response.body) throw new Error(`Artifact download returned HTTP ${response.status}`);
   const digest = createHash("sha256");
@@ -103,11 +104,11 @@ export async function downloadCache(request: Request, artifact: Artifact, zip: s
 function restoreTarget(zip: string, scratch: string, gitTar: string) {
   const windowsTar = join(required("SystemRoot"), "System32", "tar.exe");
   const target = join(scratch, "target");
-  execFileSync(windowsTar, ["-xf", zip, "-C", scratch, archive], { stdio: "inherit", timeout: 20_000 });
+  execFileSync(windowsTar, ["-xf", zip, "-C", scratch, archive], { stdio: "inherit", timeout: 60_000 });
   execFileSync(
     gitTar,
     ["--force-local", "--use-compress-program", "zstd -d", "-xf", join(scratch, archive), "-C", scratch],
-    { stdio: "inherit", timeout: 20_000 },
+    { stdio: "inherit", timeout: 60_000 },
   );
   assert.ok(
     statSync(join(target, "debug", ".fingerprint")).isDirectory(),
