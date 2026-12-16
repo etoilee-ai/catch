@@ -13,9 +13,12 @@ test("each demo finds original words and filenames in its own language", () => {
     );
     for (const doc of records) assert.equal(doc.text.split(doc.match).length, 2);
     assert.equal(searchConversations(records, t.layoutDoc)[0].text, t.layoutPrompt);
-    assert.equal(searchConversations(records, "homepage.tsx")[0]?.text, t.layoutPrompt);
+    assert.equal(
+      searchConversations(records, locale === "zh" ? "首页文案.md" : "Homepage copy.md")[0]?.text,
+      t.layoutPrompt,
+    );
     assert.equal(searchConversations(records, "<script>").length, 0);
     assert.equal(searchConversations(records, "  ").length, records.length);
   }
-  assert.equal(searchConversations(demoConversations(messages.en), "BUTTON").length, 1);
+  assert.equal(searchConversations(demoConversations(messages.en), "LOG IN").length, 1);
 });

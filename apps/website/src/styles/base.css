@@ -1,10 +1,10 @@
 :root {
   color-scheme: dark;
-  --bg: #11120f;
+  --bg: #101019;
   --sub: #bdbeb6;
   --text: #f1f0e9;
   --muted: #a3a69b;
-  --accent: #b9b8ff;
+  --accent: #bebcff;
   --line: #ffffff16;
   --serif: "Songti SC", "Noto Serif CJK SC", "STSong", serif;
   --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -82,7 +82,7 @@ svg {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid #ffffff0a;
-  background: #11120fe8;
+  background: #09091ded;
   backdrop-filter: blur(20px);
 }
 .nav {
@@ -123,7 +123,7 @@ svg {
 }
 .nav-download {
   border: 0;
-  background: #edece4;
+  background: #edeaff;
   color: #22231e;
   border-radius: 7px;
   padding: 9px 19px;

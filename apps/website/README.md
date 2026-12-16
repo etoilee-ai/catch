@@ -72,6 +72,6 @@ is withdrawn, replace or remove the website selection and redeploy.
 
 The website does not query GitHub or updater feeds at build or visit time, require credentials,
 collect device information remotely, or upload an installer. The header and closing section provide platform-aware downloads.
-The footer links to the full list. Without a release the header links to the source and the closing
+The footer links to the full list. Without a release the navigation and hero link to the source and the closing
 section links to the sample guide. The Skill example links to the matching Markdown conversation
 and the setup instructions in the localized README.

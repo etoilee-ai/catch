@@ -4,9 +4,11 @@ import type { Locale } from "../i18n/locale";
 import Icon from "./Icon.astro";
 import Highlight from "./Highlight.astro";
 import { repository } from "../downloads/release";
+import { demoConversations } from "../scripts/demo-data";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
+const docs = demoConversations(t);
 const guide = locale === "zh" ? "README.zh-CN.md#markdown-会话库与-skill" : "README.md#markdown-and-skill";
 ---
 <section class="section-wrap agent-section" id="agents">
@@ -15,14 +17,31 @@ const guide = locale === "zh" ? "README.zh-CN.md#markdown-会话库与-skill" : 
     <h2>{t.agentFirst}<span>{t.agentAccent}</span></h2>
     <p>{t.agentBody}</p>
     <a href={repository + "/blob/main/" + guide}>{t.agentDocs}<Icon name="corner"/></a>
-  </div>
-  <div class="agent-chat">
-    <div class="terminal-head"><span class="who"><i class="agent-ring"/>Codex</span><span>{t.example}</span></div>
-    <div class="chat-user">{t.agentPrompt}</div>
-    <div class="citation">
-      <p>“<Highlight text={t.homePrompt} match={t.homeMatch}/>”</p>
-      <a class="cite" href="#library" data-doc="home"><Icon name="doc"/>{t.homeDoc} · {t.line}<Icon name="corner"/></a>
-    </div>
     <div class="caution">{t.agentPrivacy}</div>
+  </div>
+  <div class="demo-shell" id="library" tabindex="-1">
+    <div class="desktop-toolbar"><span>{t.libraryLabel}</span><span>{t.example}</span></div>
+    <div class="demo-window">
+      <aside class="tree" aria-label={t.chooseDoc}>
+        <div class="tree-title"><Icon name="folder"/>{t.project}</div>
+        {docs.map((doc,i) => <label class="tree-item">
+          <input type="radio" name="doc" checked={i===0} value={doc.id} />
+          <Icon name="doc"/>{doc.file}
+        </label>)}
+      </aside>
+      <div class="paper-view" aria-live="polite">
+        <label class="doc-pick"><Icon name="doc"/>
+          <select aria-label={t.chooseDoc}>
+            {docs.map(doc => <option value={doc.id}>{doc.file}</option>)}
+          </select>
+        </label>
+        {docs.map(doc => <div class="pagebody" data-page={doc.id}>
+          <div class="stamp"><span>{t.user}</span>{doc.id==="home" && <small class="line">{t.line}</small>}</div>
+          <p><Highlight text={doc.text} match={doc.match}/></p>
+          <div class="stamp"><span>{doc.agent === "Codex" ? <i class="agent-ring"/> : <b>✳</b>}{doc.agent}</span></div>
+          <p>{doc.reply}</p>
+        </div>)}
+      </div>
+    </div>
   </div>
 </section>

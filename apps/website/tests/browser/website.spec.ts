@@ -45,12 +45,15 @@ test("browser defaults and manual links work when site storage is blocked", asyn
 for (const locale of ["zh", "en"] as const) {
   test(`${locale} follows a Skill citation to the exact library entry`, async ({ page }) => {
     await page.goto(`/catch/${locale}/`);
-    await expect(page.locator("h1")).toContainText(locale === "zh" ? "Agent 也能查" : "within reach");
+    await expect(page.locator("h1")).toContainText(locale === "zh" ? "不用从头讲" : "Keep the context");
     await expect(page.locator(".brand img").first()).toHaveJSProperty("naturalWidth", 128);
     await page.locator(".tree-item").last().click();
     await expect(page.locator('[data-page="copy"]')).toBeVisible();
-    await page.locator(".hero-actions a").click();
-    await expect(page).toHaveURL(/#agents$/);
+    const play = page.locator(".hero-actions button");
+    await play.click();
+    await expect(play).toHaveAttribute("aria-pressed", "true");
+    await play.click();
+    await expect(play).toHaveAttribute("aria-pressed", "false");
     const guide =
       locale === "zh" ? "README.zh-CN.md#markdown-会话库与-skill" : "README.md#markdown-and-skill";
     await expect(page.locator("#agents .agent-copy a")).toHaveAttribute(
@@ -59,9 +62,12 @@ for (const locale of ["zh", "en"] as const) {
     );
     await page.locator(".cite").click();
     await expect(page).toHaveURL(/#library$/);
+    await expect(page.locator(".pagebody:visible .line")).toHaveText(
+      await page.locator(".cite .line").innerText(),
+    );
     await expect(page.locator('[data-page="home"]')).toBeVisible();
     await expect(page.locator(".pagebody:visible mark")).toHaveText(
-      await page.locator(".citation mark").innerText(),
+      await page.locator(".handoff mark").innerText(),
     );
   });
 
@@ -72,7 +78,9 @@ for (const locale of ["zh", "en"] as const) {
     const results = page.locator("#demo-results article:visible");
     await expect(results).toHaveCount(1);
     await expect(results.locator("mark")).toBeVisible();
-    await results.getByRole("button", { name: "homepage.tsx" }).press("Enter");
+    await results
+      .getByRole("button", { name: locale === "zh" ? "首页文案.md" : "Homepage copy.md" })
+      .press("Enter");
     await expect(page.locator("#tab-files")).toBeChecked();
     await page.locator(".file .ref").click();
     await expect(page.locator('[data-page="layout"]')).toBeVisible();
@@ -113,6 +121,23 @@ for (const locale of ["zh", "en"] as const) {
   });
 }
 
+test("replaying a handoff reveals the source and returns to the full example", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/catch/zh/");
+  const play = page.locator(".hero-actions button");
+  const citation = page.locator(".hero .cite");
+  await expect(citation).toBeVisible();
+  await play.click();
+  await expect(citation).toBeHidden();
+  await page.clock.fastForward(4000);
+  await expect(page.locator(".recall")).toBeVisible();
+  await expect(citation).toBeHidden();
+  await page.clock.fastForward(5000);
+  await expect(citation).toBeVisible();
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".handoff [data-waiting]")).toHaveCount(0);
+});
+
 test("both translated pages remain readable without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -120,6 +145,8 @@ test("both translated pages remain readable without JavaScript", async ({ browse
   await page.goto("/catch/");
   await page.locator('a[lang="en"]').click();
   await expect(page.locator(".doc-pick")).toBeHidden();
+  await expect(page.locator(".hero-actions button")).toBeHidden();
+  await expect(page.locator(".hero .cite")).toBeVisible();
   await expect(page.locator(".pagebody:visible")).toHaveCount(1);
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator("#find h2")).toBeVisible();
