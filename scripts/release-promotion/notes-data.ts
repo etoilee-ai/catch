@@ -1,3 +1,5 @@
+import { promptVersion } from "./notes-prompt.ts";
+
 // Keep model claims auditable against the exact data sent for this release.
 export interface NotesPr {
   number: number;
@@ -11,8 +13,8 @@ export interface NotesSource {
   prs: NotesPr[];
 }
 export interface NotesSummary {
-  // Only sealed prompt-v1 summaries may omit the title.
-  items: { title?: string; text: string; commits: string[] }[];
+  // Sealed v1 summaries lack titles. Both v1 and v2 lack translations.
+  items: { title?: string; text: string; titleEn?: string; textEn?: string; commits: string[] }[];
   excluded: { sha: string; reason: string }[];
 }
 export type Execute = (command: string, args: string[]) => Promise<string>;
@@ -78,23 +80,29 @@ export async function collectNotesSources(
   return sources;
 }
 
-function chineseLine(value: unknown, max: number): value is string {
+function validLine(value: unknown, max: number, language: "zh" | "en" = "zh"): value is string {
   return (
     typeof value === "string" &&
     value.trim() === value &&
     value.length > 0 &&
     value.length <= max &&
-    /\p{Script=Han}/u.test(value) &&
+    (language === "zh"
+      ? /\p{Script=Han}/u.test(value)
+      : /[a-z]/iu.test(value) && !/\p{Script=Han}/u.test(value)) &&
     !/\p{Cc}|https?:/u.test(value) &&
     !["<", ">", "[", "]"].some((character) => value.includes(character))
   );
 }
 
-export function validateSummary(value: unknown, sources: NotesSource[], legacy = false): NotesSummary {
+export function validateSummary(
+  value: unknown,
+  sources: NotesSource[],
+  format: number = promptVersion,
+): NotesSummary {
   const summary = value as NotesSummary | null;
   const fail = () => {
     throw new Error(
-      "Invalid release notes summary: require Chinese titles/text without links, known sources and complete coverage",
+      "Invalid release notes summary: require localized titles/text without links, known sources and complete coverage",
     );
   };
   if (
@@ -109,28 +117,41 @@ export function validateSummary(value: unknown, sources: NotesSource[], legacy =
     if (typeof sha !== "string" || !remaining.delete(sha)) fail();
   };
   for (const item of summary.items) {
-    if (!item || !chineseLine(item.text, 160) || !Array.isArray(item.commits) || !item.commits.length)
+    if (!item || !validLine(item.text, 160) || !Array.isArray(item.commits) || !item.commits.length)
       return fail();
     if (
-      legacy
+      format === 1
         ? item.title !== undefined
-        : !chineseLine(item.title, 24) ||
+        : !validLine(item.title, 24) ||
           item.title.length + item.text.length > 160 ||
           hasAutoLink(item.title) ||
           hasAutoLink(item.text)
     )
       return fail();
+    if (
+      format >= 3 &&
+      (!validLine(item.titleEn, 60, "en") ||
+        !validLine(item.textEn, 320, "en") ||
+        item.titleEn.length + item.textEn.length > 320 ||
+        hasAutoLink(item.titleEn) ||
+        hasAutoLink(item.textEn))
+    )
+      return fail();
     for (const sha of item.commits) consume(sha);
   }
   for (const excluded of summary.excluded) {
-    if (!excluded || !chineseLine(excluded.reason, 160)) return fail();
+    if (!excluded || !validLine(excluded.reason, 160)) return fail();
     consume(excluded.sha);
   }
   if (remaining.size) return fail();
   return summary;
 }
 
-export function renderSummary(version: string, summary: NotesSummary): string {
+export function renderSummary(
+  version: string,
+  summary: NotesSummary,
+  format: number = promptVersion,
+): string {
   const changes = summary.items.length
     ? summary.items
         .map((item) =>
@@ -140,7 +161,16 @@ export function renderSummary(version: string, summary: NotesSummary): string {
         )
         .join("\n")
     : "本次没有面向用户的功能变更。";
-  return `## ${version}\n\n${changes}`;
+  if (format < 3) return `## ${version}\n\n${changes}`;
+  const english = summary.items.length
+    ? summary.items
+        .map(({ titleEn, textEn }) => {
+          if (!titleEn || !textEn) throw new Error("Missing English release notes");
+          return `- **${escapeInline(titleEn)}**: ${escapeInline(textEn)}`;
+        })
+        .join("\n")
+    : "No user-facing changes in this release.";
+  return `## ${version}\n\n### 简体中文\n\n${changes}\n\n### English\n\n${english}`;
 }
 
 function escapeInline(text: string): string {

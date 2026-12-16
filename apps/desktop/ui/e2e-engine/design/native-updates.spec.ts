@@ -2,6 +2,24 @@ import { settled } from "../support/settle";
 import { updateStandIn } from "./native-stand-in";
 import { expect, test } from "./test";
 
+test("switching interface language selects the matching downloaded notes", async ({ page }) => {
+  await updateStandIn(
+    page,
+    false,
+    false,
+    "## 0.1.1\n\n### 简体中文\n\n- **资料搜索**：按标题查找。\n\n### English\n\n- **Search**: Find by title.",
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "设置，有未读更新" }).click();
+  const notes = page.locator(".update-notes");
+  await expect(notes).toHaveText("资料搜索：按标题查找。");
+  await page.getByRole("combobox", { name: "界面语言" }).selectOption("en");
+  await expect(notes).toHaveText("Search: Find by title.");
+  await expect(notes.locator("strong")).toHaveText("Search");
+  await page.getByRole("combobox", { name: "Interface language" }).selectOption("system");
+  await expect(notes).toHaveText("资料搜索：按标题查找。");
+});
+
 for (const phase of ["downloading", "installing"] as const) {
   test(`the target version stays visible while ${phase}`, async ({ page }) => {
     await updateStandIn(page, false, false, undefined, phase);

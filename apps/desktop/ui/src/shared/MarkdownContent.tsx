@@ -1,3 +1,4 @@
+import type { Root } from "mdast";
 import { Lexer, type MarkedToken, type Token } from "marked";
 import { decodeString } from "micromark-util-decode-string";
 import {
@@ -78,6 +79,7 @@ export function MarkdownContent({
   onOpenLink,
   onOpenFile,
   allowedElements,
+  transformMarkdown,
   location,
 }: {
   text: string;
@@ -89,6 +91,8 @@ export function MarkdownContent({
   onOpenLink?: (url: string) => void;
   onOpenFile?: FileReferenceAction;
   allowedElements?: readonly string[];
+  /** Select content after comments are hidden and before links are rendered. */
+  transformMarkdown?: (tree: Root) => void;
   location?: MarkdownLocation;
 }) {
   const id = useId();
@@ -107,8 +111,13 @@ export function MarkdownContent({
   );
   const remarkPlugins = useMemo(() => {
     const base = preserveSource ? Object.values(defaultRemarkPlugins) : readingRemarkPlugins;
-    return references ? [...base, collectFileReferences] : preserveSource ? undefined : base;
-  }, [preserveSource, references]);
+    if (!transformMarkdown && !references) return preserveSource ? undefined : base;
+    return [
+      ...base,
+      ...(transformMarkdown ? [() => transformMarkdown] : []),
+      ...(references ? [collectFileReferences] : []),
+    ];
+  }, [preserveSource, references, transformMarkdown]);
   const options = useMemo(() => ({ footnoteLabel: t.footnotes, footnoteBackLabel: t.backToReference }), [t]);
   return (
     <LinkAction value={onOpenLink}>
