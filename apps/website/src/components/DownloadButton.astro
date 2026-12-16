@@ -2,8 +2,13 @@
 import { release, repository } from "../downloads/release";
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
-interface Props { locale: Locale; nav?: boolean; icon?: boolean }
-const { locale, nav = false, icon = false } = Astro.props;
+import Icon from "./Icon.astro";
+interface Props { locale: Locale; variant?: "nav" | "hero" | "status" }
+const { locale, variant = "hero" } = Astro.props;
 const t = messages[locale];
 ---
-<a class={nav ? "nav-download" : "button primary"} href={release ? "#downloads" : repository} data-download>{release && icon && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>}<span data-download-label>{release ? t.download : t.sourceCode}</span></a>
+<a class:list={["download", { "nav-download btn light mini": variant === "nav", "btn light": variant === "hero" }]}
+  href={release ? "#downloads" : repository} data-download>
+  {variant !== "status" && <Icon name={release ? "download" : "github"} />}
+  <span data-download-label>{release ? t.download : t.sourceCode}</span>
+</a>

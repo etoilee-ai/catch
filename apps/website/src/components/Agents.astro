@@ -2,46 +2,39 @@
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
 import Icon from "./Icon.astro";
-import Highlight from "./Highlight.astro";
+import Modal from "./Modal.astro";
+import Citation from "./Citation.astro";
+import { decision } from "../scripts/demo-data";
 import { repository } from "../downloads/release";
-import { demoConversations } from "../scripts/demo-data";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
-const docs = demoConversations(t);
-const guide = locale === "zh" ? "README.zh-CN.md#markdown-会话库与-skill" : "README.md#markdown-and-skill";
+const guide = locale==="zh" ? "README.zh-CN.md#markdown-会话库与-skill" : "README.md#markdown-and-skill";
+const href = repository + "/blob/main/" + guide;
 ---
-<section class="section-wrap agent-section" id="agents">
-  <div class="agent-copy">
-    <span class="feature-label">Catch Skill</span>
-    <h2>{t.agentFirst}<span>{t.agentAccent}</span></h2>
+<section id="agents" class="block split handoff">
+  <div class="words">
+    <div class="kicker"><Icon name="codex"/>{t.handoff}</div>
+    <h2>{t.agentFirst}<br/><span>{t.agentAccent}</span></h2>
     <p>{t.agentBody}</p>
-    <a href={repository + "/blob/main/" + guide}>{t.agentDocs}<Icon name="corner"/></a>
-    <div class="caution">{t.agentPrivacy}</div>
+    <a class="link" href={href} data-guide>{t.how}<Icon name="out"/></a>
   </div>
-  <div class="demo-shell" id="library" tabindex="-1">
-    <div class="desktop-toolbar"><span>{t.libraryLabel}</span><span>{t.example}</span></div>
-    <div class="demo-window">
-      <aside class="tree" aria-label={t.chooseDoc}>
-        <div class="tree-title"><Icon name="folder"/>{t.project}</div>
-        {docs.map((doc,i) => <label class="tree-item">
-          <input type="radio" name="doc" checked={i===0} value={doc.id} />
-          <Icon name="doc"/>{doc.file}
-        </label>)}
-      </aside>
-      <div class="paper-view" aria-live="polite">
-        <label class="doc-pick"><Icon name="doc"/>
-          <select aria-label={t.chooseDoc}>
-            {docs.map(doc => <option value={doc.id}>{doc.file}</option>)}
-          </select>
-        </label>
-        {docs.map(doc => <div class="pagebody" data-page={doc.id}>
-          <div class="stamp"><span>{t.user}</span>{doc.id==="home" && <small class="line">{t.line}</small>}</div>
-          <p><Highlight text={doc.text} match={doc.match}/></p>
-          <div class="stamp"><span>{doc.agent === "Codex" ? <i class="agent-ring"/> : <b>✳</b>}{doc.agent}</span></div>
-          <p>{doc.reply}</p>
-        </div>)}
-      </div>
-    </div>
-  </div>
+  <article id="library" class="conversation panel">
+    <div class="chathead"><span class="by"><Icon name="codex"/>Codex</span><small>{t.chatTitle}</small></div>
+    <p class="ask">{t.ask}</p>
+    <p>{t.reply}</p>
+    <blockquote>“{decision(t)}”</blockquote>
+    <a href={href} data-source="original"><Citation locale={locale}/></a>
+  </article>
 </section>
+<Modal id="guide" locale={locale} title={t.guideTitle}>
+  <div class="sheet">
+    <ol><li>{t.stepOne}</li><li>{t.stepTwo}</li><li>{t.stepThree}</li></ol>
+    <div class="line"><small>{t.sampleTitle}</small><span>{t.samplePrompt}</span></div>
+    <button data-copy class="btn ghost"><Icon name="copy"/>{t.copy}</button>
+    <div role="status"></div>
+    <p>{t.skillHelp}</p>
+    <p class="quiet">{t.checkScope} {t.agentPrivacy}</p>
+    <a href={href} class="link">{t.agentDocs}<Icon name="out"/></a>
+  </div>
+</Modal>

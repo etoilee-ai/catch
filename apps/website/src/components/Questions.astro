@@ -1,17 +1,18 @@
 ---
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
+import Icon from "./Icon.astro";
 import { release } from "../downloads/release";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
 const topics = ["supported","history","skill","export","access","trace","download"] as const;
 ---
-<section id="questions" class="faq-section section-wrap">
+<section id="questions" class="block questions">
   <h2>{t.faq}</h2>
   <div class="faq-list">
     {topics.map(topic => <details>
-      <summary>{t[`${topic}Question`]}<span aria-hidden="true">+</span></summary>
+      <summary>{t[`${topic}Question`]}<Icon name="plus"/></summary>
       <p>
         {topic === "download" && release ? (release.windows ? t.packageAnswer : t.macOnly) : t[`${topic}Answer`]}
         {topic === "trace" && <code id="trace">catch file "{t.changedFile}" --lines 1-3</code>}

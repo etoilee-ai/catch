@@ -1,42 +1,83 @@
 import type { Messages } from "../i18n/messages.ts";
 
-// The sample library, citations and search results refer to the same three files.
+export function decision(t: Messages) {
+  return t.decision + t.rule;
+}
+
+// The document, both agents and the citations share this illustrative project.
 export function demoConversations(t: Messages) {
   return [
     {
-      id: "home",
-      file: t.homeDoc,
-      text: t.homePrompt,
-      match: t.homeMatch,
-      reply: t.homeReply,
-      agent: "Claude Code",
+      id: "doc",
+      icon: "file",
+      name: t.homeDoc,
+      date: t.document,
+      title: t.docTitle,
+      text: t.docBody,
+      reply: t.docEnd,
+      related: "original",
     },
     {
-      id: "layout",
-      file: t.layoutDoc,
-      changedFile: t.changedFile,
-      text: t.layoutPrompt,
-      match: t.demoSearch,
-      reply: t.layoutReply,
-      agent: "Codex",
+      id: "follow",
+      icon: "codex",
+      name: "Codex",
+      date: t.today,
+      title: t.followTitle,
+      text: t.followBody,
+      reply: t.followEnd,
+      related: "original",
     },
     {
-      id: "copy",
-      file: t.copyDoc,
+      id: "original",
+      icon: "claude",
+      name: "Claude Code",
+      date: t.yesterday,
+      title: t.originalTitle,
+      text: t.buttonName + decision(t),
+      reply: t.originalEnd,
+      related: "doc",
+    },
+    {
+      id: "size",
+      icon: "file",
+      name: t.sizeDoc,
+      date: t.document,
+      title: t.sizeTitle,
+      text: t.sizeBody,
+      reply: t.sizeEnd,
+      related: "export",
+    },
+    {
+      id: "export",
+      icon: "claude",
+      name: "Claude Code",
+      date: t.today,
+      title: t.exportTitle,
+      text: t.exportBody,
+      reply: t.exportEnd,
+      related: "size",
+    },
+    {
+      id: "check",
+      icon: "codex",
+      name: "Codex",
+      date: t.today,
+      title: t.copyTitle,
       text: t.copyPrompt,
-      match: t.copyMatch,
       reply: t.copyReply,
-      agent: "Claude Code",
+      related: null,
     },
-  ];
+  ] as const;
 }
 
-export function searchConversations<T extends { file: string; text: string; changedFile?: string }>(
-  items: T[],
-  query: string,
-): T[] {
+export type DemoEntry = ReturnType<typeof demoConversations>[number];
+
+export function searchConversations(items: readonly DemoEntry[], query: string) {
   const needle = query.trim().toLowerCase();
-  return items.filter((item) =>
-    [item.file, item.text, item.changedFile].some((value) => value?.toLowerCase().includes(needle)),
-  );
+  return items.flatMap((item) => {
+    const snippet = [item.text, item.reply, item.title, item.name].find((field) =>
+      field.toLowerCase().includes(needle),
+    );
+    return snippet ? [{ ...item, snippet }] : [];
+  });
 }

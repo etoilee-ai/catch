@@ -102,17 +102,20 @@ for (const locale of ["zh", "en"] as const) {
     const label = locale === "zh" ? "下载 Windows Beta · x64" : "Download Windows Beta · x64";
     const installer = release.windows;
     if (!installer) throw new Error("Expected a Windows installer in the selected release");
-    for (const selector of [".nav-download", ".closing [data-download]", '#downloads a[href$=".exe"]']) {
+    for (const selector of [".nav-download", ".hero-actions [data-download]", ".closing [data-download]"]) {
       const link = page.locator(selector);
       await expect(link).toHaveText(label);
       await expect(link).toHaveAttribute("href", installer);
     }
+    const listed = page.locator('#downloads .installers a[href$=".exe"]');
+    await expect(listed).toHaveAccessibleName(label);
+    await expect(listed).toHaveAttribute("href", installer);
     await expect(page.locator("#downloads .release-status").first()).toContainText("Windows Beta");
     await expect(page.locator(".closing-platforms")).toContainText("Windows Beta");
     await expect(page.locator(".closing .download-meta")).toHaveText(`v${release.version}`);
     await expect(page.locator("#downloads")).toContainText(locale === "zh" ? "未签名" : "unsigned");
     await expect(page.locator("#downloads")).toContainText("SmartScreen");
-    await expect(page.locator("dialog")).not.toBeVisible();
+    await expect(page.getByRole("dialog")).not.toBeVisible();
   });
 
   test(`${locale} iPad desktop mode points visitors to a computer`, async ({ page }) => {
@@ -123,7 +126,7 @@ for (const locale of ["zh", "en"] as const) {
     await expect(primary).toHaveText(locale === "zh" ? "在电脑上下载" : "Download on a computer");
     await primary.click();
     await expect(page).toHaveURL(/#downloads$/);
-    await expect(page.locator("dialog")).not.toBeVisible();
+    await expect(page.getByRole("dialog")).not.toBeVisible();
     for (const width of [320, 390, 701, 768]) {
       await page.setViewportSize({ width, height: 844 });
       await expect
@@ -139,7 +142,7 @@ test("unknown desktop falls back to the static installer list", async ({ page })
   await page.goto("/catch/en/");
   await page.locator(".nav [data-download]").click();
   await expect(page).toHaveURL(/#downloads$/);
-  await expect(page.locator("dialog")).not.toBeVisible();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
 });
 
 test("Mac-only release never offers Windows or substitutes an older version", async ({ page }) => {
@@ -148,7 +151,7 @@ test("Mac-only release never offers Windows or substitutes an older version", as
   await expect(page.locator(".nav-download")).toHaveText("Windows download unavailable");
   await page.locator(".nav-download").click();
   await expect(page).toHaveURL(/#downloads$/);
-  await expect(page.locator("#downloads a")).toHaveCount(2);
+  await expect(page.locator("#downloads .installers a")).toHaveCount(2);
   await expect(page.locator('a[href$=".exe"]')).toHaveCount(0);
   await expect(page.locator(".closing-platforms")).not.toContainText("Windows");
 });

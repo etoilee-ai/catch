@@ -1,44 +1,41 @@
 ---
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
-import Icon from "./Icon.astro";
-import Highlight from "./Highlight.astro";
+import { repository } from "../downloads/release";
 import DownloadButton from "./DownloadButton.astro";
+import Citation from "./Citation.astro";
+import Icon from "./Icon.astro";
+import Gallery from "./Gallery.astro";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
-const base = import.meta.env.BASE_URL;
 ---
-<section class="hero" aria-labelledby="headline" data-locale={locale}>
-  <img class="wave" src={base+"wave.webp"} fetchpriority="high" alt="" width="1881" height="836"/>
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="hero-copy">
-    <h1 id="headline">{t.headlineFirst}<br/><span>{t.headlineAccent}</span></h1>
-    <p class="intro">{t.intro}</p>
-    <div class="hero-actions">
-      <DownloadButton locale={locale} icon />
-      <button class="button secondary" type="button" aria-controls="example" aria-pressed="false" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
-        <span>{t.explore}</span>
-      </button>
+<section class="hero" data-locale={locale} aria-labelledby="headline">
+  <div class="space" aria-hidden="true"><div class="sky"></div><canvas id="stars"></canvas></div>
+  <div class="intro">
+    <h1 id="headline">{t.headlineFirst}<span>{t.headlineAccent}</span></h1>
+    <p>{t.intro}{locale==="zh" && <span class="break"></span>}{t.introEnd}</p>
+    <div class="buttons hero-actions">
+      <DownloadButton locale={locale} />
+      <button class="btn ghost enhanced" data-demo><Icon name="play"/>{t.explore}</button>
     </div>
-    <p class="trust-note">{t.trust}</p>
+    <div class="trust">
+      <a href="#privacy"><Icon name="lock"/>{t.local}</a><i></i>
+      <span><Icon name="user"/>{t.account}</span><i></i>
+      <a href={repository+"/blob/main/LICENSE"}><Icon name="code"/>{t.openSource}</a>
+    </div>
   </div>
-  <figure class="handoff" id="example">
-    <figcaption>{t.exampleTitle}</figcaption>
-    <div class="moment memory">
-      <div class="who"><b aria-hidden="true">✳</b>Claude Code<small>{t.yesterday}</small></div>
-      <p><Highlight text={t.homePrompt} match={t.homeMatch}/></p>
-      <div class="saved"><Icon name="folder"/>{t.saved}</div>
-    </div>
-    <div class="bridge" aria-hidden="true"><img src={base+"catch.png"} width="44" height="44" alt=""/></div>
-    <div class="moment recall">
-      <div class="who"><i class="agent-ring" aria-hidden="true"/>Codex<small>{t.today}</small></div>
-      <p>{t.agentPrompt}</p>
-      <p class="answer">{t.agentReply}</p>
-      <a class="cite" href="#library" data-doc="home">
-        <Icon name="doc"/>{t.homeDoc} · <span class="line">{t.line}</span><Icon name="corner"/>
+  <Gallery locale={locale}>
+    <div class="notes">
+      <a class="note claude" href="#agents" data-source="original">
+        <span class="by"><Icon name="claude"/>Claude Code <small>{t.yesterday}</small></span>
+        <span class="said">{t.decision}<br/><em>{t.rule}</em></span>
+      </a>
+      <a class="note codex" href="#agents" data-source="original">
+        <span class="by"><Icon name="codex"/>Codex <small>{t.today}</small></span>
+        <span class="said">{t.resultFirst}<br/>{t.resultLast}</span>
+        <Citation locale={locale}/>
       </a>
     </div>
-  </figure>
+  </Gallery>
 </section>
