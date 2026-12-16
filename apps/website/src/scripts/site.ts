@@ -1,12 +1,12 @@
 import { languageHref, isLocale, preferenceKey } from "../i18n/locale.ts";
-import type { Messages } from "../i18n/messages.ts";
+import { messages } from "../i18n/messages.ts";
 import { setupDownloads } from "./downloads.ts";
 import { setupDemo } from "./demo.ts";
 import { setupStarfield } from "./starfield.ts";
 
 export function setupSite(): void {
   const hero = document.querySelector<HTMLElement>(".hero")!;
-  const t = JSON.parse(hero.dataset.messages!) as Messages;
+  const t = messages[hero.dataset.locale === "zh" ? "zh" : "en"];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let toastTimeout: ReturnType<typeof setTimeout>;
   async function copy(text: string) {
@@ -26,7 +26,7 @@ export function setupSite(): void {
   const target = languageSwitch.dataset.targetLocale;
   if (isLocale(target)) {
     const updateHref = () => {
-      languageSwitch.href = languageHref(target, location.search, location.hash);
+      languageSwitch.href = languageHref(import.meta.env.BASE_URL, target, location.search, location.hash);
     };
     updateHref();
     window.addEventListener("hashchange", updateHref);
@@ -43,21 +43,6 @@ export function setupSite(): void {
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
     button.addEventListener("click", () => copy(button.dataset.copy!));
   });
-  setupDemo(t, copy);
+  setupDemo(t);
   setupStarfield(reducedMotion);
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 },
-  );
-  document.querySelectorAll<HTMLElement>(".reveal").forEach((section) => {
-    section.classList.add("js-reveal");
-    observer.observe(section);
-  });
 }

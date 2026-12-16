@@ -9,11 +9,16 @@ export default defineConfig({
   webServer: [
     { name: "source", port: 4871, version: "" },
     { name: "release", port: 4872, version: "0.2.0" },
+    { name: "mac", port: 4897, version: "0.2.0" },
   ].map(({ name, port, version }) => ({
     command: `pnpm exec astro build --outDir .astro/${name} && pnpm exec astro preview --outDir .astro/${name} --host 127.0.0.1 --port ${port} --ignore-lock`,
-    url: `http://127.0.0.1:${port}`,
+    url: `http://127.0.0.1:${port}/catch/`,
     reuseExistingServer: false,
-    env: { ASTRO_TELEMETRY_DISABLED: "1", PUBLIC_CATCH_VERSION: version, PUBLIC_CATCH_WINDOWS: "true" },
+    env: {
+      ASTRO_TELEMETRY_DISABLED: "1",
+      PUBLIC_CATCH_VERSION: version,
+      PUBLIC_CATCH_WINDOWS: name === "mac" ? "false" : "true",
+    },
   })),
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },

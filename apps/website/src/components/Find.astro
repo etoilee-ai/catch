@@ -1,11 +1,61 @@
 ---
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
+import Icon from "./Icon.astro";
+import Highlight from "./Highlight.astro";
+import { demoConversations } from "../scripts/demo-data";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
+const modes = ["search","files","prompts"] as const;
+const docs = demoConversations(t);
+const layout = docs.find(doc => doc.id === "layout")!;
 ---
-<section class="find-section section-wrap reveal" id="find">
-      <div class="find-copy"><span class="feature-label">{t.findLabel}</span><h2>{t.findFirst}<br><span class="serif-accent">{t.findSecond}</span></h2><p>{t.findBody}<br>{t.findPrompts}</p></div>
-      <div class="search-art"><div class="mini-search"><span>⌕</span> {t.searchPhrase}<span class="return-key">↵</span></div><div class="search-hit"><div class="hit-meta"><span class="warm-mark">✳</span> Claude Code <span>{t.projectName}</span></div><h3>{t.hierarchyTitle}</h3><p>“<mark>{t.searchPhrase}</mark>{t.searchRemainder}</p><div class="hit-file"><span>▤</span> {t.hierarchyFile} <small>{t.fromConversation}</small></div></div><div class="search-art-note">{t.searchIllustration}</div></div>
-    </section>
+<section class="section-wrap work" id="find">
+  <h2>{t.findFirst}<span>{t.findAccent}</span></h2>
+  <p>{t.findBody}</p>
+  <div class="switches" role="group" aria-label={t.modes}>
+    {modes.map((mode, i) => <label>
+      <input type="radio" name="mode" id={"tab-"+mode} value={mode} checked={i===0} />{t[mode]}
+    </label>)}
+  </div>
+  <div class="searchstage">
+    <div class="beam"></div>
+    <div class="example query">
+      <label class="field">
+        <Icon name="search"/>
+        <input id="demo-query" type="search" readonly aria-label={t.searchLabel} value={t.demoSearch} autocomplete="off"/>
+        <small>{t.searchExample}</small>
+      </label>
+      <div id="demo-results" aria-live="polite">
+        {docs.map(doc => <article class="result" data-result={doc.id} hidden={doc.id!=="layout"}>
+          <div class="by">{doc.agent === "Codex" ? <span class="agent-ring"/> : <b>✳</b>}{doc.agent} <i>·</i> {t.project}</div>
+          <p>“<span>{doc.id==="layout" ? <Highlight text={doc.text} match={doc.match}/> : doc.text}</span>”</p>
+          {doc.id==="layout"
+            ? <button class="ref" type="button" data-file><Icon name="doc"/> {doc.changedFile} <Icon name="arrow"/></button>
+            : <a class="ref" href="#library" data-doc={doc.id}><Icon name="doc"/>{doc.file}<Icon name="arrow"/></a>}
+        </article>)}
+        <p class="result empty-result" hidden>{t.empty}</p>
+      </div>
+    </div>
+    <div class="example file">
+      <div class="field"><Icon name="doc"/> {layout.changedFile} <small>{t.fileExample}</small></div>
+      <div class="result">
+        <div class="by"><span class="agent-ring"/>Codex <i>·</i> {t.originalPrompt}</div>
+        <p>“{t.layoutPrompt}”</p>
+        <a class="ref" href="#library" data-doc="layout">{t.readSource}<Icon name="arrow"/></a>
+      </div>
+    </div>
+    <div class="example prompt">
+      <div class="field"><Icon name="bookmark"/>{t.promptsTitle}<small>{t.example}</small></div>
+      <div class="result">
+        <div class="by">{t.copyTitle}</div>
+        <p>“{t.copyPrompt}”</p>
+        <div class="prompt-actions">
+          <a class="ref" href="#library" data-doc="copy"><Icon name="doc"/>{t.copyDoc}<Icon name="arrow"/></a>
+          <button data-copy={t.copyPrompt}>{t.copy}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

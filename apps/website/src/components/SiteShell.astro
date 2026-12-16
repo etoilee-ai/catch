@@ -4,46 +4,53 @@ import "../styles/demo.css";
 import "../styles/features.css";
 import "../styles/workflows.css";
 import "../styles/trust.css";
-import "../styles/layout.css";
-import "../styles/accessibility.css";
-import "../styles/mobile-demo.css";
-import "../styles/mobile-content.css";
 import "../styles/responsive.css";
 import "../styles/downloads.css";
 import DownloadButton from "./DownloadButton.astro";
+import Head from "./Head.astro";
 import { release, repository } from "../downloads/release";
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
+const target = locale === "zh" ? "en" : "zh";
+const logo = import.meta.env.BASE_URL + "catch.png";
 ---
 <!doctype html>
 <html lang={locale === "zh" ? "zh-CN" : "en"}>
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content={t.description} />
-<meta name="theme-color" content="#11120f" />
-<title>{t.title}</title>
-<link rel="icon" href="/catch.png" />
-</head>
+<head><Head locale={locale} /></head>
 <body>
   <a class="skip" href="#main">{t.skip}</a>
   <header class="nav-wrap">
     <nav class="nav" aria-label={t.navigation}>
-      <a class="brand" href="#"><img src="/catch.png" width="30" height="30" alt=""><span>Catch<span class="brand-dot">.</span></span></a>
-      <div class="nav-links"><a href="#story">{t.why}</a><a href="#agents">{t.agents}</a><a href="#questions">{t.faq}</a></div>
-      <a class="language-switch" data-language-switch data-target-locale={locale === "zh" ? "en" : "zh"} href={locale === "zh" ? "/en/" : "/zh/"} aria-label={t.switchLanguage} lang={locale === "zh" ? "en" : "zh"}>{messages[locale === "zh" ? "en" : "zh"].languageShortName}</a><DownloadButton locale={locale} nav />
+      <a class="brand" href="#"><img src={logo} width="30" height="30" alt=""><span>Catch<span class="brand-dot">.</span></span></a>
+      <div class="nav-links">
+        <a href="#library">{t.library}</a>
+        <a href="#agents">Catch Skill</a>
+        <a href="#questions">{t.faq}</a>
+      </div>
+      <a class="language-switch" data-language-switch data-target-locale={target}
+        href={import.meta.env.BASE_URL + target + "/"} aria-label={t.switchLanguage} lang={target}>
+        {messages[target].languageShortName}
+      </a>
+      <DownloadButton locale={locale} nav />
     </nav>
   </header>
-<main id="main"><slot /></main>
-  <footer class="footer section-wrap"><a class="brand" href="#"><img src="/catch.png" alt="" width="25" height="25"><span>Catch.</span></a><span>{t.forYou}</span><div><a href="#privacy">{t.privacy}</a><a href={repository}>{t.github}</a><a href={release ? "#downloads" : repository + "/releases"}>{release ? t.otherVersions : t.releases}</a><span>{t.concept}</span></div></footer>
-
+  <main id="main"><slot /></main>
+  <footer class="footer section-wrap">
+    <a class="brand" href="#"><img src={logo} alt="" width="24" height="24"><span>Catch<span class="brand-dot">.</span></span></a>
+    <div>
+      <a href="#privacy">{t.privacy}</a>
+      <a href={repository}>{t.github}</a>
+      <a href={release ? "#downloads" : repository + "/releases"}>{release ? t.otherVersions : t.releases}</a>
+      <span>{t.concept}</span>
+    </div>
+  </footer>
   <div class="toast" id="toast" role="status"></div>
-<script>
-import { setupSite } from "../scripts/site";
-setupSite();
-</script>
+  <script>
+    import { setupSite } from "../scripts/site";
+    setupSite();
+  </script>
 </body>
 </html>

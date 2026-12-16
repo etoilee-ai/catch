@@ -1,8 +1,16 @@
 ---
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
+import Icon from "./Icon.astro";
+import { repository } from "../downloads/release";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
+const privacy = locale==="zh" ? "PRIVACY.zh-CN.md" : "PRIVACY.md";
 ---
-<section class="trust-section section-wrap reveal" id="privacy"><div class="trust-heading"><span class="feature-label">{t.trustLabel}</span><h2>{t.trustFirst}<br>{t.trustSecond}</h2></div><div class="trust-points"><article><span class="trust-icon">⌂</span><h3>{t.localTitle}</h3><p>{t.localBody}</p></article><article><span class="trust-icon">◈</span><h3>{t.readonlyTitle}</h3><p>{t.readonlyBody}</p></article><article><span class="trust-icon">⌘</span><h3>{t.familiarTitle}</h3><p>{t.familiarBody}</p></article></div><p class="diagnostic-note">{t.diagnosticNote}</p></section>
+<section class="privacy" id="privacy">
+  <div class="seal"><Icon name="lock"/></div>
+  <h2>{t.privacyFirst}<span>{t.privacyAccent}</span></h2>
+  <p>{t.privacyBody}</p>
+  <a class="plain" href={repository+"/blob/main/"+privacy}>{t.privacyDocs}<Icon name="corner"/></a>
+</section>

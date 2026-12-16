@@ -1,8 +1,21 @@
 ---
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
+import { release } from "../downloads/release";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
+const topics = ["supported","history","skill","export","access","trace","download"] as const;
 ---
-<section class="faq-section section-wrap reveal" id="questions"><div><span class="feature-label">{t.faq}</span><h2>{t.faqFirst}<br>{t.faqSecond}</h2></div><div class="faq-list"><details><summary>{t.supportedQuestion}<span>+</span></summary><p>{t.supportedAnswer}</p></details><details><summary>{t.deletedQuestion}<span>+</span></summary><p>{t.deletedAnswer}</p></details><details><summary>{t.savedQuestion}<span>+</span></summary><p>{t.savedAnswer}</p></details><details><summary>{t.noncoderQuestion}<span>+</span></summary><p>{t.noncoderAnswer}</p></details><details><summary>{t.platformsQuestion}<span>+</span></summary><p>{t.platformsAnswer}</p></details></div></section>
+<section id="questions" class="faq-section section-wrap">
+  <h2>{t.faq}</h2>
+  <div class="faq-list">
+    {topics.map(topic => <details>
+      <summary>{t[`${topic}Question`]}<span aria-hidden="true">+</span></summary>
+      <p>
+        {topic === "download" && release ? (release.windows ? t.packageAnswer : t.macOnly) : t[`${topic}Answer`]}
+        {topic === "trace" && <code id="trace">catch file src/homepage.tsx --lines 81-83</code>}
+      </p>
+    </details>)}
+  </div>
+</section>

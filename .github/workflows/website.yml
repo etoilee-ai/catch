@@ -3,6 +3,9 @@ name: Website
 on:
   workflow_call:
     inputs:
+      pages:
+        type: boolean
+        default: false
       browsers:
         type: boolean
         default: true
@@ -27,6 +30,9 @@ jobs:
           node-version: 22
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @catch/website check
+        env:
+          PUBLIC_CATCH_VERSION: ${{ inputs.pages && vars.PUBLIC_CATCH_VERSION || '' }}
+          PUBLIC_CATCH_WINDOWS: ${{ vars.PUBLIC_CATCH_WINDOWS || 'false' }}
       - run: pnpm --filter @catch/website exec playwright install --with-deps chromium webkit
         if: inputs.browsers
       - run: pnpm --filter @catch/website e2e
@@ -39,3 +45,8 @@ jobs:
           path: apps/website/test-results/
           retention-days: 7
           if-no-files-found: ignore
+
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: inputs.pages
+        with:
+          path: apps/website/dist

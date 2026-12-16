@@ -30,7 +30,7 @@ for (const locale of ["zh", "en"] as const) {
   test(`${locale} public navigation only links to the public Catch repository on GitHub`, async ({
     page,
   }) => {
-    await page.goto(`/${locale}/`);
+    await page.goto(`/catch/${locale}/`);
     await expect(
       page.locator(
         'a[href^="https://github.com/"]:not([href="https://github.com/etoilee-ai/catch"]):not([href^="https://github.com/etoilee-ai/catch/"])',
@@ -48,21 +48,21 @@ for (const locale of ["zh", "en"] as const) {
     await expect(page.locator('#downloads a[href$=".dmg"]')).toHaveCount(2);
   });
 
-  for (const section of [".hero-actions", ".closing"]) {
+  for (const section of [".nav", ".closing"]) {
     for (const [chip, key] of [
       ["arm", "arm64"],
       ["x86", "x64"],
     ] as const) {
       test(`${locale} ${section} Mac ${chip} downloads its installer without a chooser`, async ({ page }) => {
         await platform(page, "MacIntel", chip);
-        await page.goto(`/${locale}/`);
+        await page.goto(`/catch/${locale}/`);
         const primary = page.locator(`${section} [data-download]`);
         await expect(primary).toHaveAttribute("href", release.mac[key]);
-        await expect(page.locator("[data-download]")).toHaveCount(3);
+        await expect(page.locator("[data-download]")).toHaveCount(2);
         for (const link of await page.locator("[data-download]").all()) {
           await expect(link).toHaveAttribute("href", release.mac[key]);
         }
-        await expect(page.locator(".hero-copy .download-meta")).toContainText(release.version);
+        await expect(page.locator(".closing .download-meta")).toContainText(release.version);
         // Test navigation to the exact installer without downloading a 100 MB binary in CI.
         await page.route(release.mac[key], (route) =>
           route.fulfill({
@@ -80,7 +80,7 @@ for (const locale of ["zh", "en"] as const) {
     test(`${locale} ${section} Mac without reliable hints asks only for the chip`, async ({ page }) => {
       await platform(page, "MacIntel", undefined, true);
       if (section === ".closing") await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(`/${locale}/`);
+      await page.goto(`/catch/${locale}/`);
       await page.locator(`${section} [data-download]`).click();
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
@@ -90,7 +90,7 @@ for (const locale of ["zh", "en"] as const) {
       await expect(dialog).not.toContainText("Windows");
       await page.keyboard.press("Escape");
       await expect(dialog).not.toBeVisible();
-      await page.locator(".hero-copy .other-versions").click();
+      await page.locator('footer a[href="#downloads"]').click();
       await expect(page).toHaveURL(/#downloads$/);
       await expect(page.locator("#downloads a[href$='.dmg']")).toHaveCount(2);
     });
@@ -98,16 +98,11 @@ for (const locale of ["zh", "en"] as const) {
 
   test(`${locale} Windows links to the same x64 installer from every download entry`, async ({ page }) => {
     await platform(page, "Win32");
-    await page.goto(`/${locale}/`);
+    await page.goto(`/catch/${locale}/`);
     const label = locale === "zh" ? "下载 Windows 版 · x64" : "Download for Windows · x64";
     const installer = release.windows;
     if (!installer) throw new Error("Expected a Windows installer in the selected release");
-    for (const selector of [
-      ".nav-download",
-      ".hero-actions [data-download]",
-      ".closing [data-download]",
-      '#downloads a[href$=".exe"]',
-    ]) {
+    for (const selector of [".nav-download", ".closing [data-download]", '#downloads a[href$=".exe"]']) {
       const link = page.locator(selector);
       await expect(link).toHaveText(label);
       await expect(link).toHaveAttribute("href", installer);
@@ -119,20 +114,37 @@ for (const locale of ["zh", "en"] as const) {
   test(`${locale} iPad desktop mode points visitors to a computer`, async ({ page }) => {
     await platform(page, "iPad");
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`/${locale}/`);
-    const primary = page.locator(".hero-actions [data-download]");
+    await page.goto(`/catch/${locale}/`);
+    const primary = page.locator(".nav [data-download]");
     await expect(primary).toHaveText(locale === "zh" ? "在电脑上下载" : "Download on a computer");
     await primary.click();
     await expect(page).toHaveURL(/#downloads$/);
     await expect(page.locator("dialog")).not.toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+    for (const width of [320, 390, 701, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
+        .toBeLessThanOrEqual(0);
+      await expect(page.locator(".nav-download")).toBeInViewport();
+    }
   });
 }
 
 test("unknown desktop falls back to the static installer list", async ({ page }) => {
   await platform(page, "Linux x86_64");
-  await page.goto("/en/");
-  await page.locator(".hero-actions [data-download]").click();
+  await page.goto("/catch/en/");
+  await page.locator(".nav [data-download]").click();
   await expect(page).toHaveURL(/#downloads$/);
   await expect(page.locator("dialog")).not.toBeVisible();
+});
+
+test("Mac-only release never offers Windows or substitutes an older version", async ({ page }) => {
+  await platform(page, "Win32");
+  await page.goto("http://127.0.0.1:4897/catch/en/");
+  await expect(page.locator(".nav-download")).toHaveText("Windows download unavailable");
+  await page.locator(".nav-download").click();
+  await expect(page).toHaveURL(/#downloads$/);
+  await expect(page.locator("#downloads a")).toHaveCount(2);
+  await expect(page.locator('a[href$=".exe"]')).toHaveCount(0);
+  await expect(page.locator(".closing-platforms")).not.toContainText("Windows");
 });

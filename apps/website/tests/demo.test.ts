@@ -7,10 +7,15 @@ test("each demo finds original words and filenames in its own language", () => {
   for (const locale of ["zh", "en"] as const) {
     const t = messages[locale];
     const records = demoConversations(t);
-    assert.equal(searchConversations(records, t.demoSearch).length, 1);
-    assert.equal(searchConversations(records, t.hierarchyFile)[0].title, t.hierarchyTitle);
+    assert.deepEqual(
+      searchConversations(records, t.demoSearch).map((doc) => doc.id),
+      ["layout"],
+    );
+    for (const doc of records) assert.equal(doc.text.split(doc.match).length, 2);
+    assert.equal(searchConversations(records, t.layoutDoc)[0].text, t.layoutPrompt);
+    assert.equal(searchConversations(records, "homepage.tsx")[0]?.text, t.layoutPrompt);
     assert.equal(searchConversations(records, "<script>").length, 0);
     assert.equal(searchConversations(records, "  ").length, records.length);
   }
-  assert.equal(searchConversations(demoConversations(messages.en), "BREATHE").length, 1);
+  assert.equal(searchConversations(demoConversations(messages.en), "BUTTON").length, 1);
 });

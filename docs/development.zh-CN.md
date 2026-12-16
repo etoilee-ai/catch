@@ -66,7 +66,7 @@ cargo run -p catch-cli -- file README.md --lines 1-10
 
 中英双语官网在 `apps/website`，独立静态构建，不启动桌面应用或读取本机会话。
 运行 `pnpm --filter @catch/website dev` 开发，`pnpm --filter @catch/website check` 检查和构建。
-语言规则、浏览器测试和 Vercel 配置见 [官网说明](../apps/website/README.md)。
+语言规则、浏览器测试和 GitHub Pages 配置见 [官网说明](../apps/website/README.md)。
 
 ## 提交前检查
 

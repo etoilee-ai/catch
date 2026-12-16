@@ -2,11 +2,11 @@
 
 # Catch
 
-[简体中文](README.zh-CN.md) · [Markdown and Skill](#markdown-and-skill) · [Try the sample](CONTRIBUTING.md#try-the-sample) · [Privacy](PRIVACY.md) · [Roadmap](ROADMAP.md)
+[简体中文](README.zh-CN.md) · [Website](https://etoilee-ai.github.io/catch/en/) · [Download](https://etoilee-ai.github.io/catch/en/#downloads) · [Markdown and Skill](#markdown-and-skill) · [Try the sample](CONTRIBUTING.md#try-the-sample) · [Privacy](PRIVACY.md) · [Roadmap](ROADMAP.md)
 
-**Find the conversation behind a file. Pick up where you left off.**
+**Keep your chats as Markdown. Let your agent quote them.**
 
-Catch brings local **Claude Code** and **Codex** sessions together by project on macOS and Windows. Search for a phrase you remember, see what the agent wrote, then reopen the conversation or hand the work to another agent. Catch also saves conversations as local Markdown files. The optional Skill helps your agent find and cite them. Browsing needs no Catch account or model call.
+Catch saves local **Claude Code** and **Codex** conversations as Markdown files, organized by project. Search for a phrase, open the original chat, or use the optional **Catch Skill** to have your agent find and cite it. Browsing requires no Catch account or model call.
 
 ![Catch showing daily activity and conversation counts for sample projects](docs/design/v1/daily-activity.png)
 
@@ -16,13 +16,13 @@ Catch brings local **Claude Code** and **Codex** sessions together by project on
 
 - **Explore without importing your history.** [Run the fixture preview](CONTRIBUTING.md#try-the-sample) in a browser. Open `PRD.md` in the sample project and follow a recorded change back to the conversation.
 - **Use your own history.** [Build the desktop app](CONTRIBUTING.md#run-the-desktop-app) from this checkout. Catch reads local session files and creates an archive. You can turn off Markdown export during setup. See [what stays on disk](PRIVACY.md) before starting.
-- **Installers.** The first macOS and Windows packages are in preparation. Until then, try the sample or build from source. Windows installers currently lack an Authenticode signature.
+- **Install Catch.** [Download for macOS](https://etoilee-ai.github.io/catch/en/#downloads) on Apple Silicon or Intel. The Windows app currently requires a source build.
 
 ## From a file back to a decision
 
 1. **Find the work.** Search for something you asked, or open a project and browse its conversations and documents.
 2. **Check the source.** Open a document's recorded changes to see the prompt and jump to the conversation. Catch can only show evidence it has. Manual edits, scripts and shell commands can leave gaps.
-3. **Continue.** Resume with the original agent when its session is available, or review the context before sending it to another agent. The agent uses your existing login, permissions and billing.
+3. **Continue.** Resume with the original agent when its session is available. The agent uses your existing login, permissions and billing.
 
 Catch can archive history still on disk at first launch and records it sees afterwards. It cannot recover sessions already gone before import. The archive keeps references to files and selected change evidence. Keep your own backups of the files.
 

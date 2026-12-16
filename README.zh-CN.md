@@ -2,11 +2,11 @@
 
 # Catch
 
-[English](README.md) · [Markdown 会话库与 Skill](#markdown-会话库与-skill) · [试用样例](docs/development.zh-CN.md#浏览器预览) · [隐私与数据](PRIVACY.zh-CN.md) · [开发计划](ROADMAP.md)
+[English](README.md) · [官网](https://etoilee-ai.github.io/catch/zh/) · [下载](https://etoilee-ai.github.io/catch/zh/#downloads) · [Markdown 会话库与 Skill](#markdown-会话库与-skill) · [试用样例](docs/development.zh-CN.md#浏览器预览) · [隐私与数据](PRIVACY.zh-CN.md) · [开发计划](ROADMAP.md)
 
-**从一份文件找回当时的对话，接着做下去。**
+**把对话存成 Markdown，让 Agent 引用原话。**
 
-Catch 把本机的 **Claude Code** 和 **Codex** 会话按项目收在一起。在 macOS 和 Windows 上，搜一句当时说过的话，就能找到相关对话和资料，再交给原来的 Agent 或另一个 Agent 继续做。Catch 也会把对话保存为本机 Markdown 文件，方便 Agent 通过可选的 Skill 查找并引用原文。浏览历史无需注册 Catch 账号，也不调用模型。
+Catch 把本机的 **Claude Code** 和 **Codex** 会话按项目整理成 Markdown 文件。搜一句记得的话，就能回到原对话。装上可选的 **Catch Skill**，Agent 也能查找并引用原文。浏览历史无需注册 Catch 账号，也不调用模型。
 
 ![Catch 首页，按项目显示示例会话和每日活动](docs/design/v1/daily-activity.png)
 
@@ -16,13 +16,13 @@ Catch 把本机的 **Claude Code** 和 **Codex** 会话按项目收在一起。�
 
 - **先看样例。** 按[浏览器预览说明](docs/development.zh-CN.md#浏览器预览)启动隔离的样例环境，不读取个人会话。在样例项目的资料里打开 `PRD.md`，沿着修改记录回到当时的对话。
 - **使用自己的历史。** 按[开发指南](docs/development.zh-CN.md)从源码启动桌面端。Catch 会读取本机会话并建立归档。首次启动时可以关闭 Markdown 导出。建议先了解[数据保存位置和控制方式](PRIVACY.zh-CN.md)。
-- **安装包。** macOS 和 Windows 的首版安装包正在准备中。目前可以先运行样例或从源码构建。Windows 安装包暂未提供 Authenticode 代码签名。
+- **安装 Catch。** [下载 macOS 版](https://etoilee-ai.github.io/catch/zh/#downloads)，支持 Apple Silicon 和 Intel。Windows 暂时需要从源码构建。
 
 ## 找回一次决策
 
 1. **找到当时做的事。** 搜一句自己的提问，或打开项目查看相关对话和资料。
 2. **回到修改现场。** 打开资料的修改记录，查看当时的提问，跳回原对话。手工修改或通过脚本、终端命令完成的修改可能没有记录。
-3. **接着做。** 原会话可用时，可以直接续聊。也可以先检查准备交接的上下文，再发给另一个 Agent。登录、权限和费用沿用你选择的 Agent。
+3. **接着做。** 原会话可用时，可以直接续聊。登录、权限和费用沿用你选择的 Agent。
 
 Catch 可以收录安装时磁盘上仍有的历史，以及之后读到的记录。收录前已经删除的对话无法恢复。归档会记住文件位置和部分修改线索，请另外备份文件原件。
 

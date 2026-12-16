@@ -1,0 +1,13 @@
+---
+const paths = {
+  folder:"M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z",
+  doc:"M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4",
+  arrow:"M5 12h14m-6-6 6 6-6 6",
+  corner:"M6 18 18 6M7 6h11v11",
+  search:"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6",
+  bookmark:"M6 3h12v18l-6-4-6 4z",
+  lock:"M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2M7 10V7a5 5 0 1 1 10 0v3M12 15v2",
+};
+interface Props { name: keyof typeof paths }
+---
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[Astro.props.name]}/></svg>

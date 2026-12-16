@@ -15,8 +15,8 @@ pnpm --filter @catch/website check
 pnpm --filter @catch/website e2e
 ```
 
-Development and preview use `http://127.0.0.1:4871`. `check` runs Astro/TypeScript diagnostics,
-translation and search tests, and the production build. Browser tests build isolated source-only and released sites on ports 4871 and 4872. They exercise
+Development and preview use `http://127.0.0.1:4871/catch/`. `check` runs Astro/TypeScript diagnostics,
+translation and search tests, and the production build. Browser tests build isolated source-only, cross-platform and Mac-only sites on ports 4871, 4872 and 4897. They exercise
 language routing and persistence, storage denial, demo search, tabs, downloads, no-JavaScript reading,
 and mobile overflow in Chromium and WebKit. Install the browsers once with
 `pnpm --filter @catch/website exec playwright install chromium webkit`.
@@ -27,31 +27,22 @@ telemetry should be disabled. The public website itself sends no telemetry.
 
 ## Languages
 
-- `/zh/` and `/en/` are complete static pages with the matching `lang`, metadata, and copy.
-- `/` chooses the explicit preference saved by the language switch, then the first supported
+- `/catch/zh/` and `/catch/en/` are complete static pages with the matching `lang`, metadata, and copy.
+- `/catch/` chooses the explicit preference saved by the language switch, then the first supported
   browser language, with English as the fallback. All `zh-*` variants select Chinese.
 - An explicit language URL is never redirected. The language switch preserves query and fragment.
-- Storage is optional. Without JavaScript, `/` offers language links and both translated pages
+- Storage is optional. Without JavaScript, `/catch/` offers language links and both translated pages
   remain readable. Automatic browser-language selection needs JavaScript on this static host.
 
-## Vercel
+## GitHub Pages
 
-Create a separate Vercel project connected to this repository:
-
-| Setting | Value |
-| --- | --- |
-| Root Directory | `apps/website` |
-| Framework | Astro |
-| Install Command | `pnpm install --frozen-lockfile` |
-| Build Command | `pnpm build` |
-| Output Directory | `dist` |
-| Production Branch | `main` |
-
-Use the repository's Node and pnpm versions. The package's `vercel.json` configures the static
-build and security headers. PR branches receive preview deployments; the protected `main` branch
-is the production source.
-No server runtime, adapter, database, deployment tokens, or environment variables are required
-by this site. `dist/`, `.astro/`, and `.vercel/` are local outputs and stay untracked.
+The [public site](https://etoilee-ai.github.io/catch/) uses the project path `/catch/`.
+Select GitHub Actions as the Pages source and set the repository variable `CATCH_PAGES=true`.
+Configure the release variables below in the same place.
+[Catch Pages](../../.github/workflows/pages.yml) builds on relevant pushes to `main`.
+It runs the shared website check, uploads only `apps/website/dist`, and deploys via the
+`github-pages` environment. Only the deployment job receives Pages and OIDC write permissions.
+After changing variables, run `gh workflow run pages.yml --ref main` to rebuild.
 
 `CI ok` requires the website job for site changes, shared installation inputs and website CI changes
 on PRs and main. Merge groups and pushes without a reliable comparison always run it.
@@ -70,7 +61,7 @@ when the selected release has a Windows installer; older platform builds are nev
 
 By default the site links to the source repository and its Releases page. Set
 `PUBLIC_CATCH_VERSION` at build time to a published stable version (three numbers without a
-`v` prefix). For a macOS-only release also set `PUBLIC_CATCH_WINDOWS=false`.
+`v` prefix). Set `PUBLIC_CATCH_WINDOWS=false` for macOS only. Pages defaults to macOS only until you explicitly set `PUBLIC_CATCH_WINDOWS=true`.
 The tag and filenames follow [the release download URLs](../../scripts/release-promotion/feed-address.ts).
 Clear the version to remove all direct installer links.
 
@@ -80,9 +71,7 @@ without signing in. A prepared URL does not mean a package has been published. I
 is withdrawn, replace or remove the website selection and redeploy.
 
 The website does not query GitHub or updater feeds at build or visit time, require credentials,
-collect device information remotely, or upload an installer. `Other versions` remains a small
-secondary link in the hero and footer; the closing section retains only its primary download action
-and version status, because the full installer list is immediately above it. Decorative closing
-rings do not receive pointer events. The main action never asks visitors to choose their system again.
-
-The footer links to the public GitHub repository. The agent section points to the on-page CLI example.
+collect device information remotely, or upload an installer. The header and closing section provide platform-aware downloads.
+The footer links to the full list. Without a release the header links to the source and the closing
+section links to the sample guide. The Skill example links to the matching Markdown conversation
+and the setup instructions in the localized README.

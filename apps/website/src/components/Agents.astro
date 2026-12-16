@@ -1,13 +1,28 @@
 ---
-import { repository } from "../downloads/release";
 import { messages } from "../i18n/messages";
 import type { Locale } from "../i18n/locale";
+import Icon from "./Icon.astro";
+import Highlight from "./Highlight.astro";
+import { repository } from "../downloads/release";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = messages[locale];
 const guide = locale === "zh" ? "README.zh-CN.md#markdown-会话库与-skill" : "README.md#markdown-and-skill";
 ---
-<section class="agent-section section-wrap reveal" id="agents">
-      <div class="agent-copy"><span class="feature-label">{t.agentLabel}</span><h2>{t.agentFirst}<br>{t.agentSecond}</h2><p>{t.agentBody}</p><a class="button secondary" href={`${repository}/blob/main/${guide}`}>{t.agentDocs}</a><span class="local-tag">{t.forYou}</span></div>
-      <div class="agent-chat"><div class="terminal-head"><span class="terminal-dots">● ● ●</span><span>{t.agentIllustration}</span></div><div class="chat-user">{t.agentPrompt}</div><div class="agent-step"><span class="step-icon">⌕</span><div><strong>{t.agentSearch}</strong><span>{t.agentFound}</span></div><small>{t.agentMethod}</small></div><div class="agent-evidence"><div class="evidence-label">{t.historicalQuote}</div><p>{t.quoteFirst}<br>{t.quoteSecond}</p></div><p class="agent-answer"><b>✧</b> {t.agentAnswer}</p><div class="terminal-bottom"><span>{t.localHistory}</span><span>{t.projectScope}</span><span>{t.originalWords}</span></div></div>
-    </section>
+<section class="section-wrap agent-section" id="agents">
+  <div class="agent-copy">
+    <span class="feature-label">Catch Skill</span>
+    <h2>{t.agentFirst}<span>{t.agentAccent}</span></h2>
+    <p>{t.agentBody}</p>
+    <a href={repository + "/blob/main/" + guide}>{t.agentDocs}<Icon name="corner"/></a>
+  </div>
+  <div class="agent-chat">
+    <div class="terminal-head"><span class="who"><i class="agent-ring"/>Codex</span><span>{t.example}</span></div>
+    <div class="chat-user">{t.agentPrompt}</div>
+    <div class="citation">
+      <p>“<Highlight text={t.homePrompt} match={t.homeMatch}/>”</p>
+      <a class="cite" href="#library" data-doc="home"><Icon name="doc"/>{t.homeDoc} · {t.line}<Icon name="corner"/></a>
+    </div>
+    <div class="caution">{t.agentPrivacy}</div>
+  </div>
+</section>

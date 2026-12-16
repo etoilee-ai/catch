@@ -14,6 +14,6 @@ export function preferredLocale(languages: readonly string[], saved?: string | n
   return "en";
 }
 
-export function languageHref(locale: Locale, search: string, hash: string): string {
-  return `/${locale}/${search}${hash}`;
+export function languageHref(base: string, locale: Locale, search: string, hash: string): string {
+  return `${base}${locale}/${search}${hash}`;
 }

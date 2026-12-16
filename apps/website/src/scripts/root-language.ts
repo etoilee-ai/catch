@@ -8,5 +8,5 @@ export function redirectToPreferredLanguage(): void {
     // Language routing also works when the browser blocks site storage.
   }
   const locale = preferredLocale(navigator.languages, saved);
-  location.replace(languageHref(locale, location.search, location.hash));
+  location.replace(languageHref(import.meta.env.BASE_URL, locale, location.search, location.hash));
 }

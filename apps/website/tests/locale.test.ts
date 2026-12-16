@@ -22,8 +22,8 @@ test("explicit saved choice wins, but invalid stored values do not become routes
 });
 
 test("switching language preserves the query and section within this site", () => {
-  assert.equal(languageHref("en", "?source=github", "#find"), "/en/?source=github#find");
-  assert.equal(languageHref("zh", "", ""), "/zh/");
+  assert.equal(languageHref("/catch/", "en", "?source=github", "#find"), "/catch/en/?source=github#find");
+  assert.equal(languageHref("/", "zh", "", ""), "/zh/");
 });
 
 test("both tables cover the same keys and the English copy is fully translated", () => {
