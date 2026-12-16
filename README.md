@@ -16,7 +16,7 @@ Catch saves local **Claude Code** and **Codex** conversations as Markdown files,
 
 - **Explore without importing your history.** [Run the fixture preview](CONTRIBUTING.md#try-the-sample) in a browser. Open `PRD.md` in the sample project and follow a recorded change back to the conversation.
 - **Use your own history.** [Build the desktop app](CONTRIBUTING.md#run-the-desktop-app) from this checkout. Catch reads local session files and creates an archive. You can turn off Markdown export during setup. See [what stays on disk](PRIVACY.md) before starting.
-- **Install Catch.** [Download for macOS](https://etoilee-ai.github.io/catch/en/#downloads) on Apple Silicon or Intel. The Windows app currently requires a source build.
+- **Install Catch.** [Download for Windows x64 or macOS](https://etoilee-ai.github.io/catch/en/#downloads) (Apple Silicon and Intel). The Windows installer has no Authenticode signature, so SmartScreen may show an unknown publisher on first install. Catch verifies in-app updates with its own signing key.
 
 ## From a file back to a decision
 
