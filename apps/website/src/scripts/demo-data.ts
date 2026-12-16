@@ -80,9 +80,9 @@ export type DemoEntry = ReturnType<typeof demoConversations>[number];
 export function searchConversations(items: readonly DemoEntry[], query: string) {
   const needle = query.trim().toLowerCase();
   return items.flatMap((item) => {
-    const snippet = [item.text, item.reply, item.title, item.name, item.filename].find((field) =>
-      field?.toLowerCase().includes(needle),
-    );
+    const fields = [item.text, item.reply, item.title, item.name];
+    if ("filename" in item) fields.push(item.filename);
+    const snippet = fields.find((field) => field.toLowerCase().includes(needle));
     return snippet ? [{ ...item, snippet }] : [];
   });
 }
