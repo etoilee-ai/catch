@@ -1,4 +1,5 @@
-import { Lexer } from "marked";
+import type { Root, RootContent } from "mdast";
+import { useCallback } from "react";
 
 import { defineMessages, type Locale, useLocale } from "../../lib/i18n";
 import { MarkdownContent } from "../../shared/MarkdownContent";
@@ -8,10 +9,17 @@ const elements = ["p", "strong", "em", "code", "ul", "ol", "li", "br", "h4", "h5
 
 export function ReleaseNotes({ text, version }: { text: string; version: string }) {
   const { openLink, problem } = useExternalLink();
-  const body = localizedNotes(text, version, useLocale());
+  const locale = useLocale();
+  const selectNotes = useCallback((tree: Root) => localizeNotes(tree, version, locale), [version, locale]);
   return (
     <>
-      <MarkdownContent text={body} allowedElements={elements} onOpenLink={openLink} />
+      <MarkdownContent
+        key={locale}
+        text={text}
+        transformMarkdown={selectNotes}
+        allowedElements={elements}
+        onOpenLink={openLink}
+      />
       <ExternalLinkProblem problem={problem} />
     </>
   );
@@ -20,31 +28,39 @@ export function ReleaseNotes({ text, version }: { text: string; version: string 
 // These top-level headings are also the language labels on GitHub Releases.
 const headings = defineMessages({ label: "简体中文" }, { label: "English" });
 
-function localizedNotes(text: string, version: string, locale: Locale): string {
-  // Match only top-level headings, never heading-like lines inside code or quotes.
-  const tokens = Lexer.lex(text);
-  const first = tokens.findIndex((token) => token.type !== "space");
-  const heading = tokens[first];
-  const hasVersion =
-    heading?.type === "heading" && (heading.text === version || heading.text === `v${version}`);
-  const body = hasVersion ? tokens.slice(first + 1) : tokens;
-  const original = () => (hasVersion ? body.map((token) => token.raw).join("") : text);
-  const sections: Partial<Record<Locale, string>> = {};
-  let current: Locale | undefined;
-  for (const token of body) {
-    if (token.type === "heading" && token.depth === 3) {
-      const language =
-        token.text === headings.zh.label ? "zh" : token.text === headings.en.label ? "en" : undefined;
+function headingText(node: RootContent | undefined) {
+  if (node?.type !== "heading" || node.children.length !== 1) return undefined;
+  const [child] = node.children;
+  return child?.type === "text" ? child.value : undefined;
+}
+
+function localizeNotes(tree: Root, version: string, locale: Locale) {
+  const title = headingText(tree.children[0]);
+  if (title === version || title === `v${version}`) tree.children.shift();
+
+  // Work on parsed, visible blocks. Links may refer to definitions in either section.
+  const definitions: RootContent[] = [];
+  const sections: Partial<Record<Locale, RootContent[]>> = {};
+  let current: RootContent[] | undefined;
+  for (const node of tree.children) {
+    if (node.type === "definition" || node.type === "footnoteDefinition") {
+      definitions.push(node);
+      continue;
+    }
+    if (node.type === "heading" && node.depth === 3) {
+      const label = headingText(node);
+      const language = label === headings.zh.label ? "zh" : label === headings.en.label ? "en" : undefined;
       if (language) {
-        if (sections[language] !== undefined) return original();
-        current = language;
-        sections[current] = "";
+        if (sections[language]) return;
+        current = [];
+        sections[language] = current;
         continue;
       }
     }
     // Preserve unstructured manual notes, even if a later heading names a language.
-    if (current) sections[current] += token.raw;
-    else if (token.type !== "space") return original();
+    if (!current) return;
+    current.push(node);
   }
-  return sections[locale]?.trimEnd() || sections.en?.trimEnd() || sections.zh?.trimEnd() || original();
+  const selected = [sections[locale], sections.en, sections.zh].find((section) => section?.length);
+  if (current) tree.children = [...(selected ?? []), ...definitions];
 }

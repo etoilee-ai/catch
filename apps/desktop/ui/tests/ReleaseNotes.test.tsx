@@ -117,3 +117,33 @@ it("ignores language markers inside fenced code and keeps the remaining section"
   expect(container.textContent).toContain("最后一行");
   expect(container.textContent).not.toContain("Example");
 });
+
+it.each(["zh", "en"] as const)("resolves shared Markdown references in %s", (locale) => {
+  const text = "### 简体中文\n\n[帮助][help]\n\n### English\n\n[Help][help]\n\n[help]: https://example.com";
+  const { container } = renderWithProviders(<ReleaseNotes version="0.5.0" text={text} />, {
+    api: createFakeApi(testData),
+    locale,
+  });
+  expect(container.querySelector("a")?.getAttribute("href")).toBe("https://example.com");
+  expect(container.textContent?.trim()).toBe(locale === "zh" ? "帮助" : "Help");
+});
+
+it.each(["<!-- 待翻译 -->", "[help]: https://example.com", "<!-- TODO -->\n\n<!-- Pending -->"])(
+  "falls back when the preferred section contains only hidden Markdown (%s)",
+  (hidden) => {
+    const text = `### 简体中文\n\n${hidden}\n\n### English\n\n- Retry updates`;
+    const { container } = renderWithProviders(<ReleaseNotes version="0.5.0" text={text} />, {
+      api: createFakeApi(testData),
+    });
+    expect(container.textContent?.trim()).toBe("Retry updates");
+  },
+);
+
+it("keeps a literal comment in fenced code as visible content", () => {
+  const text = "### 简体中文\n\n~~~\n<!-- visible -->\n~~~\n\n### English\n\nExample";
+  const { container } = renderWithProviders(<ReleaseNotes version="0.5.0" text={text} />, {
+    api: createFakeApi(testData),
+  });
+  expect(container.textContent).toContain("<!-- visible -->");
+  expect(container.textContent).not.toContain("Example");
+});
