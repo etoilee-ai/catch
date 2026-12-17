@@ -1,0 +1,52 @@
+---
+import type { Locale } from "../i18n/locale";
+import { messages } from "../i18n/messages";
+import Icon from "./Icon.astro";
+
+interface Props { locale: Locale; navigation?: boolean }
+const { locale, navigation } = Astro.props;
+const t = messages[locale];
+const assets = import.meta.env.BASE_URL + "tools/";
+const maintenance = "https://github.com/etoilee-ai/agent-cli-maintenance";
+const tools = [
+  { icon: "agent-doctor", art: "doctor", name: "Agent Doctor", tag: t.doctorTag,
+    body: t.doctorBody, href: maintenance, action: t.toolGitHub },
+  { icon: "openhoot", art: "voice", name: "OpenHoot", tag: t.voiceTag,
+    body: t.voiceBody, href: "https://github.com/etoilee-ai/openhoot", action: t.toolGitHub },
+  { icon: "deer", art: "review", name: "HeyDeer", tag: t.reviewTag,
+    body: t.reviewBody, href: "https://heydeer.ai/", action: t.visitHeyDeer },
+];
+---
+{navigation ? (
+  <a class="to-tools" href="#tools">
+    <span>{tools.map(tool => <img src={assets + tool.icon + ".svg"} width="21" height="21" alt="" />)}</span>
+    {t.moreTools}
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 2v11m-4-4 4 4 4-4"/>
+    </svg>
+  </a>
+) : (
+  <section id="tools" aria-labelledby="tools-heading">
+    <h2 id="tools-heading">{t.moreTools}</h2>
+    <div class="tool-grid">
+      {tools.map(tool => (
+        <a class={"tool-card " + tool.art} href={tool.href} target="_blank" rel="noopener noreferrer">
+          <div class="tool-title">
+            <img src={assets + tool.icon + ".svg"} width="33" height="33" alt="" />
+            <h3>{tool.name}</h3>
+            <span>{tool.tag}</span>
+          </div>
+          <p>{tool.art === "voice" && <>{t.voiceHold} <kbd>{t.voiceKey}</kbd> </>}{tool.body}</p>
+          <div class="tool-action">{tool.action}<Icon name="out"/></div>
+          <img class="tool-art" src={assets + tool.art + ".svg"} width="104" height="84" alt="" loading="lazy"/>
+          {tool.art === "voice" && <small>macOS 15+</small>}
+        </a>
+      ))}
+    </div>
+    <div class="tool-sdk">
+      <Icon name="code"/>
+      <p>{t.sdkIntro} <a href={maintenance} target="_blank" rel="noopener noreferrer">Agent CLI Maintenance SDK<Icon name="out"/></a> <span>{t.sdkUse}</span></p>
+    </div>
+  </section>
+)}

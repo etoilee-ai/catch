@@ -62,7 +62,6 @@
     --wide: 91%;
   }
   nav {
-    left: 47%;
     gap: 25px;
   }
   .tools {
@@ -138,9 +137,8 @@
     width: 29px;
   }
   nav {
-    left: 45%;
-    gap: 19px;
-    font-size: 14px;
+    gap: 12px;
+    font-size: 13px;
   }
   .tools {
     gap: 13px;
@@ -286,10 +284,11 @@
     display: grid;
     position: fixed;
     top: var(--nav);
+    max-height: calc(100dvh - var(--nav));
+    overflow-y: auto;
     margin: 0;
     width: 100%;
     left: 0;
-    transform: none;
     background: #0e1023;
     border-bottom: 1px solid var(--line);
     padding: 8px 5% 17px;

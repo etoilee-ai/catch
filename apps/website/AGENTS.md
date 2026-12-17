@@ -9,7 +9,8 @@
 - The approved reference is in `docs/design/website/`. The illustrative conversations here are
   explicitly labeled marketing demonstrations approved by the owner, never real user data or
   claims of live product output. They must never be imported by the desktop app or CLI.
-- Only public repository and release links leave this site. Do not add telemetry, agent execution,
+- Only public repository and release links leave this site, except for the HeyDeer card at
+  `#tools` linking directly to `https://heydeer.ai/`. Do not add telemetry, agent execution,
   credentials, remote fonts, or a backend to the website.
 - Run `pnpm --filter @catch/website check`, `pnpm --filter @catch/website e2e`, and repository checks
   from the PR skill. Compare Chinese and English at desktop and mobile sizes after visual changes.

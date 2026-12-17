@@ -191,12 +191,11 @@
     font-size: 15px;
   }
   .get {
-    padding-block: 67px 75px;
+    padding-block: 55px 51px;
   }
   .get img {
     width: 51px;
     height: 51px;
-    margin-bottom: 23px;
   }
   .installers {
     flex-direction: column;
@@ -414,9 +413,6 @@
     text-align: center;
     white-space: normal;
     padding: 7px 10px;
-  }
-  nav {
-    left: 43%;
   }
 }
 @media (max-width: 700px) {

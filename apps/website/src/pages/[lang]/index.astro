@@ -5,6 +5,7 @@ import Find from "../../components/Find.astro";
 import Agents from "../../components/Agents.astro";
 import Trust from "../../components/Trust.astro";
 import Questions from "../../components/Questions.astro";
+import MoreTools from "../../components/MoreTools.astro";
 import Downloads from "../../components/Downloads.astro";
 import type { Locale } from "../../i18n/locale";
 
@@ -21,4 +22,5 @@ const { locale } = Astro.props;
   <Trust locale={locale} />
   <Questions locale={locale} />
   <Downloads locale={locale} />
+  <MoreTools locale={locale} />
 </SiteShell>

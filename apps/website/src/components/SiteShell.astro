@@ -6,6 +6,8 @@ import "../styles/downloads.css";
 import "../styles/dialogs.css";
 import "../styles/responsive.css";
 import "../styles/mobile.css";
+import "../styles/tools.css";
+import MoreTools from "./MoreTools.astro";
 import DownloadButton from "./DownloadButton.astro";
 import Head from "./Head.astro";
 import Icon from "./Icon.astro";
@@ -32,6 +34,7 @@ const readme = locale === "zh" ? "README.zh-CN.md" : "README.md";
         <a href="#agents">{t.navHandoff}</a>
         <a href="#privacy">{t.privacy}</a>
         <a href="#questions">{t.faq}</a>
+        <MoreTools locale={locale} navigation />
       </nav>
       <div class="tools">
         <a class="github" href={repository} aria-label={t.github}><Icon name="github" /></a>

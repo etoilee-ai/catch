@@ -26,3 +26,13 @@ Apple Silicon 或 Intel。手机、无法识别系统或禁用脚本时，使用
 
 部署和测试见[官网说明](../../../apps/website/README.md)。对照中英文桌面和手机页面时，
 检查标题换行、截图语言和裁切、演示控制、引用回跳、搜索、隐私说明、安装包选择和切换语言后的页面位置。
+
+## 更多工具
+
+- 中英文首页的「更多工具」链接跳到下载区和页脚之间的 `#tools`。宽屏显示三个图标，
+  中等宽度优先为下载文案留空间。手机从导航菜单进入，切换语言保留当前位置。
+- Agent Doctor、OpenHoot 和 HeyDeer 在宽屏横向排列，在窄屏改为单列。
+  卡片下方说明 Catch 如何使用 Agent CLI Maintenance SDK 检查和更新 CLI。
+- 前两张卡和 SDK 链接指向公开仓库。HeyDeer 直接链接官网，不附跟踪参数。
+  产品图标和像素插画取自 [Agent Doctor](https://github.com/etoilee-ai/agent-cli-maintenance)
+  的网站，随站点本地提供，见 [MIT 许可](../../../apps/website/public/tools/LICENSE.txt)。

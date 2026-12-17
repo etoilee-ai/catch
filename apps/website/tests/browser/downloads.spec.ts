@@ -27,15 +27,26 @@ async function platform(page: Page, systemValue: string, chipValue?: string, den
 }
 
 for (const locale of ["zh", "en"] as const) {
-  test(`${locale} public navigation only links to the public Catch repository on GitHub`, async ({
-    page,
-  }) => {
+  test(`${locale} keeps external tool links separate from Catch downloads`, async ({ page }) => {
     await page.goto(`/catch/${locale}/`);
-    await expect(
-      page.locator(
-        'a[href^="https://github.com/"]:not([href="https://github.com/etoilee-ai/catch"]):not([href^="https://github.com/etoilee-ai/catch/"])',
-      ),
-    ).toHaveCount(0);
+    const external = await page.locator("a[href]").evaluateAll((links: HTMLAnchorElement[]) =>
+      links
+        .filter((link) => link.origin !== location.origin)
+        .map((link) => ({
+          href: link.href,
+          tool: Boolean(link.closest("#tools")),
+        })),
+    );
+    for (const link of external.filter((item) => !item.tool)) {
+      expect(link.href).toMatch(/^https:\/\/github\.com\/etoilee-ai\/catch(\/|$)/);
+    }
+    const maintenance = "https://github.com/etoilee-ai/agent-cli-maintenance";
+    expect(external.filter((item) => item.tool).map((link) => link.href)).toEqual([
+      maintenance,
+      "https://github.com/etoilee-ai/openhoot",
+      "https://heydeer.ai/",
+      maintenance,
+    ]);
     await expect(
       page.locator(".closing").getByRole("link", {
         name: locale === "zh" ? "其他版本" : "Other versions",
@@ -149,6 +160,17 @@ test("Mac-only release never offers Windows or substitutes an older version", as
   await platform(page, "Win32");
   await page.goto("http://127.0.0.1:4897/catch/en/");
   await expect(page.locator(".nav-download")).toHaveText("Windows download unavailable");
+  for (const width of [841, 1051, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 820 });
+    await expect
+      .poll(() =>
+        page.locator("nav").evaluate((nav) => {
+          const actions = nav.nextElementSibling!;
+          return actions.getBoundingClientRect().left - nav.getBoundingClientRect().right;
+        }),
+      )
+      .toBeGreaterThan(0);
+  }
   await page.locator(".nav-download").click();
   await expect(page).toHaveURL(/#downloads$/);
   await expect(page.locator("#downloads .installers a")).toHaveCount(2);
