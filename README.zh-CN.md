@@ -32,7 +32,7 @@
 ## 快速上手
 
 1. **[下载并打开 Catch](https://etoilee-ai.github.io/catch/zh/#downloads)**。本机已有的对话会按项目归类，默认每段对话导出一份 Markdown 文件。首次启动时可在「管理数据」中关闭导出。
-2. **找回原话**。搜一句自己说过的话，点开结果查看上下文。也可以在[官网示例](https://etoilee-ai.github.io/catch/zh/#find)里搜「开始制作」，找到两位助手的对话和《登录时机》文档。
+2. **找回原话**。搜一句自己说过的话，点开结果查看上下文。在[在线演示](https://etoilee-ai.github.io/catch/zh/#find)里搜「开始制作」试试。之前说好的是点按钮就登录，还是下载时才登录？
 3. **继续工作**。原会话可用时，点「接着做」和原助手续聊，也可以[换个 Agent 接着做](#换个-agent-接着做)。
 
 <details>
@@ -72,7 +72,15 @@ Mac 用户可在「关于本机」查看芯片，选择 Apple Silicon 或 Intel�
 - 复制提问不会发送消息。会话库可能包含归档对话和隐藏项目，发送前请核对范围。助手可能把读到的内容发给模型，登录、权限和费用沿用你选择的助手。
 - 收录前已删除的对话无法恢复。手工、脚本和终端命令所做的修改可能没有记录。Catch 只保存文件位置和部分修改线索，请另外备份文件原件。
 
+## 更多工具
+
+- [**Agent Doctor**](https://etoilee-ai.github.io/agent-cli-maintenance/zh-cn/) · 升级后还是旧版？查查终端在用哪一份 Claude Code 或 Codex CLI。
+- [**OpenHoot**](https://github.com/etoilee-ai/openhoot) · 按住右侧 Option 键离线听写，连按两次向助手口述任务（macOS 15+）。
+- [**HeyDeer**](https://heydeer.ai/) · 合并前自动审查 GitHub PR，指出潜在问题。开源项目免费。
+
 ## 开发和参与
+
+Catch 使用 [Agent CLI Maintenance SDK](https://github.com/etoilee-ai/agent-cli-maintenance) 检查和更新本机的 Claude Code 和 Codex CLI。
 
 [用隔离样例试用桌面界面](docs/development.zh-CN.md#浏览器预览) · [从源码运行](docs/development.zh-CN.md) · [参与贡献](CONTRIBUTING.md) · [架构](docs/ARCHITECTURE.md) · [开发计划](ROADMAP.md)
 
