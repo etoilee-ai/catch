@@ -32,7 +32,7 @@
 ## Quick start
 
 1. **[Download Catch](https://etoilee-ai.github.io/catch/en/#downloads) and open it.** Catch groups chats already on your computer by project. By default, it exports each chat to a local Markdown file. To turn off export during setup, expand **Manage data**.
-2. **Find the original conversation.** Search for something you said and open a result. In the [interactive demo](https://etoilee-ai.github.io/catch/en/#find), try “Start designing” to see both agents’ chats and the sign-in document.
+2. **Find the original conversation.** Search for something you said and open a result. Try searching for “Start designing” in the [interactive demo](https://etoilee-ai.github.io/catch/en/#find). Did you agree to require sign-in at the first click or at download?
 3. **Pick up the work.** If the original session is available, select **Continue** to resume it with the same agent. You can also [continue with another agent](#continue-with-another-agent).
 
 <details>
@@ -72,7 +72,15 @@ For regular use, install **Catch Skill** under **Reuse conversations → Agent S
 - Copying a prompt sends nothing. Check the scope before sending it. The library can include archived chats and hidden projects. Your agent may send what it reads to its model using your existing login, permissions and billing.
 - Catch cannot recover chats deleted before import. Manual edits, scripts and shell commands can leave gaps. Catch keeps file references and selected change evidence. Keep your own backups of the original files.
 
+## More tools
+
+- [**Agent Doctor**](https://etoilee-ai.github.io/agent-cli-maintenance/) · Check which copy of Claude Code or Codex CLI your terminal runs after an update.
+- [**OpenHoot**](https://github.com/etoilee-ai/openhoot) · Hold Right Option to dictate offline or double-tap to give your agent a task by voice (macOS 15+).
+- [**HeyDeer**](https://heydeer.ai/) · Automatically review GitHub pull requests before merging. Free for open source projects.
+
 ## Development and contributions
+
+Catch uses the [Agent CLI Maintenance SDK](https://github.com/etoilee-ai/agent-cli-maintenance) to check and update Claude Code and Codex CLI on your computer.
 
 [Try the desktop UI with isolated sample data](CONTRIBUTING.md#try-the-sample) · [Build from source](CONTRIBUTING.md#run-the-desktop-app) · [Contribute](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
