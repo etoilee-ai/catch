@@ -47,7 +47,7 @@
     "dependency-cruiser": "18.8.0",
     "jsdom": "31.0.1",
     "postcss": "8.5.33",
-    "postcss-selector-parser": "7.1.6",
+    "postcss-selector-parser": "7.1.8",
     "typescript": "6.0.3",
     "vite": "8.3.8",
     "vitest": "5.1.1"
