@@ -24,6 +24,7 @@ pub(super) const SILENT_TYPES: &[&str] = &[
     "agent-name",
     "custom-title",
     "permission-mode",
+    "call-started",
 ];
 
 pub(super) const ATTACHMENTS: &[&str] = &[

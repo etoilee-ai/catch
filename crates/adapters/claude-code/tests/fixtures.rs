@@ -157,7 +157,7 @@ fn main_file_prompts_are_what_the_user_typed() {
                 "CATCH_FORMAT_FIRST",
                 "CATCH_FORMAT_SECOND",
             ],
-            "2.1.332" | "2.1.335" | "2.1.337" => vec![],
+            "2.1.332" | "2.1.335" | "2.1.337" | "2.1.358" => vec![],
             other => panic!("declare expected prompts for fixture version {other}"),
         };
         assert_eq!(main_prompts, expected);

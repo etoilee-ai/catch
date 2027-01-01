@@ -151,7 +151,7 @@ impl SourceReader for Reader {
 
 /// Raise when what the parser makes of an already archived record changes, so archives are parsed
 /// again (see [`SourceParser::parse_version`]).
-pub const PARSE_VERSION: u32 = 16;
+pub const PARSE_VERSION: u32 = 17;
 
 struct Parser;
 

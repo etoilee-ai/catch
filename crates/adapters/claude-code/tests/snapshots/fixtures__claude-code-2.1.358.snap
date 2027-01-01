@@ -1,0 +1,63 @@
+---
+source: crates/adapters/claude-code/tests/fixtures.rs
+expression: summary
+---
+[
+  {
+    "file": "projects/example-demo/call-started.jsonl",
+    "records": [
+      {
+        "agent_version": null,
+        "archived": {
+          "input": {
+            "content": {
+              "$stripped": {
+                "len": 18,
+                "xxh3": "fa7cace626b0c161"
+              }
+            },
+            "file_path": {
+              "$stripped": {
+                "len": 30,
+                "xxh3": "397b958f16531688"
+              }
+            }
+          },
+          "lastRowUuid": {
+            "$stripped": {
+              "len": 8,
+              "xxh3": "45e1cc7216c5e80a"
+            }
+          },
+          "name": {
+            "$stripped": {
+              "len": 5,
+              "xxh3": "dcf833ae09fc1302"
+            }
+          },
+          "promptUuid": {
+            "$stripped": {
+              "len": 8,
+              "xxh3": "45e1cc7216c5e80a"
+            }
+          },
+          "sessionId": "call-started",
+          "timestamp": "2027-01-01T02:51:50.410Z",
+          "toolUseId": {
+            "$stripped": {
+              "len": 12,
+              "xxh3": "4e49107d19fb0dc3"
+            }
+          },
+          "type": "call-started"
+        },
+        "at": 1798771910410,
+        "cwd": null,
+        "events": [],
+        "git_branch": null,
+        "session": "call-started"
+      }
+    ],
+    "role": "main"
+  }
+]

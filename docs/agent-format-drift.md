@@ -249,7 +249,25 @@ ignores it for indexing and history; existing archive reduction still strips bot
 strip-version change is needed. The sanitized fixture covers raw and archived behavior, and
 parser version 13 replays existing archives to clear the previously unreviewed metadata even
 when the original session is gone. No new Codex vocabulary was required. The complete nightly
-recording and official SDK reader passed after this review; `pins.cli` now selects these versions.
+recording and official SDK reader passed after this review; `pins.cli` moved to these versions.
+
+The 2027-01-01 review of #14 reproduced the `call-started` failure with Claude Code
+2.1.358 and Codex 0.180.0. The Claude record precedes a `Write` and repeats its tool
+ID, name and input alongside `promptUuid` and `lastRowUuid`; it has no `uuid`,
+`parentUuid` or `message`. The subsequent assistant tool call and user tool result
+already carry the call and successful write. Treat this off-chain start record as
+silent metadata, not a prompt, pending history entry or completed write. The
+unchanged archive reducer strips its tool input and auxiliary IDs. A
+[sanitized recording](../fixtures/claude-code/2.1.358/README.md) covers the raw and
+archived shape; Claude parser 17 replays parser-16 archives to clear its diagnostic
+even after the original session has disappeared.
+
+The complete offline recordings and official SDK comparison passed with the stable
+pair above and with preview Claude 2.1.358 / Codex 0.181.0-alpha.34, including Codex
+app-server and the pinned ACP probes. No additional Codex vocabulary was needed.
+`pins.cli` advances to the verified stable pair; the SDK, ACP and bundled runtime
+pins are unchanged. The nightly workflow was manually disabled while #14 was open;
+restore its schedule after the fix reaches the default branch and verify both channels.
 
 Codex Desktop 0.171.0-alpha.13 also delivers asynchronous question replies as
 `send_user_message_question_reply` envelopes in canonical user items. Only the `answer` strings
@@ -298,6 +316,12 @@ On 2026-12-08, with Claude Code 2.1.337 and Codex 0.174.0, both read the user's 
   bundles install the user's skills into `$CODEX_HOME/skills`. Catch uses that folder: it moves
   with the directory the user chose for Codex, as Claude Code's does, while `~/.agents/skills` is
   named for agents in general rather than for Codex.
+
+On 2027-01-01, the same isolated-home probes with Claude Code 2.1.358 and Codex 0.180.0
+confirmed these folders again, both with and without the configuration overrides. Claude's
+init event listed only the marker in the selected configuration directory. Codex's
+`skills/list` listed the marker in the selected configuration directory and the marker in
+`~/.agents/skills`, both with scope `user`.
 
 To check, put a probe skill (`<name>/SKILL.md` with `name` and `description`) in each candidate
 folder of an empty temporary home and configuration directory, then list what each CLI loaded.

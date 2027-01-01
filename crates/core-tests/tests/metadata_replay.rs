@@ -51,8 +51,12 @@ fn indexed_by_an_older_parser(
             (seq as u64, parsed)
         })
         .collect();
-    writer.apply_index(&pending, &legacy, records.len() as u64).expect("index as the older parser did");
     writer.reparse_on_parser_change("claude-code", parser_version).expect("record the older parser version");
+    writer.apply_index(&pending, &legacy, records.len() as u64).expect("index as the older parser did");
+    assert!(
+        writer.reader().pending_index_work().expect("read index work").is_empty(),
+        "the legacy index is complete"
+    );
     pending
 }
 
@@ -220,6 +224,43 @@ fn reviewed_request_route_replays_from_parser_12_without_the_source() {
     });
     let counts = Writer::open(data.path()).unwrap().reader().source_counts().unwrap();
     assert_eq!(counts[0].unknown_metadata, [Counted { name: "api-request-route".into(), count: 1 }]);
+
+    let mut engine = Engine::new(Writer::open(data.path()).unwrap(), adapters, host);
+    let report = engine.sync().unwrap();
+    assert_eq!(report.files_read, 0);
+    assert!(report.failures.is_empty());
+    let counts = engine.reader().source_counts().unwrap();
+    assert!(counts[0].unknown_metadata.is_empty());
+    assert!(counts[0].unknown_records.is_empty());
+    let archived = engine.reader().records(pending.file_id, pending.version, 0).unwrap();
+    assert_eq!(archived.into_iter().map(|(_, line)| line).collect::<Vec<_>>(), records);
+    assert!(engine.reader().pending_index_work().unwrap().is_empty());
+    assert!(!engine.sync().unwrap().changed);
+    drop(engine);
+    data.close().unwrap();
+    home.close().unwrap();
+}
+
+#[test]
+fn reviewed_call_start_replays_from_parser_16_without_the_source() {
+    let home = tempfile::tempdir().unwrap();
+    let data = tempfile::tempdir().unwrap();
+    let host = HostEnv { home: home.path().into(), vars: Default::default() };
+    let adapters = catch_registry::adapters(&host);
+    let source = adapters.iter().find(|source| source.id.as_str() == "claude-code").unwrap();
+    let raw = include_str!("../../../fixtures/claude-code/2.1.358/projects/example-demo/call-started.jsonl");
+    let directory = home.path().join(".claude/projects/demo");
+    std::fs::create_dir_all(&directory).unwrap();
+    let path = directory.join("history-metadata.jsonl");
+    std::fs::write(&path, raw).unwrap();
+    let file = source.reader.discover().files.remove(0);
+    let records = source.reader.read(&file, None).unwrap().unwrap().records;
+    std::fs::remove_file(path).unwrap();
+    let pending = indexed_by_an_older_parser(data.path(), home.path(), &records, 16, |record| {
+        Event::Unknown { record_type: type_of(record), metadata: true }
+    });
+    let counts = Writer::open(data.path()).unwrap().reader().source_counts().unwrap();
+    assert_eq!(counts[0].unknown_metadata, [Counted { name: "call-started".into(), count: 1 }]);
 
     let mut engine = Engine::new(Writer::open(data.path()).unwrap(), adapters, host);
     let report = engine.sync().unwrap();
