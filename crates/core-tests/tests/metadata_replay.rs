@@ -51,8 +51,12 @@ fn indexed_by_an_older_parser(
             (seq as u64, parsed)
         })
         .collect();
-    writer.apply_index(&pending, &legacy, records.len() as u64).expect("index as the older parser did");
     writer.reparse_on_parser_change("claude-code", parser_version).expect("record the older parser version");
+    writer.apply_index(&pending, &legacy, records.len() as u64).expect("index as the older parser did");
+    assert!(
+        writer.reader().pending_index_work().expect("read index work").is_empty(),
+        "the legacy index is complete"
+    );
     pending
 }
 
