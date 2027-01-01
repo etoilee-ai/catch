@@ -2,6 +2,29 @@ use catch_domain::Event;
 use serde_json::json;
 
 #[test]
+fn recorded_call_start_is_silent_and_its_input_stays_reduced() {
+    let raw =
+        include_str!("../../../../fixtures/claude-code/2.1.358/projects/example-demo/call-started.jsonl")
+            .trim();
+    let archived = catch_adapter_claude_code::archive_record(raw);
+    let original: serde_json::Value = serde_json::from_str(raw).unwrap();
+    let reduced: serde_json::Value = serde_json::from_str(&archived).unwrap();
+    catch_source::archive_contract::assert_archive_structure(&original, &reduced);
+    for value in ["Write", "catch format test", "/Users/user/work/demo/note.txt", "call_catch_2"] {
+        assert!(!archived.contains(value), "call-started must not retain tool input: {value}");
+    }
+    let adapter = catch_adapter_claude_code::adapter(&catch_domain::HostEnv {
+        home: "/nonexistent".into(),
+        vars: Default::default(),
+    });
+    for record in [raw, &archived] {
+        assert!(adapter.parser.parse(record).events.is_empty(), "{record}");
+        assert!(adapter.parser.history(record, "call-start").is_empty());
+    }
+    assert_eq!(adapter.parser.parse(raw), adapter.parser.parse(&archived));
+}
+
+#[test]
 fn recorded_request_route_is_silent_in_raw_and_archived_history() {
     let raw =
         include_str!("../../../../fixtures/claude-code/2.1.337/projects/example-demo/request-route.jsonl")
